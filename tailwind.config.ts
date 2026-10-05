@@ -1,0 +1,69 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./src/**/*.{ts,tsx}"],
+  theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2rem" },
+      screens: { "2xl": "1200px" },
+    },
+    extend: {
+      colors: {
+        // Brand navy taken from the Begravningsbyrå Kosova logo (#292761)
+        navy: {
+          50: "#f1f1f8",
+          100: "#e2e2f0",
+          200: "#c6c5e2",
+          300: "#9d9bc9",
+          400: "#6f6ca9",
+          500: "#4f4c8e",
+          600: "#3d3a7a",
+          700: "#322f6c",
+          800: "#292761",
+          900: "#1f1d4b",
+          950: "#141332",
+        },
+        ivory: {
+          50: "#fcfbf8",
+          100: "#f7f3ec",
+          200: "#eee6d8",
+          300: "#e0d2bb",
+        },
+        brass: {
+          300: "#dcc398",
+          400: "#caa870",
+          500: "#b58f52",
+          600: "#977440",
+          700: "#795c33",
+        },
+        ink: {
+          DEFAULT: "#23222f",
+          soft: "#4d4b5c",
+          muted: "#6e6c7c",
+        },
+        whatsapp: "#1f9e57",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+      },
+      boxShadow: {
+        soft: "0 1px 2px rgba(20,19,50,.04), 0 8px 24px -12px rgba(20,19,50,.12)",
+        lift: "0 2px 4px rgba(20,19,50,.05), 0 18px 40px -18px rgba(20,19,50,.28)",
+      },
+      keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "none" },
+        },
+      },
+      animation: {
+        "fade-up": "fade-up .7s cubic-bezier(.2,.7,.2,1) both",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
