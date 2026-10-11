@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           </div>
           <figure className="rounded-[2rem] bg-navy-900 p-8 text-white">
             <Quote className="h-8 w-8 text-brass-300" aria-hidden="true" />
-            <blockquote className="mt-4 font-serif text-[1.7rem] font-medium leading-snug">{a.quote}</blockquote>
+            <blockquote className="mt-4 font-sans text-[1.7rem] font-medium leading-snug">{a.quote}</blockquote>
           </figure>
           <div className="card p-8">
             <h3 className="text-2xl font-semibold">{a.fixedPrice.title}</h3>

@@ -45,7 +45,7 @@ export default async function PricesPage({ params }: LocaleParams) {
                     <p className="mt-1.5 max-w-md text-[0.95rem] leading-relaxed text-ink-muted">{p.items[id].text}</p>
                   </div>
                   <p className="shrink-0 whitespace-nowrap sm:text-right">
-                    <span className="font-serif text-[1.9rem] font-semibold text-navy-900">{formatSek(servicePrices[id])}</span>
+                    <span className="font-sans text-[1.9rem] font-semibold text-navy-900">{formatSek(servicePrices[id])}</span>
                     <span className="block text-xs uppercase tracking-wider text-ink-muted">{t.common.vatIncluded}</span>
                   </p>
                 </li>
@@ -70,7 +70,7 @@ export default async function PricesPage({ params }: LocaleParams) {
               <div className="flex items-start justify-between gap-4">
                 <Plane className="h-8 w-8 text-brass-500" strokeWidth={1.5} aria-hidden="true" />
                 <p className="text-right">
-                  <span className="font-serif text-[1.9rem] font-semibold text-navy-900">{formatSek(zincCoffin.price)}</span>
+                  <span className="font-sans text-[1.9rem] font-semibold text-navy-900">{formatSek(zincCoffin.price)}</span>
                   <span className="block text-xs text-ink-muted">Art. {zincCoffin.article}</span>
                 </p>
               </div>

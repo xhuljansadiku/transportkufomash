@@ -48,7 +48,7 @@ export default async function HomePage({ params }: LocaleParams) {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-ivory-100">
+      <section className="hero-surface relative overflow-hidden">
         <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
           <div className="animate-fade-up lg:col-span-7">
             <p className="eyebrow">{h.hero.eyebrow}</p>
@@ -99,7 +99,7 @@ export default async function HomePage({ params }: LocaleParams) {
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {h.steps.items.map((step, i) => (
             <li key={step.title} className="card relative flex gap-5 p-6 sm:block sm:p-7">
-              <span className="font-serif text-4xl font-semibold leading-none text-brass-400 sm:text-5xl">0{i + 1}</span>
+              <span className="font-sans text-4xl font-semibold leading-none text-brass-400 sm:text-5xl">0{i + 1}</span>
               <div>
                 <h3 className="font-sans text-lg font-semibold !text-navy-900 sm:mt-5">{step.title}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft sm:mt-2.5">{step.text}</p>
@@ -249,14 +249,14 @@ export default async function HomePage({ params }: LocaleParams) {
                     <span className="block font-semibold text-navy-900">{t.prices.items[id].title}</span>
                     <span className="mt-1 block text-sm text-ink-muted">{t.prices.items[id].text}</span>
                   </span>
-                  <span className="shrink-0 whitespace-nowrap font-serif text-2xl font-semibold text-navy-900">
+                  <span className="shrink-0 whitespace-nowrap font-sans text-2xl font-semibold text-navy-900">
                     {formatSek(servicePrices[id])}
                   </span>
                 </li>
               ))}
               <li className="flex items-baseline justify-between gap-6 rounded-2xl bg-ivory-100 px-4 py-5">
                 <span className="font-semibold text-navy-900">{h.pricing.coffinsFrom}</span>
-                <span className="shrink-0 whitespace-nowrap font-serif text-2xl font-semibold text-navy-900">
+                <span className="shrink-0 whitespace-nowrap font-sans text-2xl font-semibold text-navy-900">
                   {formatSek(lowestCoffinPrice)}
                 </span>
               </li>

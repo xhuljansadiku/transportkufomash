@@ -1,8 +1,7 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { site } from "@/config/site";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
-import { FacebookIcon } from "./BrandIcons";
 import { Logo } from "./Logo";
 import { DesktopNav, LanguageSwitcher, MobileNav, type NavItem } from "./Navigation";
 
@@ -26,42 +25,28 @@ export function Header({ locale }: { locale: Locale }) {
       >
         {t.nav.skip}
       </a>
-      <div className="hidden bg-navy-950 text-[0.83rem] text-white/75 md:block">
-        <div className="container flex h-10 items-center justify-between">
-          <div className="flex items-center gap-6">
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white">
-              <MapPin className="h-3.5 w-3.5 text-brass-300" aria-hidden="true" />
-              {site.address.street}, {site.address.postalCode} {site.address.city}
-            </a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-white">
-              <Mail className="h-3.5 w-3.5 text-brass-300" aria-hidden="true" />
-              {site.email}
-            </a>
-          </div>
-          <div className="flex items-center gap-5">
-            <LanguageSwitcher labels={languages} light />
-            <a href={site.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white" aria-label="Facebook">
-              <FacebookIcon className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-      <header className="sticky top-0 z-40 border-b border-navy-900/[0.06] bg-ivory-50/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory-50/75">
-        <div className="container flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+      <header className="sticky top-0 z-40 border-b border-navy-900/[0.07] bg-ivory-50/90 shadow-[0_10px_32px_-28px_rgba(20,19,50,.34)] backdrop-blur-xl supports-[backdrop-filter]:bg-ivory-50/85">
+        <div className="container flex h-[4.5rem] items-center justify-between gap-3 sm:h-20 xl:gap-5">
           <Logo tagline={t.meta.tagline} />
           <DesktopNav items={items} />
-          <div className="flex items-center gap-2">
-            <a href={site.phone.href} className="btn-primary hidden whitespace-nowrap !px-5 !py-3 sm:inline-flex">
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              {site.phone.display}
-            </a>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <div className="hidden sm:block">
+              <LanguageSwitcher labels={languages} />
+            </div>
             <a
               href={site.phone.href}
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white sm:hidden"
+              className="hidden h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white transition-colors hover:bg-navy-900 sm:inline-flex xl:hidden"
               aria-label={`${t.common.call} ${site.phone.display}`}
             >
               <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
             </a>
+            <a href={site.phone.href} className="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 xl:inline-flex">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {site.phone.display}
+            </a>
+            <div className="sm:hidden">
+              <LanguageSwitcher labels={languages} />
+            </div>
             <MobileNav
               items={[{ href: "/", label: t.nav.home }, ...items]}
               languages={languages}

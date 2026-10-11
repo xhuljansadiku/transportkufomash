@@ -15,7 +15,7 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main" className="hidden xl:block">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const active = pathname === item.href;
           return (
@@ -23,12 +23,11 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative whitespace-nowrap rounded-full px-3.5 py-2 text-[0.94rem] font-medium transition-colors ${
-                  active ? "text-navy-900" : "text-ink-soft hover:text-navy-900"
+                className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors ${
+                  active ? "bg-navy-900/[0.045] text-navy-900" : "text-ink-soft hover:bg-navy-900/[0.035] hover:text-navy-900"
                 }`}
               >
                 {item.label}
-                {active && <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-brass-400" />}
               </Link>
             </li>
           );
@@ -38,37 +37,51 @@ export function DesktopNav({ items }: { items: NavItem[] }) {
   );
 }
 
+// Official flag artwork from the flag-icons package (MIT), served from /public/flags.
+const flags: Record<Locale, string> = { sq: "/flags/al.svg", sv: "/flags/se.svg" };
+
+/** Two-flag toggle: tapping it switches to the other locale on the same page. */
 export function LanguageSwitcher({ labels, light = false }: { labels: Record<Locale, string>; light?: boolean }) {
   const pathname = usePathname();
-  const current = useLocale();
+  const current = useLocale() as Locale;
+  const locales = Object.keys(labels) as Locale[];
+  const next = locales.find((l) => l !== current) ?? current;
+  const activeIndex = Math.max(0, locales.indexOf(current));
   return (
-    <div className="flex items-center gap-1 text-sm" role="group">
-      {(Object.keys(labels) as Locale[]).map((l, i) => {
+    <Link
+      href={pathname}
+      locale={next}
+      hrefLang={next}
+      lang={next}
+      aria-label={labels[next]}
+      title={labels[next]}
+      className={`relative inline-flex h-9 w-[4.25rem] shrink-0 items-center rounded-full p-1 transition-colors ${
+        light ? "bg-white/10 ring-1 ring-white/20 hover:bg-white/15" : "border border-navy-900/10 bg-white hover:border-navy-900/25"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute left-1 top-1/2 h-7 w-7 -translate-y-1/2 rounded-full shadow transition-transform duration-300 ${
+          light ? "bg-white/90" : "bg-navy-900/10"
+        }`}
+        style={{ transform: `translate(${activeIndex * 1.75}rem, -50%)` }}
+      />
+      {locales.map((l) => {
         const active = l === current;
-        const tone = light
-          ? active
-            ? "font-semibold text-white"
-            : "text-white/60 hover:text-white"
-          : active
-            ? "font-semibold text-navy-900"
-            : "text-ink-muted hover:text-navy-900";
         return (
-          <span key={l} className="flex items-center gap-1">
-            {i > 0 && <span className={light ? "text-white/30" : "text-ink-muted/50"}>/</span>}
-            <Link
-              href={pathname}
-              locale={l}
-              hrefLang={l}
-              lang={l}
-              aria-current={active ? "true" : undefined}
-              className={`rounded px-1.5 py-0.5 transition-colors ${tone}`}
-            >
-              {labels[l]}
-            </Link>
+          <span key={l} className="relative z-10 flex h-7 w-7 items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={flags[l]}
+              alt=""
+              width={20}
+              height={20}
+              className={`h-5 w-5 rounded-full transition-opacity ${active ? "opacity-100" : "opacity-50"}`}
+            />
           </span>
         );
       })}
-    </div>
+    </Link>
   );
 }
 
@@ -143,7 +156,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={pathname === item.href ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 font-serif text-[1.7rem] ${
+                      className={`flex items-center justify-between py-4 font-sans text-[1.7rem] ${
                         pathname === item.href ? "text-brass-300" : "text-white"
                       }`}
                     >

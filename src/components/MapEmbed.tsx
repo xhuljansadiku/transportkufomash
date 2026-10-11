@@ -27,7 +27,7 @@ export function MapEmbed({ labels }: { labels: Labels }) {
           <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-navy-800 text-white shadow-lift">
             <MapPin className="h-6 w-6" aria-hidden="true" />
           </span>
-          <p className="relative font-serif text-xl font-semibold text-navy-900">
+          <p className="relative font-sans text-xl font-semibold text-navy-900">
             {site.address.street}, {site.address.postalCode} {site.address.city}
           </p>
           <div className="relative flex flex-wrap justify-center gap-3">

@@ -4,9 +4,9 @@ export const sv: SiteContent = {
   langName: "Svenska",
   meta: {
     siteName: "Begravningsbyrå Kosova",
-    tagline: "Transport av avlidna från Norden",
+    tagline: "Transport av avlidna från Norden till Balkan",
     defaultDescription:
-      "Begravningsbyrå i Landskrona. Transport av avlidna från Sverige, Norge, Danmark och Finland till Kosovo, Albanien och hela Balkan. Tvagning, xhenazabön och alla handlingar – till fast pris.",
+      "Begravningsbyrå i Landskrona med transport av avlidna från Sverige, Norge, Danmark och Finland till Kosovo, Albanien och övriga Balkan. Rituell tvagning, svepning, muslimsk begravningsbön och nödvändiga handlingar till fast pris.",
   },
   nav: {
     home: "Hem",
@@ -31,9 +31,9 @@ export const sv: SiteContent = {
     readMore: "Läs mer",
     allServices: "Alla tjänster",
     seePrices: "Se priser",
-    seeCoffins: "Kistkatalog",
+      seeCoffins: "Se kistkatalogen",
     vatIncluded: "inkl. moms",
-    onRequest: "Offert",
+      onRequest: "Pris på förfrågan",
     fromPrice: "från",
     phone: "Telefon",
     address: "Adress",
@@ -57,117 +57,117 @@ export const sv: SiteContent = {
     meta: {
       title: "Begravningsbyrå i Landskrona – transport av avlidna till Balkan",
       description:
-        "Snabba och trygga transporter av avlidna från Norden till hemlandet. Tvagning, svepning, xhenazabön och alla handlingar – till fast pris. Ring oss: +46 72 900 40 77.",
+        "Trygga transporter av avlidna från Norden till Kosovo, Albanien och övriga Balkan. Rituell tvagning, svepning, muslimsk begravningsbön och nödvändiga handlingar till fast pris. Ring oss: +46 72 900 40 77.",
     },
     hero: {
       eyebrow: "Begravningsbyrå Kosova · Landskrona",
       title: "Vi finns vid din sida – hela vägen hem",
-      lead: "När du har förlorat en närstående tar vi hand om allt – från handlingar och tvagning till transporten hem till Kosovo, Albanien och resten av Balkan. Med värdighet, enligt traditionen och till fast pris.",
+      lead: "När du har förlorat en närstående hjälper vi dig genom hela processen – från handlingar och tvagning till transport till Kosovo, Albanien och övriga Balkan. Vi arbetar med värdighet och respekt för traditionen, och du får en tydlig offert med fast pris.",
       points: [
-        "Alltid fast pris – inga dolda avgifter",
+        "Fast pris och tydlig information från början",
         "Vi talar svenska och albanska",
-        "Enligt religiösa regler och tradition",
+        "Med respekt för religiösa regler och traditioner",
       ],
       badgeTitle: "Avresa samma dag",
-      badgeText: "Om vi får uppdraget en vardag på förmiddagen",
+      badgeText: "När du anlitar oss en vardag på förmiddagen",
     },
     steps: {
       eyebrow: "Vad händer nu",
       title: "Du ringer ett samtal – resten sköter vi",
-      lead: "Vi vet hur svår den här tiden är. Därför får du en personlig kontakt som sköter allt det praktiska, så att du kan fokusera på familjen.",
+      lead: "Vi vet att det här är en svår tid. Du får en personlig kontakt som hjälper dig med det praktiska, så att du kan ägna dig åt familjen.",
       items: [
         {
           title: "Ring oss",
-          text: "Berätta var den avlidne befinner sig och var begravningen ska ske. Vi talar svenska eller albanska och ger dig ett fast pris.",
+          text: "Berätta var den avlidne befinner sig och var begravningen ska äga rum. Vi talar svenska och albanska och ger dig en tydlig offert med fast pris.",
         },
         {
           title: "Vi ordnar handlingarna",
-          text: "Så snart läkaren har utfärdat dödsbeviset förbereder vi resehandlingar och alla övriga dokument som behövs.",
+          text: "När läkaren har utfärdat dödsbeviset förbereder vi resehandlingarna och övriga dokument som behövs.",
         },
         {
           title: "Tvagning och förberedelse",
-          text: "Våra imamer utför tvagning, svepning, xhenazabön och dua i enlighet med religiösa regler och traditioner.",
+          text: "Vi ordnar rituell tvagning och svepning samt den muslimska begravningsbönen och personliga böner, enligt religiösa regler och traditioner.",
         },
         {
           title: "Transport till hemlandet",
-          text: "Med bil till Tyskland och därifrån med flyg till Pristina. Våra partner kör sedan den avlidne ända fram till begravningsplatsen.",
+          text: "Vi kör den avlidne till Tyskland och ordnar flygtransport vidare till Pristina. Våra partner tar sedan hand om transporten till begravningsplatsen.",
         },
       ],
     },
     services: {
       eyebrow: "Tjänster",
-      title: "Professionella tjänster med kompetent personal",
-      lead: "Vi hjälper till med begravning i Skandinavien och samordnar transporter till hemlandet – allt på ett ställe.",
+      title: "Begravning och transport – samordnat och tryggt",
+      lead: "Vi hjälper dig med begravningar i Sverige och samordnar transporter till Kosovo, Albanien och övriga Balkan.",
     },
     routes: {
       eyebrow: "Var vi verkar",
-      title: "Från hela Norden – hela vägen hem",
-      lead: "Vi finns i Landskrona men hjälper familjer i hela Norden och transporterar till de flesta länder på Balkan.",
+      title: "Från Norden till Balkan",
+      lead: "Vi finns i Landskrona och hjälper familjer i Sverige, Norge, Danmark och Finland med transport till de flesta länder på Balkan.",
       fromLabel: "Vi hämtar den avlidne i",
       toLabel: "Vi transporterar till",
-      note: "För övriga länder – ring oss för specifik information.",
+      note: "Kontakta oss om du vill veta mer om transport till andra länder.",
     },
     why: {
       eyebrow: "Varför oss",
       title: "Vad gör oss unika",
-      lead: "Vi känner både Balkans kultur och traditioner och svenska lagar och regler. Det gör allt enklare för familjen.",
+      lead: "Vi känner till traditionerna på Balkan och reglerna i Sverige. Det gör det enklare för familjen att få hjälp genom hela processen.",
       items: [
         {
-          title: "Snabbast i Norden",
-          text: "Får vi uppdraget en vardag på förmiddagen påbörjas resan oftast samma dag.",
+          title: "Snabb hantering",
+          text: "Om du anlitar oss en vardag på förmiddagen kan transporten ofta påbörjas samma dag.",
         },
         {
-          title: "Allt i ett paket",
-          text: "Handlingar, tvagning, ceremoni och transport – du ringer ett samtal, resten sköter vi.",
+          title: "Hjälp genom hela processen",
+          text: "Vi samordnar handlingar, tvagning, ceremoni och transport. Du får en personlig kontakt som hjälper dig hela vägen.",
         },
         {
-          title: "Förstår din kultur",
-          text: "Du behöver aldrig förklara varför något ska göras just så. Vi känner sederna och de religiösa reglerna.",
+          title: "Kunskap om traditionerna",
+          text: "Vi har kunskap om traditionerna och de religiösa reglerna som är viktiga för många familjer med rötter på Balkan.",
         },
         {
-          title: "Alltid fast pris",
-          text: "Konkurrenskraftiga priser. Alltid fast pris – aldrig några dolda eller oväntade avgifter.",
+          title: "Tydliga priser",
+          text: "Du får en offert med fast pris och tydlig information om vad som ingår.",
         },
         {
           title: "Talar ditt språk",
-          text: "Förutom svenska kommunicerar vi med anhöriga på deras modersmål – särskilt viktigt för äldre.",
+          text: "Vi talar svenska och albanska, så att du kan få information på det språk du känner dig tryggast med.",
         },
         {
-          title: "Kompetent personal",
-          text: "Utbildad personal med erfarenhet av religiösa, administrativa och juridiska frågor.",
+          title: "Erfaren personal",
+          text: "Vår personal har erfarenhet av religiösa, administrativa och juridiska frågor.",
         },
       ],
     },
     staff: {
       eyebrow: "Vår personal",
-      title: "Med respekt för den avlidne och för familjen",
+      title: "Med respekt för den avlidne och de anhöriga",
       lead: "",
-      text: "Vår personal har den utbildning och erfarenhet som krävs – religiöst, administrativt, juridiskt och traditionellt – för att utföra varje moment med största omsorg.",
+      text: "Vår personal har relevant erfarenhet av religiösa traditioner, administration och juridiska frågor. Vi hanterar varje del av uppdraget med stor omsorg.",
       points: [
-        "Tvagning och svepning enligt religiösa regler",
-        "Tvagning av avlidna kvinnor utförs av en kvinna",
-        "Xhenazabön, religiöst anförande och dua",
+        "Rituell tvagning och svepning enligt religiösa regler",
+        "En kvinna utför tvagningen av avlidna kvinnor",
+        "Muslimsk begravningsbön, religiös vägledning och personliga böner",
       ],
-      imageAlt: "Albansk imam i Sverige från Begravningsbyrå Kosova",
+      imageAlt: "Albansk imam verksam hos Begravningsbyrå Kosova i Sverige",
     },
     pricing: {
       eyebrow: "Priser",
       title: "Trygg och tydlig prisinformation",
-      lead: "Varje uppdrag är unikt, men priset är alltid fast och känt från början. Alla priser inkluderar moms.",
+      lead: "Varje uppdrag är unikt. Du får en tydlig offert med fast pris innan du bestämmer dig. Alla priser inkluderar moms.",
       coffinsFrom: "Kistor från",
     },
     partner: {
       eyebrow: "Vi samarbetar med",
-      text: "I samarbete med våra partner på Balkan hämtar vi den avlidne på flygplatsen och kör hen dit begravningen ska ske.",
+      text: "Tillsammans med våra partner på Balkan ordnar vi hämtning på flygplatsen och transport vidare till begravningsplatsen.",
     },
     faq: {
-      eyebrow: "Frågor",
+      eyebrow: "Frågor och svar",
       title: "Vanliga frågor",
       lead: "",
     },
     cta: {
       title: "Vi finns vid din sida – i varje steg",
-      text: "Ring oss så tar vi hand om allt det praktiska, så att du kan ge ett värdigt avsked till din närstående.",
+      text: "Ring oss så hjälper vi dig med det praktiska, så att du kan ta ett värdigt avsked av din närstående.",
     },
   },
 
@@ -180,83 +180,83 @@ export const sv: SiteContent = {
     header: {
       eyebrow: "Tjänster",
       title: "Begravningstjänster – helhetslösningar",
-      lead: "Vi anpassar våra tjänster efter era behov. Begravningsbyrå Kosova behandlar er närstående med högsta respekt och omsorg.",
+      lead: "Vi anpassar tjänsterna efter dina behov och bemöter din närstående med respekt och omsorg.",
     },
     items: [
       {
         id: "burial",
         anchor: "begravning",
         title: "Begravning i Sverige",
-        short: "Hela proceduren – från handlingar och bokningar till begravningen.",
+        short: "Vi hjälper dig med allt från handlingar och bokningar till själva begravningen.",
         paragraphs: [
-          "För begravningar i Sverige hjälper Begravningsbyrå Kosova till med hela proceduren: det administrativa kring den avlidne, transporter, bokningar, tider och samordning med kyrkogården.",
-          "När ni anlitar oss får ni kostnadsfri rådgivning i juridiska, praktiska och ceremoniella frågor. Vår personal har lång erfarenhet och hittar alltid rätt svar och rätt metod för just er.",
+          "Vid begravningar i Sverige hjälper vi dig med handlingar, transport, bokningar och samordning med begravningsplatsen.",
+          "När du anlitar oss ingår kostnadsfri rådgivning i juridiska, praktiska och ceremoniella frågor. Vår erfarna personal hjälper dig att hitta lösningar som passar din familj.",
         ],
       },
       {
         id: "transport",
         anchor: "transport",
         title: "Transport till hemlandet",
-        short: "Snabb och trygg transport till Kosovo, Albanien och regionen.",
+        short: "Trygg transport till Kosovo, Albanien och övriga Balkan.",
         paragraphs: [
-          "Får vi uppdraget en arbetsdag på förmiddagen kan vi oftast påbörja resan samma dag – under förutsättning att läkaren har utfärdat dödsbeviset och att det har nått Skatteverket. I annat fall har vi alla handlingar klara första kommande arbetsdag.",
-          "För snabbare transporter kör vi den avlidne med bil till Tyskland och flyger därifrån till Pristina. Flygbolag från Sverige kräver oftast förbokning som kan ta upp till två veckor, medan flygningen från Tyskland i regel kan ordnas samma dag som den avlidne anländer till flygplatsen.",
-          "I samarbete med våra partner på Balkan hämtar vi den avlidne på flygplatsen och kör hen dit begravningen ska ske – i Kosovo eller i något av regionens övriga länder.",
+          "Om du anlitar oss en vardag på förmiddagen kan transporten oftast påbörjas samma dag, förutsatt att läkaren har utfärdat dödsbeviset och att dödsfallet har registrerats hos Skatteverket. Annars är handlingarna klara nästkommande arbetsdag.",
+          "För att påskynda transporten kör vi den avlidne med bil till Tyskland och ordnar flyg vidare till Pristina. Flyg från Sverige behöver ofta bokas upp till två veckor i förväg. Från Tyskland kan flyget vanligtvis ordnas samma dag som den avlidne anländer till flygplatsen.",
+          "Tillsammans med våra partner på Balkan ordnar vi hämtning på flygplatsen och transport vidare till begravningsplatsen i Kosovo eller ett annat land i regionen.",
         ],
       },
       {
         id: "preparation",
         anchor: "tvagning",
-        title: "Tvagning och förberedelse",
-        short: "Tvagning, svepning och förberedelse enligt religiösa regler och traditioner.",
+        title: "Rituell tvagning och förberedelse",
+        short: "Tvagning och svepning enligt religiösa regler och traditioner.",
         paragraphs: [
-          "Oavsett om begravningen ska ske i Sverige eller om vi ska transportera den avlidne till hemlandet kan ni anlita oss för tvagning, svepning och förberedelse i enlighet med religiösa regler och traditioner.",
-          "Våra utbildade imamer ser till att er närstående – kvinna eller man – förbereds i enlighet med religiösa regler och våra nationella traditioner.",
+          "Oavsett om begravningen ska äga rum i Sverige eller om den avlidne ska transporteras utomlands kan du anlita oss för rituell tvagning, svepning och förberedelse enligt religiösa regler och traditioner.",
+          "Våra imamer ser till att din närstående förbereds med respekt för religiösa regler och familjens traditioner. Tvagning av avlidna kvinnor utförs av en kvinna.",
         ],
       },
       {
         id: "ceremonies",
         anchor: "ceremonier",
         title: "Ceremonier",
-        short: "Xhenazabön, religiöst anförande och dua – med professionella imamer.",
+        short: "Muslimsk begravningsbön, religiös vägledning och personliga böner.",
         paragraphs: [
-          "För den som ska begravas i Skandinavien tillhandahåller Begravningsbyrå Kosova en professionell imam som utför alla ceremonier enligt normer och traditioner och inom ramen för svensk lagstiftning.",
-          "När den avlidne är en kvinna skickar vi två personer: en kvinna som utför tvagning och övriga förberedelser av kroppen, och en manlig imam som tar hand om bönen och övriga moment.",
-          "Genom att lita på oss behöver familjen inte tänka på samordning av imamer, transportmedel, gravöppning, bön och dua. Vi hjälper till med allt ni behöver.",
+          "För begravningar i Skandinavien hjälper Begravningsbyrå Kosova till med religiösa ceremonier som följer familjens traditioner och svensk lagstiftning.",
+          "När den avlidna är en kvinna skickar vi två personer: en kvinna som utför tvagningen och förberedelserna samt en imam som leder begravningsbönen och ansvarar för övriga religiösa moment.",
+          "När du anlitar oss slipper du själv samordna imam, transport, gravöppning och begravningsbön. Vi hjälper dig att planera de delar som ingår i uppdraget.",
         ],
       },
       {
         id: "documents",
         anchor: "dokument",
-        title: "Dokument och handlingar",
-        short: "Resehandlingar och alla nödvändiga dokument – vi fixar dem.",
+        title: "Resehandlingar och dokument",
+        short: "Vi förbereder resehandlingarna och de övriga dokument som behövs.",
         paragraphs: [
-          "Så fort läkarna har utfärdat dödsbeviset påbörjar vi arbetet med resehandlingar och övriga nödvändiga dokument för en trygg transport.",
-          "Ni behöver inte ha kontakt med myndigheterna – vi fixar resten.",
+          "När läkaren har utfärdat dödsbeviset börjar vi förbereda resehandlingarna och övriga dokument som behövs för transporten.",
+          "Du behöver inte själv samordna kontakterna kring handlingarna. Vi hjälper dig genom processen.",
         ],
       },
       {
         id: "advice",
         anchor: "radgivning",
         title: "Rådgivning",
-        short: "Juridisk, praktisk och traditionell rådgivning – kostnadsfritt när ni anlitar oss.",
+        short: "Juridisk och praktisk rådgivning samt vägledning om religiösa traditioner.",
         paragraphs: [
-          "När ni anlitar oss får ni kompetent rådgivning – oavsett om det gäller juridiska, traditionella, religiösa, praktiska eller allmänna frågor. Vi stöttar er hela vägen.",
+          "När du anlitar oss får du rådgivning i juridiska och praktiska frågor samt vägledning om religiösa traditioner. Vi finns här som stöd genom hela processen.",
         ],
       },
       {
         id: "nordic",
         anchor: "norden",
         title: "Transport från övriga nordiska länder",
-        short: "Från Norge, Danmark och Finland – med samma procedur.",
+        short: "Vi ordnar transporter från Norge, Danmark och Finland.",
         paragraphs: [
-          "Vi transporterar avlidna från samtliga nordiska länder: Sverige, Norge, Danmark och Finland. Proceduren är i stort sett densamma som vid transporter från Sverige.",
-          "Hör gärna av er för detaljerad information om ert ärende.",
+          "Vi ordnar transport av avlidna från Sverige, Norge, Danmark och Finland. Upplägget liknar i stort det som gäller för transporter från Sverige.",
+          "Kontakta oss så berättar vi vad som gäller för just din situation.",
         ],
       },
     ],
     countriesTitle: "Vi transporterar avlidna till",
-    countriesNote: "För övriga länder – ring oss för specifik information.",
+    countriesNote: "Kontakta oss om du vill veta mer om transport till andra länder.",
     imageAlt: {
       transport: "Flygplan på flygplats i solnedgång – transport av avliden till hemlandet",
       ceremonies: "Imam från Begravningsbyrå Kosova",
@@ -273,21 +273,21 @@ export const sv: SiteContent = {
     },
     header: {
       eyebrow: "Om oss",
-      title: "Vi värdesätter människan – även när hen har gått bort",
-      lead: "En familjeägd begravningsbyrå med mångårig erfarenhet, specialiserad på familjer från Balkan som bor i Skandinavien.",
+      title: "Vi värnar om den avlidnes värdighet och de anhöriga",
+      lead: "Vi är en familjeägd begravningsbyrå med lång erfarenhet av att hjälpa familjer med rötter på Balkan i Skandinavien.",
     },
     highlights: [
-      "Snabbast i Norden inom transporter av avlidna",
+      "Transport av avlidna från hela Norden",
       "Stort utbud av begravningstjänster",
-      "Prisvärda transporter av avlidna i hela Skandinavien",
+      "Tydliga priser för transporter i hela Norden",
     ],
     whoTitle: "Vilka är vi?",
     paragraphs: [
-      "Begravningsbyrå Kosova är ett familjeägt företag som erbjuder begravningstjänster till invånare i Sverige, Norge, Danmark och Finland. Företaget ligger i Landskrona, men vi hjälper människor i hela Norden.",
-      "Med vår mångåriga erfarenhet och professionella personal är vi ledande inom begravningstjänster i Skandinavien – särskilt för personer som kommer från Balkan. Vi har god kunskap om kulturen och traditionerna på Balkanhalvön och förstår vikten av att varje detalj utförs korrekt och med respekt för både religiösa och kulturella normer.",
-      "Bland de mest efterfrågade tjänsterna finns tvagning och rengöring av kroppen, traditionell svepning, xhenazabönen samt andra ceremoniella moment – oavsett om den avlidne är kvinna eller man. Våra imamer och medarbetare utför samtliga moment med största omsorg, värdighet och respekt.",
-      "Vi har genom åren förenklat processen avsevärt för familjer i Norden. Tidigare kunde väntetiderna vara flera veckor – idag kan vi i många fall påbörja transporten mycket snabbt, så att den avlidne når sitt hemland inom några få dagar.",
-      "Vi utför inte bara snabba transporter – den avlidne behandlas alltid med största respekt och omsorg, i varje moment och under hela processen. Vi anpassar vår tid, våra tjänster och vår rådgivning efter varje familjs behov.",
+      "Begravningsbyrå Kosova är en familjeägd begravningsbyrå i Landskrona. Vi hjälper familjer i Sverige, Norge, Danmark och Finland med begravningar och transporter till Balkan.",
+      "Med lång erfarenhet och kunnig personal hjälper vi särskilt familjer med rötter på Balkan. Vi har god kännedom om regionens traditioner och lägger stor vikt vid att varje del av uppdraget hanteras med omsorg och respekt.",
+      "Vi hjälper bland annat till med rituell tvagning, svepning, den muslimska begravningsbönen och andra religiösa moment. Våra imamer och medarbetare utför arbetet med värdighet och respekt, oavsett om den avlidna är en kvinna eller en man.",
+      "Vi hjälper familjer att samordna transporten och de praktiska arrangemangen. I många fall kan transporten påbörjas snabbt, så att den avlidne når sin destination inom några dagar.",
+      "Vi anpassar våra tjänster och vår rådgivning efter familjens önskemål och ser till att den avlidne bemöts med respekt genom hela processen.",
     ],
     quote: "För oss är kvalitet, respekt och professionalism avgörande i allt vi gör.",
     values: {
@@ -296,14 +296,14 @@ export const sv: SiteContent = {
       lead: "",
       items: [
         { title: "Värdighet", text: "Den avlidne behandlas med respekt och omsorg i varje moment." },
-        { title: "Snabbhet", text: "Vi agerar direkt – ofta påbörjas resan samma dag." },
+        { title: "Snabb hantering", text: "Vi börjar planera transporten så snart förutsättningarna är klara." },
         { title: "Öppenhet", text: "Fast pris från början, utan dolda kostnader." },
-        { title: "Närhet", text: "En personlig kontakt som talar ditt språk, hela vägen." },
+        { title: "Personligt stöd", text: "Du får en personlig kontakt som talar svenska och albanska." },
       ],
     },
     fixedPrice: {
       title: "Alltid fasta priser",
-      text: "Vi arbetar alltid med fasta priser som inkluderar alla tjänster enligt er begäran. Resekostnader och övriga kostnader ingår i offerten. Priset baseras på vilka tjänster ni önskar och avståndet från oss. Det tillkommer aldrig några dolda eller extra kostnader – så länge inga tilläggstjänster beställs.",
+      text: "Du får en offert med fast pris utifrån de tjänster du önskar och avståndet. Offerten visar vilka kostnader som ingår. Om du vill lägga till tjänster går vi igenom eventuell prispåverkan med dig i förväg.",
     },
     imageAlt: "Två vita duvor som flyger",
   },
@@ -312,15 +312,15 @@ export const sv: SiteContent = {
     meta: {
       title: "Priser – begravningstjänster och transport av avlidna",
       description:
-        "Fasta och tydliga priser för begravning, förberedelse av den avlidne, ceremonier och transport av avlidna från Sverige. Alla priser inklusive moms.",
+        "Tydliga priser för begravning, förberedelse av den avlidne, ceremonier och transport från Sverige. Samtliga priser anges inklusive moms.",
     },
     header: {
       eyebrow: "Priser",
       title: "Trygg och tydlig prisinformation",
-      lead: "Vi ger tydlig och transparent prisinformation, så att beslut kan fattas med trygghet och klarhet.",
+      lead: "Vi förklarar vad som ingår och vad det kostar, så att du kan fatta beslut i lugn och ro.",
     },
     intro:
-      "I samband med ett dödsfall uppstår många frågor, även kring kostnader. Nedan finner du en översikt över våra priser och de tjänster som kan ingå. Varje uppdrag är unikt och vi anpassar alltid våra tjänster efter dina önskemål och behov. Tveka inte att kontakta oss om du önskar en personlig genomgång eller en detaljerad kostnadsberäkning.",
+      "När någon närstående har gått bort uppstår många frågor, även om kostnaderna. Här hittar du en översikt över våra priser och tjänster. Eftersom varje uppdrag är unikt anpassar vi hjälpen efter dina önskemål och behov. Kontakta oss gärna för ett personligt samtal eller en detaljerad offert.",
     servicesTitle: "Tjänster",
     items: {
       ceremony: {
@@ -329,11 +329,11 @@ export const sv: SiteContent = {
       },
       preparation: {
         title: "Förberedelse av den avlidne",
-        text: "Tvagning och svepning. I tjänsten ingår nödvändiga hygienartiklar såsom handdukar, schampo och övriga tvagningsmedel.",
+        text: "Rituell tvagning och svepning. Handdukar, schampo och övriga nödvändiga hygienartiklar ingår.",
       },
       coordination: {
         title: "Ceremoniell planering och samordning",
-        text: "I tjänsten ingår xhenazabön, religiöst anförande och dua i enlighet med traditionen.",
+        text: "I tjänsten ingår den muslimska begravningsbönen, religiös vägledning och personliga böner enligt traditionen.",
       },
       graveSign: {
         title: "Gravskylt",
@@ -342,15 +342,15 @@ export const sv: SiteContent = {
     },
     transport: {
       title: "Transporter",
-      text: "Vi tillämpar alltid fasta priser för både inrikes och utrikes transporter. Eftersom kostnaden beror på avstånd och omständigheter ber vi er kontakta oss för ett personligt prisförslag.",
+      text: "Vi erbjuder fasta priser för både transporter inom Sverige och internationella transporter. Priset beror på avståndet och omständigheterna. Kontakta oss så tar vi fram en offert för ditt uppdrag.",
     },
     zinc: {
       title: "Zinkkista för flygtransport",
-      text: "Insatskista i varmförzinkad plåt med plexiglas för utlandstransport. Passar alla våra modeller utom Leonardo.",
+      text: "Insatskista i varmförzinkad plåt med plexiglas för transport utomlands. Passar alla våra modeller utom Leonardo.",
     },
     coffins: {
       title: "Kistor",
-      text: "Vi har ett brett sortiment av kistor – från enkla modeller i furu till exklusiva kistor i massiv ek, samt barnkistor och extra stora modeller.",
+      text: "Vi har ett brett sortiment av kistor: från enklare modeller i furu till exklusiva modeller i ek, samt barnkistor och extra stora kistor.",
       cta: "Se hela katalogen",
     },
     note: "Alla priser anges i svenska kronor inklusive 25 % moms.",
@@ -398,11 +398,11 @@ export const sv: SiteContent = {
     pieces: "st",
     zinc: {
       title: "Zinkkista för flygtransport",
-      text: "Vid utlandstransport med flyg krävs en insatskista i varmförzinkad plåt med plexiglas. Den passar alla våra modeller utom Leonardo.",
+      text: "Vid flygtransport utomlands krävs en insatskista i varmförzinkad plåt med plexiglas. Den passar alla våra modeller utom Leonardo.",
     },
     ask: {
       title: "Frågor om kistor?",
-      text: "Vi hjälper dig gärna att välja rätt kista. Ring eller skriv till oss.",
+      text: "Vi hjälper dig gärna att välja en kista. Ring eller skriv till oss.",
     },
   },
 
@@ -415,27 +415,27 @@ export const sv: SiteContent = {
     header: {
       eyebrow: "Frågor och svar",
       title: "Vanliga frågor",
-      lead: "Hittar du inte det du söker? Tveka inte att ringa eller mejla oss. Vi svarar oftast samma dag.",
+      lead: "Hittar du inte svaret du söker? Ring eller mejla oss gärna. Vi svarar oftast samma dag.",
     },
     groups: [
       {
         title: "Allmänt",
         items: [
           {
-            q: "Vad ska jag göra när en närstående har gått bort?",
-            a: "Ring oss så snart du kan. Du får en personlig kontakt som guidar dig steg för steg och sköter allt praktiskt och alla handlingar – på svenska eller albanska.",
+            q: "Vad gör jag när en närstående har gått bort?",
+            a: "Ring oss så snart du kan. Du får en personlig kontakt som vägleder dig genom processen och hjälper till med det praktiska och handlingarna. Vi talar svenska och albanska.",
           },
           {
-            q: "Får jag fast pris?",
-            a: "Ja, våra kunder får alltid fast pris. Priset inkluderar alla tjänster enligt er begäran samt resekostnader och övriga kostnader. Det tillkommer inga dolda kostnader – så länge inga tilläggstjänster beställs.",
+            q: "Får jag en offert med fast pris?",
+            a: "Ja. Du får en offert med fast pris utifrån de tjänster du önskar. Där framgår vilka rese- och övriga kostnader som ingår. Om du vill lägga till tjänster går vi igenom eventuell prispåverkan med dig i förväg.",
           },
           {
             q: "Hur betalar jag?",
-            a: "Vi går igenom betalningen med er när ni får ert fasta prisförslag. Ring oss så förklarar vi allt.",
+            a: "Vi går igenom betalningen när du får din offert. Ring oss gärna om du har frågor.",
           },
           {
-            q: "Utför ni tvagning även av avlidna kvinnor?",
-            a: "Ja. När den avlidne är en kvinna skickar vi två personer: en kvinna som utför tvagning och förberedelser, och en imam som tar hand om xhenazabönen och övriga moment.",
+            q: "Utför ni rituell tvagning av kvinnor?",
+            a: "Ja. En kvinna utför tvagningen och förberedelserna. En imam ansvarar för den muslimska begravningsbönen och övriga religiösa moment.",
           },
         ],
       },
@@ -448,23 +448,23 @@ export const sv: SiteContent = {
           },
           {
             q: "Vilka länder transporterar ni till?",
-            a: "Kosovo, Albanien, Nordmakedonien, Montenegro, Serbien, Kroatien samt Bosnien och Hercegovina. För övriga länder – ring oss för information.",
+            a: "Vi transporterar till Kosovo, Albanien, Nordmakedonien, Montenegro, Serbien, Kroatien samt Bosnien och Hercegovina. Kontakta oss om du vill fråga om andra länder.",
           },
           {
             q: "Hur snabbt kan transporten påbörjas?",
-            a: "Får vi uppdraget en vardag på förmiddagen påbörjar vi oftast resan samma dag – under förutsättning att läkaren har utfärdat dödsbeviset och att det har nått Skatteverket. I annat fall är handlingarna klara första kommande arbetsdag.",
+            a: "Om du anlitar oss en vardag på förmiddagen kan transporten oftast påbörjas samma dag, förutsatt att läkaren har utfärdat dödsbeviset och att dödsfallet har registrerats hos Skatteverket. Annars är handlingarna klara nästkommande arbetsdag.",
           },
           {
             q: "Hur går transporten till Kosovo till?",
-            a: "Med bil till Tyskland och därifrån med flyg till Pristina. Från Sverige kräver flygbolagen ofta förbokning upp till två veckor i förväg, medan flyget från Tyskland i regel kan ordnas samma dag. Från flygplatsen kör våra partner den avlidne till begravningsplatsen.",
+            a: "Vi kör den avlidne till Tyskland och ordnar flyg vidare till Pristina. Flyg från Sverige behöver ofta bokas upp till två veckor i förväg. Från Tyskland kan flyget vanligtvis ordnas samma dag. Våra partner ordnar sedan transporten från flygplatsen till begravningsplatsen.",
           },
           {
-            q: "Vem fixar resehandlingar för den avlidne?",
-            a: "Det gör vi. Så snart läkaren har utfärdat dödsbeviset förbereder vi resehandlingar och alla övriga nödvändiga dokument. Ni behöver inte tänka på det.",
+            q: "Vem ordnar resehandlingarna för den avlidne?",
+            a: "Det gör vi. När läkaren har utfärdat dödsbeviset förbereder vi resehandlingarna och övriga dokument som behövs. Du behöver inte själv samordna det arbetet.",
           },
           {
-            q: "Får jag som anhörig åka med under transporten?",
-            a: "Det beror på hur transporten sker i det enskilda fallet. Ring oss så berättar vi vilka möjligheter som finns för er familj.",
+            q: "Kan jag som anhörig följa med under transporten?",
+            a: "Det beror på hur transporten ordnas i det enskilda fallet. Ring oss så berättar vi vilka möjligheter som finns.",
           },
         ],
       },
@@ -473,41 +473,41 @@ export const sv: SiteContent = {
         items: [
           {
             q: "Kan jag beställa enbart en kista?",
-            a: "Ja. Vid separat beställning av kista, utan övriga begravningstjänster, tillkommer fraktkostnad. Vid ett fullständigt begravningsuppdrag ingår transporten av kistan.",
+            a: "Ja. Om du beställer enbart en kista tillkommer en fraktkostnad. Vid ett fullständigt begravningsuppdrag ingår transporten av kistan.",
           },
           {
             q: "Behövs en zinkkista vid flygtransport?",
-            a: "Ja, vid utlandstransport med flyg används en insatskista i zink med plexiglas. Vi ordnar den – priset är 3 495 kr.",
+            a: "Ja. Vid flygtransport utomlands krävs en insatskista av zink med plexiglas. Vi ordnar den; priset är 3 495 kr.",
           },
         ],
       },
     ],
     stillQuestions: {
       title: "Har du fler frågor?",
-      text: "Ring eller skriv till oss – vi svarar oftast samma dag.",
+      text: "Ring eller skriv till oss. Vi svarar oftast samma dag.",
     },
   },
 
   contact: {
     meta: {
-      title: "Kontakt – ring eller skriv till oss",
+      title: "Kontakta oss – ring eller skriv",
       description:
-        "Kontakta Begravningsbyrå Kosova i Landskrona: telefon och WhatsApp +46 72 900 40 77, e-post info@bgkosova.se. Borgmästaregatan 6, 261 32 Landskrona.",
+        "Kontakta Begravningsbyrå Kosova i Landskrona på telefon eller WhatsApp: +46 72 900 40 77. Du kan också mejla info@bgkosova.se eller besöka oss på Borgmästaregatan 6, 261 32 Landskrona.",
     },
     header: {
       eyebrow: "Kontakt",
       title: "Kontakta oss",
-      lead: "Ett samtal räcker – vi sköter resten. Du kan också skriva till oss på WhatsApp eller via e-post.",
+      lead: "Ring oss så hjälper vi dig vidare. Du kan också kontakta oss via WhatsApp eller e-post.",
     },
     urgent: {
-      title: "Vid brådskande ärenden – ring",
-      text: "Telefon är det snabbaste sättet. Vi talar svenska och albanska.",
+      title: "Brådskande ärende? Ring oss",
+      text: "Det går snabbast att ringa. Vi talar svenska och albanska.",
     },
     detailsTitle: "Våra kontaktuppgifter",
     responseTime: "Vi svarar oftast samma dag.",
     form: {
       title: "Skicka ett meddelande",
-      lead: "Fyll i formuläret så kontaktar vi dig så snart som möjligt.",
+      lead: "Fyll i formuläret så hör vi av oss så snart som möjligt.",
       name: "För- och efternamn",
       phone: "Telefon",
       email: "E-post",
@@ -529,13 +529,13 @@ export const sv: SiteContent = {
       successText: "Vi kontaktar dig så snart som möjligt. Vid brådskande ärenden – ring oss.",
       error: "Meddelandet kunde inte skickas. Ring oss eller försök igen.",
       notConfigured: "Formuläret är inte aktivt just nu. Ring eller mejla oss istället.",
-      invalid: "Fyll i namn, telefon eller e-post, samt ett meddelande.",
-      privacy: "Vi använder dina uppgifter enbart för att besvara ditt meddelande.",
+      invalid: "Fyll i ditt namn och meddelande samt antingen telefonnummer eller e-postadress.",
+      privacy: "Vi använder dina uppgifter endast för att besvara ditt meddelande.",
       privacyLink: "Integritetspolicy",
     },
     map: {
       title: "Hitta hit",
-      show: "Visa karta",
+      show: "Visa kartan",
       notice: "Kartan laddas från Google Maps.",
       open: "Öppna i Google Maps",
     },
@@ -544,63 +544,63 @@ export const sv: SiteContent = {
   privacy: {
     meta: {
       title: "Integritetspolicy",
-      description: "Så behandlar Begravningsbyrå Kosova de personuppgifter du lämnar till oss.",
+      description: "Information om hur Begravningsbyrå Kosova behandlar de personuppgifter du lämnar till oss.",
     },
     header: {
       eyebrow: "Integritet",
       title: "Integritetspolicy",
-      lead: "Så behandlar vi dina personuppgifter, i enlighet med dataskyddsförordningen (GDPR).",
+      lead: "Här kan du läsa hur vi behandlar dina personuppgifter enligt dataskyddsförordningen (GDPR).",
     },
     updated: "Uppdaterad",
     sections: [
       {
         title: "Personuppgiftsansvarig",
         body: [
-          "Begravningsbyrå Kosova, Borgmästaregatan 6, 261 32 Landskrona, är personuppgiftsansvarig för behandlingen av personuppgifter på denna webbplats. Frågor om integritet skickas till info@bgkosova.se.",
+          "Begravningsbyrå Kosova, med adress Borgmästaregatan 6, 261 32 Landskrona, är personuppgiftsansvarig för behandlingen av personuppgifter på webbplatsen. Om du har frågor om hur dina uppgifter behandlas kan du kontakta oss på info@bgkosova.se.",
         ],
       },
       {
         title: "Vilka uppgifter vi behandlar",
         body: [
-          "När du kontaktar oss via formuläret, e-post eller WhatsApp behandlar vi de uppgifter du lämnar: namn, telefonnummer, e-postadress och innehållet i ditt meddelande.",
-          "När du anlitar oss behandlar vi även de uppgifter om den avlidne och de anhöriga som behövs för att utföra uppdraget och ta fram de handlingar som krävs enligt lag.",
+          "När du kontaktar oss via formuläret, e-post eller WhatsApp behandlar vi de uppgifter du lämnar, till exempel namn, telefonnummer, e-postadress och meddelandets innehåll.",
+          "När du anlitar oss behandlar vi också de uppgifter om den avlidne och de anhöriga som behövs för att utföra uppdraget och ta fram de handlingar som krävs enligt lag.",
         ],
       },
       {
         title: "Varför vi behandlar dem",
         body: [
-          "För att besvara din fråga, lämna offert och utföra det uppdrag du beställer. Den rättsliga grunden är vårt berättigade intresse av att besvara din förfrågan, fullgörande av avtal samt rättsliga förpliktelser (till exempel bokföring).",
+          "Vi behandlar uppgifterna för att besvara dina frågor, lämna en offert och utföra det uppdrag du beställer. Den rättsliga grunden är vårt berättigade intresse av att hantera din förfrågan, att fullgöra ett avtal och att uppfylla rättsliga skyldigheter, till exempel bokföringskrav.",
         ],
       },
       {
         title: "Hur länge vi sparar dem",
         body: [
-          "Meddelanden sparas bara så länge som behövs för att besvara dig och utföra uppdraget. Uppgifter som vi enligt lag måste spara (till exempel räkenskapsinformation) sparas under den tid lagen kräver.",
+          "Vi sparar meddelanden så länge det behövs för att besvara dina frågor och utföra uppdraget. Uppgifter som måste sparas enligt lag, till exempel räkenskapsinformation, sparas under den tid som lagen kräver.",
         ],
       },
       {
         title: "Vem som får ta del av uppgifterna",
         body: [
-          "Vi säljer aldrig dina uppgifter och delar dem inte för marknadsföring. De delas endast när det behövs för uppdraget – till exempel med myndigheter, flygbolag och våra transportpartner – samt med tekniska leverantörer som hjälper oss att skicka e-post och driva webbplatsen.",
+          "Vi säljer inte dina uppgifter och använder dem inte för marknadsföring. Vi delar dem bara när det behövs för uppdraget, till exempel med myndigheter, flygbolag och transportpartner. Vi kan också dela uppgifter med tekniska leverantörer som hjälper oss att skicka e-post och driva webbplatsen.",
         ],
       },
       {
         title: "Cookies",
         body: [
-          "Webbplatsen använder inga cookies för reklam eller spårning. Google-kartan laddas först när du själv klickar för att visa den.",
+          "Webbplatsen använder inte cookies för reklam eller spårning. Google Maps-kartan laddas först när du väljer att visa den.",
         ],
       },
       {
         title: "Dina rättigheter",
         body: [
-          "Du har rätt att begära tillgång till, rättelse eller radering av dina uppgifter samt att invända mot behandlingen. Kontakta oss på info@bgkosova.se. Om du anser att vi behandlar dina uppgifter felaktigt kan du lämna klagomål till Integritetsskyddsmyndigheten (IMY).",
+          "Du har rätt att begära tillgång till dina uppgifter, få felaktiga uppgifter rättade eller be att de raderas. Du kan också invända mot behandlingen. Kontakta oss på info@bgkosova.se. Om du anser att vi behandlar dina uppgifter felaktigt kan du lämna klagomål till Integritetsskyddsmyndigheten (IMY).",
         ],
       },
     ],
   },
 
   footer: {
-    about: "Familjeägd begravningsbyrå i Landskrona. Transport av avlidna från Norden till Kosovo, Albanien och hela Balkan.",
+    about: "Familjeägd begravningsbyrå i Landskrona. Vi ordnar transporter av avlidna från Norden till Kosovo, Albanien och övriga Balkan.",
     navTitle: "Sidor",
     contactTitle: "Kontakt",
     rights: "Alla rättigheter förbehållna.",

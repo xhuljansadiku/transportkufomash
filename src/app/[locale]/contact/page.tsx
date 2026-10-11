@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             className="group block rounded-[2rem] bg-navy-900 p-8 text-white transition hover:bg-navy-950"
           >
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-300">{c.urgent.title}</p>
-            <p className="mt-4 flex items-center gap-3 font-serif text-[2.3rem] font-semibold leading-none">
+            <p className="mt-4 flex items-center gap-3 font-sans text-[2.3rem] font-semibold leading-none">
               <Phone className="h-7 w-7 text-brass-300" aria-hidden="true" />
               {site.phone.display}
             </p>

@@ -11,7 +11,7 @@ type Props = {
 
 export function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props) {
   return (
-    <section className="relative overflow-hidden border-b border-navy-900/[0.06] bg-ivory-100">
+    <section className="hero-surface relative overflow-hidden border-b border-navy-900/[0.06]">
       <Arch />
       <div className="container relative py-14 sm:py-20">
         <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm text-ink-muted">

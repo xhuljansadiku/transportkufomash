@@ -95,7 +95,7 @@ export default async function CoffinsPage({ params }: LocaleParams) {
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/75">{k.zinc.text}</p>
             </div>
             <div className="lg:col-span-4 lg:text-right">
-              <p className="font-serif text-5xl font-semibold">{formatSek(zincCoffin.price)}</p>
+              <p className="font-sans text-5xl font-semibold">{formatSek(zincCoffin.price)}</p>
               <p className="mt-2 text-sm text-white/60">
                 {k.specs.article}: {zincCoffin.article}
               </p>
@@ -162,7 +162,7 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
             <p className="text-sm text-ink-muted">{coffin.finish[locale]}</p>
           </div>
           <p className="shrink-0 text-right">
-            <span className="whitespace-nowrap font-serif text-[1.65rem] font-semibold leading-none text-navy-900">
+            <span className="whitespace-nowrap font-sans text-[1.65rem] font-semibold leading-none text-navy-900">
               {formatSek(coffin.price)}
             </span>
             <span className="mt-1 block text-[0.7rem] uppercase tracking-wider text-ink-muted">{t.common.vatIncluded}</span>

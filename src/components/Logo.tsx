@@ -15,7 +15,7 @@ export function Logo({ tagline, light = false }: { tagline: string; light?: bool
       />
       <span className="leading-none">
         <span
-          className={`block max-w-[9.5rem] font-serif text-[1.2rem] font-semibold leading-[1.05] tracking-tight sm:max-w-none sm:text-[1.45rem] ${
+          className={`block max-w-[9.5rem] font-sans text-[1.2rem] font-semibold leading-[1.05] tracking-tight sm:max-w-none sm:text-[1.45rem] ${
             light ? "text-white" : "text-navy-900"
           }`}
         >

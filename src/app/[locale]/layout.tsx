@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,14 +12,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/params";
 import { absoluteUrl } from "@/lib/seo";
 import "../globals.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const sans = Inter({
+const manrope = Manrope({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
@@ -79,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   };
 
   return (
-    <html lang={locale} className={`${serif.variable} ${sans.variable}`}>
+    <html lang={locale} className={manrope.variable}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Header locale={locale} />

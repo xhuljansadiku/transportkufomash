@@ -13,28 +13,11 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-async function loadSerif(text: string) {
-  try {
-    const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&text=${encodeURIComponent(text)}`)
-    ).text();
-    const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    const res = await fetch(url);
-    return res.ok ? await res.arrayBuffer() : null;
-  } catch {
-    return null; // fall back to the built-in sans font when offline
-  }
-}
-
 export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = getContent(locale === "sv" ? "sv" : "sq");
   const title = t.home.hero.title;
   const logo = await readFile(join(process.cwd(), "public/logo.png"));
-  const serif = await loadSerif(
-    `Begravningsbyrå Kosova${title}${t.meta.tagline.toUpperCase()}${site.phone.display}transportkufomash.se`,
-  );
 
   return new ImageResponse(
     <div
@@ -47,7 +30,6 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
         padding: "72px 80px",
         background: "linear-gradient(135deg, #1f1d4b 0%, #292761 60%, #322f6c 100%)",
         color: "white",
-        fontFamily: serif ? "Serif" : undefined,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
@@ -72,6 +54,6 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
         <span>transportkufomash.se</span>
       </div>
     </div>,
-    { ...size, fonts: serif ? [{ name: "Serif", data: serif, weight: 600, style: "normal" }] : undefined },
+    size,
   );
 }

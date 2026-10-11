@@ -46,7 +46,6 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       boxShadow: {
         soft: "0 1px 2px rgba(20,19,50,.04), 0 8px 24px -12px rgba(20,19,50,.12)",

@@ -15,14 +15,14 @@
   h1,
   h2,
   h3 {
-    @apply font-serif text-navy-900;
+    @apply font-sans text-navy-900;
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
-  /* Lining figures: Cormorant's default old-style numerals make prices hard to scan. */
-  .font-serif,
+  /* Keep prices and headings easy to scan with lining numerals. */
+  .font-sans,
   h1,
   h2,
   h3 {
@@ -49,6 +49,12 @@
 }
 
 @layer components {
+  .hero-surface {
+    background:
+      radial-gradient(ellipse at 78% 16%, rgb(202 168 112 / 0.16), transparent 36%),
+      linear-gradient(130deg, #fcfbf8 0%, #f7f3ec 55%, #f2ece1 100%);
+  }
+
   .eyebrow {
     @apply inline-flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-brass-600;
   }
@@ -64,10 +70,10 @@
   }
 
   .h-display {
-    @apply font-serif text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.01em] sm:text-5xl lg:text-[4rem];
+    @apply font-sans text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-[4rem];
   }
   .h-section {
-    @apply font-serif text-[2.1rem] font-semibold leading-[1.1] sm:text-[2.6rem];
+    @apply font-sans text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem];
   }
   .lead {
     @apply text-lg leading-relaxed text-ink-soft;
