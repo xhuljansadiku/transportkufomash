@@ -281,7 +281,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <p className="eyebrow shrink-0">{h.partner.eyebrow}</p>
           <Image
             src={partnerLogo}
-            alt="ATDHEU – Transport kufomash, Bestattungen & Überführungen"
+            alt="ATDHEU, partner për transport kufomash në Ballkan"
             className="h-auto w-56 shrink-0"
           />
           <p className="max-w-xl text-ink-soft">{h.partner.text}</p>

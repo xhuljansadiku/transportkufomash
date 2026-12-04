@@ -151,7 +151,7 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
       <div className="border-b border-navy-900/[0.05] bg-white">
         <Image
           src={`/images/kistor/${coffin.slug}.webp`}
-          alt={`${coffin.name} – ${coffin.finish[locale]}`}
+          alt={`${coffin.name}, ${coffin.finish[locale]}`}
           width={480}
           height={270}
           sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"

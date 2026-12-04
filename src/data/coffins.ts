@@ -80,7 +80,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "Våra enklaste och mest prisvärda kistor i obehandlad massiv furu.",
-        "Träkvalitet bas som innehåller färgskiftningar och ifyllningar med träplugg.",
+        "Träkvalitet bas med färgskiftningar och kvistar som fyllts med träplugg.",
       ],
     },
     coffins: [
@@ -110,7 +110,7 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Videdal", "Videdal"),
     points: {
       sq: ["Arkivol i thjeshtë kafe me fund të veshur.", "Dru i cilësisë bazë, me nyje të mbushura me tapa druri."],
-      sv: ["En enkel brun kista med klädd botten.", "Träkvalitet bas som innehåller ifyllningar med träplugg."],
+      sv: ["En enkel brun kista med klädd botten.", "Träkvalitet bas med kvistar som fyllts med träplugg."],
     },
     coffins: [c("videdal-brun", "Videdal brun", "A2050", 4700, f("Kafe", "Brun bets"), { ...base, wood: "basic" })],
   },
@@ -124,7 +124,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "Profilerad kista i massiv furu i tre olika utföranden.",
-        "Träkvalitet standard med ett fåtal kvistar, klädd i bottendelen med quiltat tyg.",
+        "Träkvalitet standard med få kvistar. Botten är klädd med quiltat tyg.",
       ],
     },
     coffins: [
@@ -143,7 +143,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "En vacker kista med ingraverad avskedshälsning ”Vila i frid” på lockets långsidor.",
-        "Klädd i botten med quiltat tyg och finns i fem solidfärger i allmogestil.",
+        "Botten är klädd med quiltat tyg. Finns i fem färger i allmogestil.",
       ],
     },
     coffins: [
@@ -164,7 +164,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "Massiv furu med vackra frästa profileringar och med inredd botten och lock i quiltat tyg.",
-        "Dold skruvning – skruvarna syns inte när locket är monterat.",
+        "Dold skruvning: skruvarna syns inte när locket är monterat.",
       ],
     },
     coffins: [
@@ -183,7 +183,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "Sober träkista i klassisk form, målad, med inredd botten och lock i quiltat tyg.",
-        "Dold skruvning – skruvarna syns inte när locket är monterat.",
+        "Dold skruvning: skruvarna syns inte när locket är monterat.",
       ],
     },
     coffins: [
@@ -276,7 +276,7 @@ export const coffinFamilies: CoffinFamily[] = [
         "Me skenën e Darkës së Fundit të gdhendur në anët e arkivolit. Kapaku dhe fundi të veshur.",
         "I miratuar vetëm për varrim në tokë.",
       ],
-      sv: ["Fräst bild av sista måltiden på kistsidorna; klädd i lock och botten.", "Endast godkänd för jordbegravning."],
+      sv: ["Kistsidorna har en fräst bild av den sista måltiden. Lock och botten är klädda.", "Endast godkänd för jordbegravning."],
     },
     coffins: [
       c("leonardo", "Leonardo", "H9138", 9330, f("E errët", "Mörkbetsad"), {
@@ -344,7 +344,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
       sv: [
         "Ellinge är vår barnkista och finns i fyra storlekar från 45 cm till 160 cm.",
-        "Kistan är klädd i botten och är målad i solidvit färg.",
+        "Kistan har klädd botten och är målad i vitt.",
       ],
     },
     coffins: [

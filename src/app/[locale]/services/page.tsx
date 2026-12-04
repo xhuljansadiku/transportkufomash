@@ -77,10 +77,13 @@ export default async function ServicesPage({ params }: LocaleParams) {
                 )}
               </div>
               <div className="flex flex-col justify-center p-7 text-center sm:p-10 sm:text-left lg:p-14">
-                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 sm:mx-0">
-                  <ServiceIcon id={item.id} className="h-5 w-5" />
-                </span>
-                <h2 id={`${item.anchor}-title`} className="mt-5 text-[2rem] font-semibold leading-tight sm:text-[2.3rem]">
+                {/* Without a photo the icon panel already shows the icon, so it is not repeated here. */}
+                {image && (
+                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 sm:mx-0">
+                    <ServiceIcon id={item.id} className="h-5 w-5" />
+                  </span>
+                )}
+                <h2 id={`${item.anchor}-title`} className="text-[2rem] font-semibold leading-tight sm:text-[2.3rem]">
                   {item.title}
                 </h2>
                 <div className="prose-body mt-5 leading-relaxed text-ink-soft">

@@ -6,7 +6,7 @@ export const sq: SiteContent = {
     siteName: "Begravningsbyrå Kosova",
     tagline: "Transport i të ndjerëve nga Skandinavia",
     defaultDescription:
-      "Transport i të ndjerëve nga Suedia, Norvegjia, Danimarka dhe Finlanda drejt Kosovës, Shqipërisë dhe vendeve të tjera të Ballkanit. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet – me çmim fiks.",
+      "Transport i të ndjerëve nga Suedia, Norvegjia, Danimarka dhe Finlanda drejt Kosovës, Shqipërisë dhe vendeve të tjera të Ballkanit. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet, me çmim fiks.",
   },
   nav: {
     home: "Ballina",
@@ -18,7 +18,7 @@ export const sq: SiteContent = {
     privacy: "Privatësia",
     menu: "Menuja",
     close: "Mbyllni menunë",
-    skip: "Kalo te përmbajtja",
+    skip: "Kaloni te përmbajtja",
     language: "Gjuha",
   },
   common: {
@@ -26,7 +26,7 @@ export const sq: SiteContent = {
     callNow: "Na telefononi",
     whatsapp: "WhatsApp",
     whatsappMessage: "Përshëndetje, kam nevojë për ndihmë me transportin e një të ndjeri.",
-    backToTop: "Kthehu në krye",
+    backToTop: "Kthehuni në krye",
     email: "Emaili",
     writeUs: "Na shkruani",
     readMore: "Lexoni më shumë",
@@ -55,7 +55,7 @@ export const sq: SiteContent = {
     meta: {
       title: "Transporti i të ndjerëve nga Suedia drejt Kosovës dhe rajonit",
       description:
-        "Transport i shpejtë dhe i sigurt i të ndjerëve nga Skandinavia drejt vendlindjes. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet – me çmim fiks. Na telefononi: +46 72 900 40 77.",
+        "Transport i shpejtë dhe i sigurt i të ndjerëve nga Skandinavia drejt vendlindjes. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet, me çmim fiks. Na telefononi: +46 72 900 40 77.",
     },
     hero: {
       title: "Transport kufomash nga Skandinavia drejt vendlindjes",
@@ -213,7 +213,7 @@ export const sq: SiteContent = {
     countriesTitle: "Vendet ku transportojmë të ndjerin",
     countriesNote: "Për destinacione të tjera, na telefononi për më shumë informacion.",
     imageAlt: {
-      transport: "Aeroplan në aeroport në perëndim të diellit – transport i të ndjerit drejt vendlindjes",
+      transport: "Aeroplan në aeroport në perëndim të diellit",
       ceremonies: "Hoxhë nga stafi i Begravningsbyrå Kosova",
       documents: "Nënshkrimi i dokumenteve për transportin e të ndjerit",
       nordic: "Aeroplan që ngrihet nga aeroporti",
@@ -222,7 +222,7 @@ export const sq: SiteContent = {
 
   about: {
     meta: {
-      title: "Rreth nesh – agjenci funerale në Landskrona",
+      title: "Rreth nesh: agjenci funerale në Landskrona",
       description:
         "Begravningsbyrå Kosova është agjenci funerale në Landskrona që ofron shërbime funerale dhe transport të të ndjerëve për familjet me prejardhje nga Ballkani që jetojnë në Suedi, Norvegji, Danimarkë dhe Finlandë.",
     },
@@ -239,7 +239,7 @@ export const sq: SiteContent = {
     whoTitle: "Kush jemi ne?",
     paragraphs: [
       "Begravningsbyrå Kosova ofron shërbime funerale në Suedi, Norvegji, Danimarkë dhe Finlandë. Jemi të vendosur në Landskrona dhe u shërbejmë familjeve në të gjithë rajonin nordik.",
-      "Falë përvojës shumëvjeçare dhe stafit profesional, jemi ndër agjencitë kryesore funerale në Skandinavi, veçanërisht për familjet me prejardhje nga Ballkani. E njohim mirë kulturën dhe traditat e rajonit dhe e dimë sa e rëndësishme është që çdo hollësi të trajtohet me kujdes e respekt.",
+      "Falë përvojës shumëvjeçare dhe stafit profesional, jemi ndër agjencitë funerale kryesore në Skandinavi, veçanërisht për familjet me prejardhje nga Ballkani. E njohim mirë kulturën dhe traditat e rajonit dhe e dimë sa e rëndësishme është që çdo hollësi të trajtohet me kujdes e respekt.",
       "Ndër shërbimet tona më të kërkuara janë larja dhe përgatitja e të ndjerit, qefinosja sipas traditës, namazi i xhenazes dhe organizimi i riteve të tjera. Hoxhët dhe stafi ynë i kryejnë këto shërbime me dinjitet dhe respekt, pavarësisht nëse i ndjeri është burrë apo grua.",
       "Dikur, familjet duhej të prisnin me javë për të organizuar transportin. Sot, në shumë raste, i ndjeri mbërrin në vendlindje brenda pak ditësh.",
       "Përveç organizimit të shpejtë të transportit, kujdesemi që i ndjeri të trajtohet me respekt në çdo hap. Kohën, shërbimet dhe këshillat tona i përshtatim sipas nevojave të secilës familje.",
@@ -265,7 +265,7 @@ export const sq: SiteContent = {
 
   coffins: {
     meta: {
-      title: "Arkivolet – katalogu dhe çmimet",
+      title: "Arkivolet: katalogu dhe çmimet",
       description:
         "Katalogu i arkivoleve të Begravningsbyrå Kosova, me çmime për modele të thjeshta, klasike dhe luksoze, modele për fëmijë, përmasa XL dhe arkivol zinku për transport ajror.",
     },
@@ -278,7 +278,7 @@ export const sq: SiteContent = {
       "Të gjitha çmimet përfshijnë TVSH-në (25%).",
       "Nëse na besoni organizimin e plotë të funeralit, transporti i arkivolit përfshihet në çmim.\nNëse porositni vetëm arkivolin, transporti paguhet veçmas.",
     ],
-    jumpTo: "Shko te",
+    jumpTo: "Shkoni te",
     models: "modele",
     model: "model",
     specs: {
@@ -322,7 +322,7 @@ export const sq: SiteContent = {
     header: {
       eyebrow: "Pyetje të shpeshta",
       title: "Pyetjet më të shpeshta",
-      lead: "Nëse nuk e gjeni përgjigjen që kërkoni, na telefononi ose na shkruani. Zakonisht ju përgjigjemi po atë ditë.",
+      lead: "Përgjigje për pyetjet që na bëjnë më shpesh familjet.",
     },
     groups: [
       {
@@ -341,7 +341,7 @@ export const sq: SiteContent = {
             a: "Mënyrën e pagesës e sqarojmë kur ju paraqesim ofertën me çmim fiks. Na telefononi dhe do t'ju shpjegojmë gjithçka.",
           },
           {
-            q: "A e kryeni larjen e të ndjerave?",
+            q: "A e kryeni larjen e grave të ndjera?",
             a: "Po. Kur e ndjera është grua, dërgojmë dy persona: një grua që kryen larjen dhe përgatitjen, si dhe një hoxhë që kujdeset për namazin e xhenazes dhe ritet e tjera.",
           },
         ],
@@ -355,7 +355,7 @@ export const sq: SiteContent = {
           },
           {
             q: "Drejt cilave vende e organizoni transportin?",
-            a: "Drejt Kosovës, Shqipërisë, Maqedonisë së Veriut, Malit të Zi, Serbisë, Kroacisë dhe Bosnjë-Hercegovinës. Për destinacione të tjera, na telefononi.",
+            a: "Drejt Kosovës, Shqipërisë, Maqedonisë së Veriut, Malit të Zi, Serbisë, Kroacisë dhe Bosnjës e Hercegovinës. Për destinacione të tjera, na telefononi.",
           },
           {
             q: "Sa shpejt mund të niset transporti?",
@@ -397,7 +397,7 @@ export const sq: SiteContent = {
 
   contact: {
     meta: {
-      title: "Na kontaktoni – me telefon ose me shkrim",
+      title: "Na kontaktoni me telefon, WhatsApp ose email",
       description:
         "Kontaktoni Begravningsbyrå Kosova në Landskrona me telefon ose WhatsApp në numrin +46 72 900 40 77, ose na shkruani në info@bgkosova.se. Borgmästaregatan 6, 261 32 Landskrona.",
     },
@@ -419,14 +419,14 @@ export const sq: SiteContent = {
       phone: "Telefoni",
       email: "Adresa e emailit",
       topic: "Për çfarë bëhet fjalë?",
-      topics: ["Transporti drejt vendlindjes", "Varrimi në Suedi ose Skandinavi", "Larja dhe përgatitja", "Arkivolet", "Pyetje tjetër"],
+      topics: ["Transporti drejt vendlindjes", "Varrimi në Suedi ose në vendet nordike", "Larja dhe përgatitja", "Arkivolet", "Pyetje tjetër"],
       message: "Mesazhi",
       messagePlaceholder: "Si mund t'ju ndihmojmë?",
       required: "i detyrueshëm",
       optional: "opsional",
-      submit: "Dërgo mesazhin",
+      submit: "Dërgoni mesazhin",
       sending: "Duke u dërguar…",
-      success: "Faleminderit – mesazhi u dërgua.",
+      success: "Faleminderit, mesazhi u dërgua.",
       successText: "Do t'ju kontaktojmë sa më shpejt. Në raste urgjente, na telefononi.",
       error: "Mesazhi nuk u dërgua. Ju lutemi na telefononi ose provoni përsëri.",
       notConfigured: "Formulari nuk është aktiv për momentin. Ju lutemi, na telefononi ose na shkruani me email.",
@@ -482,13 +482,13 @@ export const sq: SiteContent = {
       {
         title: "Kush tjetër ka qasje në të dhënat tuaja?",
         body: [
-          "Nuk i shesim të dhënat dhe nuk i ndajmë për qëllime marketingu. I ndajmë vetëm kur kjo është e nevojshme për shërbimin, për shembull me autoritetet, linjat ajrore dhe partnerët tanë të transportit. Të dhënat mund t'u jepen edhe ofruesve teknikë që na ndihmojnë të dërgojmë email-e dhe të mirëmbajmë faqen.",
+          "Nuk i shesim të dhënat dhe nuk i ndajmë për qëllime marketingu. I ndajmë vetëm kur kjo është e nevojshme për shërbimin, për shembull me autoritetet, linjat ajrore dhe partnerët tanë të transportit. Të dhënat mund t'u jepen edhe ofruesve teknikë që na ndihmojnë të dërgojmë emaile dhe të mirëmbajmë faqen.",
         ],
       },
       {
         title: "Skedarët cookie",
         body: [
-          "Kjo faqe nuk përdor cookies për reklama ose gjurmim. Harta e Google ngarkohet vetëm kur klikoni për ta shfaqur.",
+          "Kjo faqe nuk përdor skedarë cookie për reklama ose gjurmim. Harta e Google ngarkohet vetëm kur klikoni për ta shfaqur.",
         ],
       },
       {
@@ -511,6 +511,6 @@ export const sq: SiteContent = {
   notFound: {
     title: "Faqja nuk u gjet",
     text: "Faqja që kërkoni nuk ekziston ose është zhvendosur.",
-      back: "Kthehuni në faqen kryesore",
+    back: "Kthehuni në faqen kryesore",
   },
 };

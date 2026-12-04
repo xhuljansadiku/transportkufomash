@@ -17,7 +17,7 @@ export const sv: SiteContent = {
     contact: "Kontakt",
     privacy: "Integritetspolicy",
     menu: "Meny",
-    close: "Stäng",
+    close: "Stäng menyn",
     skip: "Hoppa till innehållet",
     language: "Språk",
   },
@@ -31,8 +31,8 @@ export const sv: SiteContent = {
     writeUs: "Skriv till oss",
     readMore: "Läs mer",
     allServices: "Alla tjänster",
-      seeCoffins: "Se kistkatalogen",
-      vatIncluded: "inkl. moms",
+    seeCoffins: "Se kistkatalogen",
+    vatIncluded: "inkl. moms",
     phone: "Telefon",
     address: "Adress",
     breadcrumbHome: "Hem",
@@ -53,12 +53,12 @@ export const sv: SiteContent = {
 
   home: {
     meta: {
-      title: "Begravningsbyrå i Landskrona – transport av avlidna till Balkan",
+      title: "Begravningsbyrå i Landskrona med transport av avlidna till Balkan",
       description:
         "Trygga transporter av avlidna från Norden till Kosovo, Albanien och övriga Balkan. Rituell tvagning, svepning, muslimsk begravningsbön och nödvändiga handlingar till fast pris. Ring oss: +46 72 900 40 77.",
     },
     hero: {
-      title: "Vi finns vid din sida – hela vägen hem",
+      title: "Transport av avlidna från Skandinavien till hemlandet",
       lead: "Vi tar hand om allt från handlingar och tvagning till transporten till Kosovo, Albanien och övriga Balkan.\nMed värdighet, respekt för traditionen och fast pris.",
       badgeTitle: "Avresa samma dag",
       badgeText: "Om du kontaktar oss på förmiddagen, vardagar",
@@ -128,14 +128,14 @@ export const sv: SiteContent = {
 
   services: {
     meta: {
-      title: "Tjänster – begravning i Sverige och transport till hemlandet",
+      title: "Begravning i Sverige och transport till hemlandet",
       description:
         "Begravning i Sverige, transport av avlidna till Kosovo, Albanien och Balkan, tvagning och förberedelse, handlingar, ceremonier och kostnadsfri rådgivning.",
     },
     header: {
       eyebrow: "Tjänster",
-      title: "Begravningstjänster – helhetslösningar",
-      lead: "Vi anpassar tjänsterna efter dina behov och bemöter din närstående med respekt och omsorg.",
+      title: "Kompletta begravningstjänster",
+      lead: "Vi anpassar tjänsterna efter dina behov.\nVi bemöter din närstående med största respekt och omsorg.",
     },
     items: [
       {
@@ -177,7 +177,7 @@ export const sv: SiteContent = {
         paragraphs: [
           "För begravningar i Skandinavien hjälper Begravningsbyrå Kosova till med religiösa ceremonier som följer familjens traditioner och svensk lagstiftning.",
           "När den avlidna är en kvinna skickar vi två personer: en kvinna som utför tvagningen och förberedelserna samt en imam som leder begravningsbönen och ansvarar för övriga religiösa moment.",
-          "När du anlitar oss slipper du själv samordna imam, transport, gravöppning och begravningsbön. Vi hjälper dig att planera de delar som ingår i uppdraget.",
+          "När du anlitar oss slipper du själv samordna imam, transport, gravöppning och begravningsbön. Det tar vi hand om.",
         ],
       },
       {
@@ -187,7 +187,7 @@ export const sv: SiteContent = {
         short: "Vi förbereder resehandlingarna och de övriga dokument som behövs.",
         paragraphs: [
           "När läkaren har utfärdat dödsbeviset börjar vi förbereda resehandlingarna och övriga dokument som behövs för transporten.",
-          "Du behöver inte själv samordna kontakterna kring handlingarna. Vi hjälper dig genom processen.",
+          "Du behöver inte kontakta några myndigheter. Vi tar hand om handlingarna.",
         ],
       },
       {
@@ -213,7 +213,7 @@ export const sv: SiteContent = {
     countriesTitle: "Vi transporterar avlidna till",
     countriesNote: "Kontakta oss om du vill veta mer om transport till andra länder.",
     imageAlt: {
-      transport: "Flygplan på flygplats i solnedgång – transport av avliden till hemlandet",
+      transport: "Flygplan på flygplats i solnedgång",
       ceremonies: "Imam från Begravningsbyrå Kosova",
       documents: "Undertecknande av handlingar för transport av avliden",
       nordic: "Flygplan som lyfter från flygplatsen",
@@ -222,13 +222,13 @@ export const sv: SiteContent = {
 
   about: {
     meta: {
-      title: "Om oss – begravningsbyrå i Landskrona",
+      title: "Om oss: begravningsbyrå i Landskrona",
       description:
         "Begravningsbyrå Kosova är en begravningsbyrå i Landskrona som hjälper familjer med rötter på Balkan i Sverige, Norge, Danmark och Finland.",
     },
     header: {
       eyebrow: "Om oss",
-      title: "Vi värnar om den avlidnes värdighet och de anhöriga",
+      title: "Vi värnar om varje människas värdighet, även efter döden",
       lead: "Begravningsbyrå med lång erfarenhet, för familjer med rötter på Balkan som bor i Skandinavien.",
     },
     highlights: [
@@ -265,7 +265,7 @@ export const sv: SiteContent = {
 
   coffins: {
     meta: {
-      title: "Kistor – katalog och priser",
+      title: "Kistor: katalog och priser",
       description:
         "Begravningsbyrå Kosovas kistkatalog med priser: enkla, klassiska och exklusiva kistor, barnkistor, XL-modeller och zinkkista för flygtransport.",
     },
@@ -276,7 +276,7 @@ export const sv: SiteContent = {
     },
     notes: [
       "Samtliga priser anges inklusive moms (25 %).",
-      "Vid ett fullständigt begravningsuppdrag ingår transport av kistan. Vid separat beställning av kista, utan övriga begravningstjänster, tillkommer fraktkostnad utöver angivet pris.",
+      "Vid ett fullständigt begravningsuppdrag ingår transport av kistan.\nVid separat beställning av kista tillkommer fraktkostnad.",
     ],
     jumpTo: "Gå till",
     models: "modeller",
@@ -315,14 +315,14 @@ export const sv: SiteContent = {
 
   faq: {
     meta: {
-      title: "Frågor och svar – transport av avlidna",
+      title: "Frågor och svar om transport av avlidna",
       description:
         "Svar på vanliga frågor: fast pris, handlingar, hur snabbt transporten kan påbörjas samt vilka länder vi transporterar avlidna från och till.",
     },
     header: {
       eyebrow: "Frågor och svar",
       title: "Vanliga frågor",
-      lead: "Hittar du inte svaret du söker? Ring eller mejla oss gärna. Vi svarar oftast samma dag.",
+      lead: "Svar på de frågor som familjer oftast ställer till oss.",
     },
     groups: [
       {
@@ -397,7 +397,7 @@ export const sv: SiteContent = {
 
   contact: {
     meta: {
-      title: "Kontakta oss – ring eller skriv",
+      title: "Kontakta oss via telefon, WhatsApp eller e-post",
       description:
         "Kontakta Begravningsbyrå Kosova i Landskrona på telefon eller WhatsApp: +46 72 900 40 77. Du kan också mejla info@bgkosova.se eller besöka oss på Borgmästaregatan 6, 261 32 Landskrona.",
     },
@@ -421,7 +421,7 @@ export const sv: SiteContent = {
       topic: "Vad gäller det?",
       topics: [
         "Transport till hemlandet",
-        "Begravning i Sverige / Skandinavien",
+        "Begravning i Sverige eller övriga Norden",
         "Tvagning och förberedelse",
         "Kistor",
         "Annan fråga",
@@ -432,8 +432,8 @@ export const sv: SiteContent = {
       optional: "valfritt",
       submit: "Skicka meddelande",
       sending: "Skickar…",
-      success: "Tack – ditt meddelande har skickats.",
-      successText: "Vi kontaktar dig så snart som möjligt. Vid brådskande ärenden – ring oss.",
+      success: "Tack! Ditt meddelande har skickats.",
+      successText: "Vi kontaktar dig så snart som möjligt. Vid brådskande ärenden, ring oss.",
       error: "Meddelandet kunde inte skickas. Ring oss eller försök igen.",
       notConfigured: "Formuläret är inte aktivt just nu. Ring eller mejla oss istället.",
       invalid: "Fyll i ditt namn och meddelande samt antingen telefonnummer eller e-postadress.",

@@ -63,7 +63,7 @@ export async function POST(req: Request) {
       from: process.env.CONTACT_FROM_EMAIL || "Transport Kufomash <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO_EMAIL || "info@bgkosova.se"],
       reply_to: email || undefined,
-      subject: `Mesazh i ri nga faqja – ${name}`,
+      subject: `Mesazh i ri nga faqja: ${name}`,
       html,
       text,
     }),
