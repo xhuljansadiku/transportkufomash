@@ -4,7 +4,7 @@ import { FacebookIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
 import { MapEmbed } from "@/components/MapEmbed";
 import { PageHeader } from "@/components/PageHeader";
-import { site } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { getContent } from "@/content";
 import { resolveLocale, type LocaleParams } from "@/lib/params";
 import { pageMetadata } from "@/lib/seo";
@@ -21,7 +21,7 @@ export default async function ContactPage({ params }: LocaleParams) {
 
   const channels = [
     { href: site.phone.href, icon: Phone, label: t.common.phone, value: site.phone.display, external: false },
-    { href: site.whatsapp, icon: WhatsAppIcon, label: t.common.whatsapp, value: site.phone.display, external: true },
+    { href: whatsappHref(t.common.whatsappMessage), icon: WhatsAppIcon, label: t.common.whatsapp, value: site.phone.display, external: true },
     { href: `mailto:${site.email}`, icon: Mail, label: t.common.email, value: site.email, external: false },
     {
       href: site.mapsUrl,
@@ -40,18 +40,18 @@ export default async function ContactPage({ params }: LocaleParams) {
         <div className="space-y-6 lg:col-span-5">
           <a
             href={site.phone.href}
-            className="group block rounded-[2rem] bg-navy-900 p-8 text-white transition hover:bg-navy-950"
+            className="group block rounded-[2rem] bg-navy-900 p-7 text-center text-white transition hover:bg-navy-950 sm:p-8 sm:text-left"
           >
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-300">{c.urgent.title}</p>
-            <p className="mt-4 flex items-center gap-3 font-sans text-[2.3rem] font-semibold leading-none">
-              <Phone className="h-7 w-7 text-brass-300" aria-hidden="true" />
+            <p className="mt-4 flex items-center justify-center gap-2.5 whitespace-nowrap font-sans text-[1.6rem] font-semibold leading-none min-[400px]:text-[1.9rem] sm:justify-start sm:gap-3 sm:text-[2.3rem]">
+              <Phone className="h-6 w-6 shrink-0 text-brass-300 sm:h-7 sm:w-7" aria-hidden="true" />
               {site.phone.display}
             </p>
             <p className="mt-4 text-white/70">{c.urgent.text}</p>
           </a>
 
           <div className="card p-3">
-            <h2 className="px-5 pb-1 pt-4 font-sans text-sm font-semibold uppercase tracking-[0.14em] !text-ink-muted">
+            <h2 className="px-5 pb-1 pt-4 text-center font-sans text-sm sm:text-left font-semibold uppercase tracking-[0.14em] !text-ink-muted">
               {c.detailsTitle}
             </h2>
             <ul>
@@ -86,7 +86,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                 </a>
               </li>
             </ul>
-            <p className="flex items-center gap-2 px-5 pb-4 pt-2 text-sm text-ink-muted">
+            <p className="flex items-center justify-center gap-2 px-5 pb-4 pt-2 text-sm text-ink-muted sm:justify-start">
               <Clock className="h-4 w-4" aria-hidden="true" />
               {c.responseTime}
             </p>
@@ -95,15 +95,15 @@ export default async function ContactPage({ params }: LocaleParams) {
 
         <div className="lg:col-span-7">
           <div className="card p-7 sm:p-10">
-            <h2 className="text-[2rem] font-semibold">{c.form.title}</h2>
-            <p className="mb-8 mt-2 text-ink-soft">{c.form.lead}</p>
+            <h2 className="text-center text-[2rem] font-semibold sm:text-left">{c.form.title}</h2>
+            <p className="mb-8 mt-2 text-center text-ink-soft sm:text-left">{c.form.lead}</p>
             <ContactForm labels={c.form} locale={locale} />
           </div>
         </div>
       </div>
 
       <section className="container pb-20 sm:pb-28">
-        <h2 className="mb-6 text-[2rem] font-semibold">{c.map.title}</h2>
+        <h2 className="mb-6 text-center text-[2rem] font-semibold sm:text-left">{c.map.title}</h2>
         <MapEmbed labels={c.map} />
       </section>
     </>

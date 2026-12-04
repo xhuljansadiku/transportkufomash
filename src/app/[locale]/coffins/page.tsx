@@ -26,9 +26,9 @@ export default async function CoffinsPage({ params }: LocaleParams) {
       <PageHeader {...k.header} homeLabel={t.common.breadcrumbHome}>
         <ul className="mt-8 space-y-2.5">
           {k.notes.map((n) => (
-            <li key={n} className="flex items-start gap-2.5 text-[0.95rem] leading-relaxed text-ink-soft">
+            <li key={n} className="flex flex-col items-center gap-2 text-center text-[0.95rem] leading-relaxed text-ink-soft sm:flex-row sm:items-start sm:gap-2.5 sm:text-left">
               <Info className="mt-1 h-4 w-4 shrink-0 text-brass-500" aria-hidden="true" />
-              {n}
+              <span className="whitespace-pre-line">{n}</span>
             </li>
           ))}
         </ul>
@@ -38,7 +38,7 @@ export default async function CoffinsPage({ params }: LocaleParams) {
         aria-label={k.jumpTo}
         className="sticky top-[4.5rem] z-30 border-b border-navy-900/[0.06] bg-ivory-50/90 backdrop-blur-md sm:top-20"
       >
-        <div className="container flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="container flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {coffinFamilies.map((f) => (
             <a
               key={f.id}
@@ -60,15 +60,18 @@ export default async function CoffinsPage({ params }: LocaleParams) {
       <div className="container space-y-20 py-16 sm:space-y-24 sm:py-20">
         {coffinFamilies.map((family) => (
           <section key={family.id} id={family.id} aria-labelledby={`${family.id}-title`} className="scroll-mt-40">
-            <div className="flex flex-col gap-4 border-b border-navy-900/10 pb-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-4 border-b border-navy-900/10 pb-6 text-center sm:text-left lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <h2 id={`${family.id}-title`} className="h-section">
                   {family.name[locale]}
                 </h2>
-                <ul className="mt-3 max-w-3xl space-y-1 text-ink-soft">
-                  {family.points[locale].map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
+                <ul className="mx-auto mt-3 max-w-3xl space-y-1 text-ink-soft sm:mx-0">
+                  {/* One sentence per line. */}
+                  {family.points[locale]
+                    .flatMap((p) => p.split(/(?<=[.!?])\s+(?=\p{Lu})/u))
+                    .map((sentence) => (
+                      <li key={sentence}>{sentence}</li>
+                    ))}
                 </ul>
               </div>
               <p className="shrink-0 text-sm font-medium text-ink-muted">
@@ -86,9 +89,9 @@ export default async function CoffinsPage({ params }: LocaleParams) {
         ))}
 
         <section id="zink" aria-labelledby="zink-title" className="scroll-mt-40">
-          <div className="grid items-center gap-8 rounded-[2rem] bg-navy-900 p-8 text-white sm:p-12 lg:grid-cols-12">
+          <div className="grid items-center gap-8 rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:p-12 sm:text-left lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <Plane className="h-9 w-9 text-brass-300" strokeWidth={1.5} aria-hidden="true" />
+              <Plane className="mx-auto h-9 w-9 text-brass-300 sm:mx-0" strokeWidth={1.5} aria-hidden="true" />
               <h2 id="zink-title" className="h-section mt-5 !text-white">
                 {k.zinc.title}
               </h2>
@@ -97,13 +100,13 @@ export default async function CoffinsPage({ params }: LocaleParams) {
             <div className="lg:col-span-4 lg:text-right">
               <p className="font-sans text-5xl font-semibold">{formatSek(zincCoffin.price)}</p>
               <p className="mt-2 text-sm text-white/60">
-                {k.specs.article}: {zincCoffin.article}
+                {t.common.vatIncluded} · {k.specs.article}: {zincCoffin.article}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="card flex flex-col items-start justify-between gap-6 p-8 sm:p-10 md:flex-row md:items-center">
+        <section className="card flex flex-col items-center justify-between gap-6 p-8 text-center sm:items-start sm:p-10 sm:text-left md:flex-row md:items-center">
           <div>
             <h2 className="text-[2rem] font-semibold">{k.ask.title}</h2>
             <p className="mt-2 text-ink-soft">{k.ask.text}</p>

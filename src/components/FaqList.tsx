@@ -13,7 +13,10 @@ export function FaqList({ items, defaultOpen = 0 }: { items: Faq[]; defaultOpen?
               <Plus className="h-4 w-4" aria-hidden="true" />
             </span>
           </summary>
-          <p className="max-w-3xl pb-6 pr-12 leading-relaxed text-ink-soft">{item.a}</p>
+          {/* One sentence per line: a sentence ends at . ! or ? followed by a capital letter. */}
+          <p className="max-w-3xl whitespace-pre-line pb-6 pr-12 leading-relaxed text-ink-soft">
+            {item.a.split(/(?<=[.!?])\s+(?=\p{Lu})/u).join("\n")}
+          </p>
         </details>
       ))}
     </div>

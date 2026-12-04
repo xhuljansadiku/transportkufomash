@@ -14,7 +14,10 @@ const nextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/tjanster", destination: "/sherbimet", permanent: true },
       { source: "/om-oss", destination: "/rreth-nesh", permanent: true },
-      { source: "/priser", destination: "/cmimet", permanent: true },
+      // The price list was taken down at the owner's request; send old links to the contact page.
+      { source: "/priser", destination: "/kontakt", permanent: false },
+      { source: "/cmimet", destination: "/kontakt", permanent: false },
+      { source: "/sv/priser", destination: "/sv/kontakt", permanent: false },
       { source: "/kistor", destination: "/arkivolet", permanent: true },
       { source: "/fragorochsvar", destination: "/pyetje", permanent: true },
       { source: "/sv/home", destination: "/sv", permanent: true },

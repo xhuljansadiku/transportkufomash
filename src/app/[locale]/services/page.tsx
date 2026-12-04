@@ -34,12 +34,16 @@ export default async function ServicesPage({ params }: LocaleParams) {
   return (
     <>
       <PageHeader {...s.header} homeLabel={t.common.breadcrumbHome}>
-        <nav aria-label={s.header.eyebrow} className="mt-9 flex flex-wrap gap-2">
+        {/* Phones: one swipeable row edge to edge. Larger screens: wrapped chips. */}
+        <nav
+          aria-label={s.header.eyebrow}
+          className="-mx-5 mt-9 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
           {s.items.map((item) => (
             <a
               key={item.id}
               href={`#${item.anchor}`}
-              className="rounded-full border border-navy-900/10 bg-white px-4 py-2 text-sm font-medium text-navy-900 transition hover:border-navy-900/30"
+              className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-2 text-sm font-medium text-navy-900 transition hover:border-navy-900/30"
             >
               {item.title}
             </a>
@@ -72,8 +76,8 @@ export default async function ServicesPage({ params }: LocaleParams) {
                   <IconPanel id={item.id} />
                 )}
               </div>
-              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800">
+              <div className="flex flex-col justify-center p-7 text-center sm:p-10 sm:text-left lg:p-14">
+                <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 sm:mx-0">
                   <ServiceIcon id={item.id} className="h-5 w-5" />
                 </span>
                 <h2 id={`${item.anchor}-title`} className="mt-5 text-[2rem] font-semibold leading-tight sm:text-[2.3rem]">
@@ -87,7 +91,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                 {item.id === "transport" && (
                   <div className="mt-8 rounded-2xl bg-ivory-100 p-6">
                     <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-600">{s.countriesTitle}</p>
-                    <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+                    <ul className="mx-auto mt-4 grid w-max max-w-full grid-cols-1 gap-x-6 gap-y-2 text-left sm:mx-0 sm:w-auto sm:grid-cols-2">
                       {toCountries.map((c) => (
                         <li key={c} className="flex items-center gap-2 font-medium text-navy-900">
                           <MapPin className="h-4 w-4 text-navy-400" aria-hidden="true" />

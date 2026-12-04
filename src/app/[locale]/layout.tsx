@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { Manrope } from "next/font/google";
+import { Inter } from "next/font/google";
+import { BackToTop } from "@/components/BackToTop";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -12,7 +13,7 @@ import { resolveLocale, type LocaleParams } from "@/lib/params";
 import { absoluteUrl } from "@/lib/seo";
 import "../globals.css";
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
@@ -72,7 +73,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   };
 
   return (
-    <html lang={locale} className={manrope.variable}>
+    <html lang={locale} className={inter.variable}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Header locale={locale} />
@@ -81,6 +82,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           </main>
           <Footer locale={locale} />
           <MobileCallBar callLabel={t.common.call} whatsappLabel={t.common.whatsapp} />
+          <BackToTop label={t.common.backToTop} />
         </NextIntlClientProvider>
         <JsonLd data={business} />
       </body>

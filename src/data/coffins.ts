@@ -8,7 +8,7 @@ export type Coffin = {
   slug: string;
   name: string;
   article: string;
-  /** SEK incl. 25 % VAT */
+  /** SEK incl. 25 % VAT, shown on the coffin page. */
   price: number;
   finish: Localized;
   weightKg: number;
@@ -75,8 +75,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Arkivole të thjeshta", "Enkla kistor"),
     points: {
       sq: [
-        "Arkivolet tona më të thjeshta dhe më të volitshme, në pishë masive të patrajtuar.",
-        "Druri i cilësisë bazë, me nyje dhe mbushje me tapa druri.",
+        "Arkivolet tona më të thjeshta dhe më të përballueshme, në dru pishe masiv të patrajtuar.",
+        "Dru i cilësisë bazë, me nyje të mbushura me tapa druri.",
       ],
       sv: [
         "Våra enklaste och mest prisvärda kistor i obehandlad massiv furu.",
@@ -109,7 +109,7 @@ export const coffinFamilies: CoffinFamily[] = [
     id: "videdal",
     name: f("Videdal", "Videdal"),
     points: {
-      sq: ["Arkivol i thjeshtë kafe me fund të veshur.", "Druri i cilësisë bazë, me mbushje me tapa druri."],
+      sq: ["Arkivol i thjeshtë kafe me fund të veshur.", "Dru i cilësisë bazë, me nyje të mbushura me tapa druri."],
       sv: ["En enkel brun kista med klädd botten.", "Träkvalitet bas som innehåller ifyllningar med träplugg."],
     },
     coffins: [c("videdal-brun", "Videdal brun", "A2050", 4700, f("Kafe", "Brun bets"), { ...base, wood: "basic" })],
@@ -119,8 +119,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Sandholm", "Sandholm"),
     points: {
       sq: [
-        "Pishë masive me profilime, në tri ngjyra.",
-        "Druri i cilësisë standarde me pak nyje; fundi i veshur me pëlhurë të kapitonuar.",
+        "Dru pishe masiv, me profile të punuara, në tri ngjyra.",
+        "Dru i cilësisë standarde, me pak nyje. Fundi i veshur me pëlhurë të butë me mbushje.",
       ],
       sv: [
         "Profilerad kista i massiv furu i tre olika utföranden.",
@@ -130,7 +130,7 @@ export const coffinFamilies: CoffinFamily[] = [
     coffins: [
       c("sandholm-natur", "Sandholm natur", "A2150", 5050, f("Natyrale", "Obehandlad"), base),
       c("sandholm-antikbrun", "Sandholm antikbrun", "A2450", 5580, f("Kafe antike", "Antikbrun bets"), base),
-      c("sandholm-vit-lasyr", "Sandholm vit lasyr", "A2550", 5730, f("Lazur e bardhë", "Vit lasyr"), base),
+      c("sandholm-vit-lasyr", "Sandholm vit lasyr", "A2550", 5730, f("E bardhë e tejdukshme", "Vit lasyr"), base),
     ],
   },
   {
@@ -138,8 +138,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Kullamark", "Kullamark"),
     points: {
       sq: [
-        "Arkivol i bukur me përshëndetjen e gdhendur «Vila i frid» (Pusho në paqe) në anët e kapakut.",
-        "Fundi i veshur me pëlhurë të kapitonuar; në pesë ngjyra të plota në stil rustik.",
+        "Arkivol i bukur, me mbishkrimin e gdhendur «Vila i frid» (Pushofsh në paqe) në anët e kapakut.",
+        "Fundi i veshur me pëlhurë të butë me mbushje. Ofrohet në pesë ngjyra, në stil rustik.",
       ],
       sv: [
         "En vacker kista med ingraverad avskedshälsning ”Vila i frid” på lockets långsidor.",
@@ -148,10 +148,10 @@ export const coffinFamilies: CoffinFamily[] = [
     },
     coffins: [
       c("kullamark-allmogegra", "Kullamark allmogegrå", "A2651", 6690, f("Gri rustike", "Allmogegrå"), base),
-      c("kullamark-kritvit", "Kullamark kritvit", "A3051", 6690, f("E bardhë kretë", "Kritvit"), base),
+      c("kullamark-kritvit", "Kullamark kritvit", "A3051", 6690, f("E bardhë shkumës", "Kritvit"), base),
       c("kullamark-lindblomsgron", "Kullamark lindblomsgrön", "A2751", 7050, f("Jeshile e zbehtë", "Lindblomsgrön"), base),
       c("kullamark-duvbla", "Kullamark duvblå", "A2851", 7050, f("Blu e zbehtë", "Duvblå"), base),
-      c("kullamark-puderrosa", "Kullamark puderrosa", "A2951", 7050, f("Rozë pudër", "Puderrosa"), base),
+      c("kullamark-puderrosa", "Kullamark puderrosa", "A2951", 7050, f("Rozë e zbehtë", "Puderrosa"), base),
     ],
   },
   {
@@ -159,8 +159,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Alvö", "Alvö"),
     points: {
       sq: [
-        "Pishë masive me profilime të bukura të frezuara; fundi dhe kapaku të veshur me pëlhurë të kapitonuar.",
-        "Vida të fshehura – nuk duken kur kapaku është i montuar.",
+        "Dru pishe masiv, me profile të punuara bukur. Fundi dhe kapaku të veshur me pëlhurë të butë me mbushje.",
+        "Vida të fshehura, që nuk duken kur kapaku është i mbyllur.",
       ],
       sv: [
         "Massiv furu med vackra frästa profileringar och med inredd botten och lock i quiltat tyg.",
@@ -178,8 +178,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Hovdala", "Hovdala"),
     points: {
       sq: [
-        "Arkivol i matur në formë klasike, i lyer; fundi dhe kapaku të veshur me pëlhurë të kapitonuar.",
-        "Vida të fshehura – nuk duken kur kapaku është i montuar.",
+        "Arkivol i thjeshtë dhe elegant, në formë klasike, i lyer. Fundi dhe kapaku të veshur me pëlhurë të butë me mbushje.",
+        "Vida të fshehura, që nuk duken kur kapaku është i mbyllur.",
       ],
       sv: [
         "Sober träkista i klassisk form, målad, med inredd botten och lock i quiltat tyg.",
@@ -196,8 +196,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Högtorn", "Högtorn"),
     points: {
       sq: [
-        "Arkivol ekskluziv në dru masiv me profilime të frezuara dhe kapak të gdhendur.",
-        "Doreza metalike dhe pëlhura jonë më e mirë e kapitonuar, e trashë. Vida të fshehura.",
+        "Arkivol ekskluziv në dru masiv, me profile të punuara dhe kapak të gdhendur.",
+        "Doreza metalike dhe pëlhura jonë më e mirë, e trashë dhe e butë. Vida të fshehura.",
       ],
       sv: [
         "En exklusiv kista i massivt trä med vackra frästa profileringar och ett snidat lock.",
@@ -226,7 +226,7 @@ export const coffinFamilies: CoffinFamily[] = [
         lengthCm: "201/209",
         handles: "metal",
       }),
-      c("hogtorn-mahogny", "Högtorn mahogny", "C3242", 9730, f("Mahagon, dru pa nyje", "Mahognybets, kvistfritt trä"), {
+      c("hogtorn-mahogny", "Högtorn mahogny", "C3242", 9730, f("Mogan, dru pa nyje", "Mahognybets, kvistfritt trä"), {
         ...classic,
         widthCm: "62/67",
         heightCm: "44/53",
@@ -241,8 +241,8 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Ekenäs", "Ekenäs"),
     points: {
       sq: [
-        "Arkivol në lis masiv me profilime të frezuara dhe kapak të gdhendur.",
-        "E veshur me pëlhurë të kapitonuar në fund dhe kapak, me lule dekorative me shirit. Vida të fshehura.",
+        "Arkivol në dru lisi masiv, me profile të punuara dhe kapak të gdhendur.",
+        "Fundi dhe kapaku të veshur me pëlhurë të butë me mbushje, me lule dekoruese me shirit. Vida të fshehura.",
       ],
       sv: [
         "En kista i massiv ek med vackra frästa profileringar och ett snidat lock.",
@@ -250,7 +250,7 @@ export const coffinFamilies: CoffinFamily[] = [
       ],
     },
     coffins: [
-      c("ekenas-sidenmatt-lack", "Ekenäs sidenmatt lack", "D3300", 13160, f("Llak mat mëndafshi", "Sidenmatt lack"), {
+      c("ekenas-sidenmatt-lack", "Ekenäs sidenmatt lack", "D3300", 13160, f("Llak gjysmë mat", "Sidenmatt lack"), {
         ...classic,
         weightKg: 55,
         widthCm: "62/69",
@@ -273,7 +273,7 @@ export const coffinFamilies: CoffinFamily[] = [
     name: f("Leonardo", "Leonardo"),
     points: {
       sq: [
-        "Me pamjen e frezuar të Darkës së Fundit në anët e arkivolit; kapaku dhe fundi të veshur.",
+        "Me skenën e Darkës së Fundit të gdhendur në anët e arkivolit. Kapaku dhe fundi të veshur.",
         "I miratuar vetëm për varrim në tokë.",
       ],
       sv: ["Fräst bild av sista måltiden på kistsidorna; klädd i lock och botten.", "Endast godkänd för jordbegravning."],
@@ -292,7 +292,7 @@ export const coffinFamilies: CoffinFamily[] = [
   },
   {
     id: "xl",
-    name: f("Modele ekstra të mëdha", "Extra stora modeller"),
+    name: f("Modele me përmasa të mëdha", "Extra stora modeller"),
     points: {
       sq: [
         "Modelet XBL janë 15 cm më të gjata dhe 10 cm më të gjera se standardi.",
@@ -318,7 +318,7 @@ export const coffinFamilies: CoffinFamily[] = [
         widthCm: "67/74",
         lengthCm: "212/215",
       }),
-      c("sandholm-vit-lasyr-xbl", "Sandholm vit lasyr XBL", "E2580", 7180, f("Lazur e bardhë", "Vit lasyr"), {
+      c("sandholm-vit-lasyr-xbl", "Sandholm vit lasyr XBL", "E2580", 7180, f("E bardhë e tejdukshme", "Vit lasyr"), {
         ...base,
         weightKg: 45,
         widthCm: "67/74",
@@ -340,7 +340,7 @@ export const coffinFamilies: CoffinFamily[] = [
     points: {
       sq: [
         "Ellinge është arkivoli ynë për fëmijë, në katër madhësi nga 45 cm deri në 160 cm.",
-        "Me fund të veshur, e lyer në të bardhë të plotë.",
+        "Me fund të veshur, i lyer krejt në të bardhë.",
       ],
       sv: [
         "Ellinge är vår barnkista och finns i fyra storlekar från 45 cm till 160 cm.",
@@ -391,4 +391,3 @@ export const zincCoffin = {
 } as const;
 
 export const coffinCount = coffinFamilies.reduce((n, fam) => n + fam.coffins.length, 0);
-export const lowestCoffinPrice = Math.min(...coffinFamilies.flatMap((fam) => fam.coffins.map((x) => x.price)));

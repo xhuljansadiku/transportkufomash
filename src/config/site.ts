@@ -21,15 +21,10 @@ export const site = {
   orgNumber: "",
 } as const;
 
-// Fixed service prices in SEK, VAT (25 %) included.
-export const servicePrices = {
-  ceremony: 2500,
-  preparation: 3500,
-  coordination: 3500,
-  graveSign: 1500,
-} as const;
-
-export type ServicePriceId = keyof typeof servicePrices;
+/** WhatsApp chat link, optionally with a pre-filled first message. */
+export function whatsappHref(message?: string) {
+  return message ? `${site.whatsapp}?text=${encodeURIComponent(message)}` : site.whatsapp;
+}
 
 export const fromCountries = ["SE", "NO", "DK", "FI"] as const;
 export const toCountries = ["XK", "AL", "MK", "ME", "RS", "HR", "BA"] as const;

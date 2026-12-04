@@ -1,31 +1,27 @@
 import {
   ArrowRight,
+  BookOpen,
   Check,
-  HeartHandshake,
-  Languages,
-  Layers,
   MapPin,
+  Phone,
   Plane,
-  ShieldCheck,
-  Tag,
   Timer,
-  type LucideIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import doves from "@/assets/doves.jpg";
 import imam from "@/assets/imam.jpg";
 import partnerLogo from "@/assets/partner-atdheu.png";
+// Photo: jebin ephrimraj on Unsplash (Unsplash License).
+import heroPhoto from "@/assets/white-dove-sky.jpg";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 import { CallButtons } from "@/components/CallButtons";
 import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceIcon } from "@/components/ServiceIcon";
-import { fromCountries, servicePrices, toCountries } from "@/config/site";
+import { fromCountries, site, toCountries, whatsappHref } from "@/config/site";
 import { getContent } from "@/content";
-import { lowestCoffinPrice } from "@/data/coffins";
 import { Link } from "@/i18n/navigation";
-import { formatSek } from "@/lib/format";
 import { resolveLocale, type LocaleParams } from "@/lib/params";
 import { pageMetadata } from "@/lib/seo";
 
@@ -35,7 +31,6 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return { ...pageMetadata(locale, "/", t.home.meta), title: { absolute: `${t.home.meta.title} | Begravningsbyrå Kosova` } };
 }
 
-const whyIcons: LucideIcon[] = [Timer, Layers, HeartHandshake, Tag, Languages, ShieldCheck];
 
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
@@ -43,50 +38,59 @@ export default async function HomePage({ params }: LocaleParams) {
   const h = t.home;
   const homeServices = t.services.items.filter((s) => s.id !== "nordic");
   const [general, transport] = t.faq.groups;
-  const faqTeaser = [general.items[1], transport.items[2], transport.items[3], transport.items[4]];
+  // New information only: price and speed are already covered higher up on the page.
+  const faqTeaser = [general.items[0], transport.items[3], general.items[2], transport.items[5]];
 
   return (
     <>
       {/* Hero */}
       <section className="hero-surface relative overflow-hidden">
         <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
-          <div className="animate-fade-up lg:col-span-7">
-            <p className="eyebrow">{h.hero.eyebrow}</p>
-            <h1 className="h-display mt-5">{h.hero.title}</h1>
-            <p className="lead mt-6 max-w-xl">{h.hero.lead}</p>
-            <CallButtons callLabel={t.common.callNow} whatsappLabel={t.common.whatsapp} className="mt-9" />
-            <ul className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-7">
-              {h.hero.points.map((p) => (
-                <li key={p} className="flex items-center gap-2.5 text-[0.95rem] text-ink-soft">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-800/[0.07] text-navy-800">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  {p}
-                </li>
-              ))}
-            </ul>
+          <div className="animate-fade-up text-center lg:col-span-7 lg:text-left">
+            <h1 className="h-display">{h.hero.title}</h1>
+            {/* whitespace-pre-line: a "\n" in the content starts a new line. */}
+            <p className="lead mx-auto mt-6 max-w-xl whitespace-pre-line lg:mx-0">{h.hero.lead}</p>
+            <CallButtons callLabel={t.common.callNow} whatsappLabel={t.common.whatsapp} className="mt-8 sm:justify-center lg:justify-start" />
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink-muted lg:justify-start">
+              <Check className="h-4 w-4 shrink-0 text-whatsapp" strokeWidth={2.5} aria-hidden="true" />
+              <span>{h.hero.note}</span>
+              {/* For families who would rather write than call: the form on the contact page. */}
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
+              <Link
+                href="/contact"
+                className="group inline-flex basis-full items-center justify-center gap-1 font-semibold text-navy-800 underline-offset-4 hover:underline sm:basis-auto"
+              >
+                {h.hero.writeLink}
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </p>
           </div>
 
           <div className="relative lg:col-span-5">
             {/* Arch: the top radius equals half the max width, so CSS doesn't scale the bottom corners away. */}
             <div className="relative mx-auto aspect-[3/2] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-black/5 lg:aspect-[4/5] lg:max-w-md lg:rounded-t-[14rem]">
               <Image
-                src={doves}
-                alt={t.about.imageAlt}
+                src={heroPhoto}
+                alt={h.hero.imageAlt}
                 fill
                 priority
                 placeholder="blur"
                 sizes="(min-width: 1024px) 448px, 100vw"
-                className="object-cover object-[22%_50%]"
+                className="origin-[72%_80%] object-cover object-[50%_93%] lg:scale-[1.55] lg:object-[50%_72%]"
+              />
+              {/* Warm wash so the pale sky sits in the ivory palette instead of reading as an empty grey arch. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f6ead8]/70 via-[#f3e4cf]/35 to-[#e9d3b4]/40 mix-blend-multiply"
               />
             </div>
-            <div className="absolute -bottom-6 left-4 flex max-w-[17rem] items-center gap-3.5 rounded-2xl bg-white p-4 pr-5 shadow-lift ring-1 ring-black/5 sm:left-8 lg:-left-6 lg:bottom-12">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brass-400 text-navy-950">
-                <Timer className="h-5 w-5" aria-hidden="true" />
+            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-4 text-left shadow-lift ring-1 ring-black/5 lg:-left-6 lg:translate-x-0">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass-400 text-navy-950">
+                <Timer className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span>
-                <span className="block font-semibold text-navy-900">{h.hero.badgeTitle}</span>
-                <span className="mt-0.5 block text-sm leading-snug text-ink-muted">{h.hero.badgeText}</span>
+              <span className="whitespace-nowrap leading-tight">
+                <span className="block text-[0.95rem] font-semibold text-navy-900">{h.hero.badgeTitle}</span>
+                <span className="mt-0.5 block text-xs text-ink-muted">{h.hero.badgeText}</span>
               </span>
             </div>
           </div>
@@ -95,17 +99,49 @@ export default async function HomePage({ params }: LocaleParams) {
 
       {/* What happens now */}
       <section className="container py-20 sm:py-28">
-        <SectionHeading eyebrow={h.steps.eyebrow} title={h.steps.title} lead={h.steps.lead} />
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {h.steps.items.map((step, i) => (
-            <li key={step.title} className="card relative flex gap-5 p-6 sm:block sm:p-7">
-              <span className="font-sans text-4xl font-semibold leading-none text-brass-400 sm:text-5xl">0{i + 1}</span>
-              <div>
-                <h3 className="font-sans text-lg font-semibold !text-navy-900 sm:mt-5">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft sm:mt-2.5">{step.text}</p>
-              </div>
-            </li>
-          ))}
+        <SectionHeading eyebrow={h.steps.eyebrow} title={h.steps.title} />
+        {/* Timeline: vertical on small screens, horizontal from lg. Each step draws the line to the next one. */}
+        {/* Phones: centred steps joined by a short line. sm: vertical timeline on the left. lg: horizontal. */}
+        <ol className="mt-12 grid gap-4 sm:gap-8 lg:grid-cols-4">
+          {h.steps.items.map((step, i) => {
+            const first = i === 0;
+            const last = i === h.steps.items.length - 1;
+            return (
+              <li
+                key={step.title}
+                className="relative flex flex-col items-center text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left lg:block"
+              >
+                {!last && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-6 left-[23.5px] top-14 hidden w-px bg-brass-300/70 sm:block lg:-right-6 lg:bottom-auto lg:left-14 lg:top-6 lg:h-px lg:w-auto"
+                  />
+                )}
+                <span
+                  className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-sans text-lg font-semibold ${
+                    first ? "bg-brass-400 text-navy-950" : "bg-white text-navy-900 ring-1 ring-brass-300"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <div className="mt-4 max-w-sm sm:mt-0 sm:max-w-none sm:pt-2.5 lg:mt-5 lg:pt-0 lg:pr-4">
+                  <h3 className="font-sans text-lg font-semibold !text-navy-900">{step.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-ink-soft">{step.text}</p>
+                  {/* Step 1 is the family's only task, so it carries the number to act on. */}
+                  {first && (
+                    <a
+                      href={site.phone.href}
+                      className="mt-3 inline-flex items-center gap-2 whitespace-nowrap font-semibold text-navy-800 underline-offset-4 hover:underline"
+                    >
+                      <Phone className="h-4 w-4 text-brass-600" aria-hidden="true" />
+                      {site.phone.display}
+                    </a>
+                  )}
+                </div>
+                {!last && <span aria-hidden="true" className="mt-4 h-8 w-px bg-brass-300/70 sm:hidden" />}
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -114,7 +150,7 @@ export default async function HomePage({ params }: LocaleParams) {
         <div className="container">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
-            <Link href="/services" className="btn-outline shrink-0 self-start lg:self-auto">
+            <Link href="/services" className="btn-outline shrink-0 self-center sm:self-start lg:self-auto">
               {t.common.allServices}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -124,14 +160,17 @@ export default async function HomePage({ params }: LocaleParams) {
               <Link
                 key={s.id}
                 href={{ pathname: "/services", hash: s.anchor }}
-                className="group flex flex-col rounded-3xl border border-navy-900/[0.08] bg-ivory-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-navy-900/15 hover:bg-white hover:shadow-lift"
+                className="group flex flex-col rounded-3xl border border-navy-900/[0.08] bg-ivory-50 p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-navy-900/15 hover:bg-white hover:shadow-lift sm:p-7 sm:text-left"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-800 text-white">
-                  <ServiceIcon id={s.id} className="h-6 w-6" />
+                {/* Phones: icon beside the title to keep cards short. */}
+                <span className="flex flex-col items-center gap-4 sm:block">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-white sm:h-12 sm:w-12">
+                    <ServiceIcon id={s.id} className="h-6 w-6" />
+                  </span>
+                  <h3 className="text-[1.35rem] font-semibold leading-tight sm:mt-6 sm:text-[1.6rem]">{s.title}</h3>
                 </span>
-                <h3 className="mt-6 text-[1.6rem] font-semibold leading-tight">{s.title}</h3>
-                <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{s.short}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800">
+                <p className="mt-3 flex-1 whitespace-pre-line leading-relaxed text-ink-soft">{s.short}</p>
+                <span className="mt-5 inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-navy-800 sm:justify-start">
                   {t.common.readMore}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>
@@ -154,7 +193,7 @@ export default async function HomePage({ params }: LocaleParams) {
         <div className="container relative grid gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow={h.routes.eyebrow} title={h.routes.title} lead={h.routes.lead} light />
-            <p className="mt-6 text-white/60">{h.routes.note}</p>
+            <p className="mt-6 text-center text-white/60 sm:text-left">{h.routes.note}</p>
           </div>
           <div className="grid items-center gap-5 sm:grid-cols-[1fr_auto_1fr] lg:col-span-7">
             <CountryCard label={h.routes.fromLabel} countries={fromCountries.map((c) => t.countries[c])} />
@@ -170,54 +209,28 @@ export default async function HomePage({ params }: LocaleParams) {
         </div>
       </section>
 
-      {/* Why us */}
-      <section className="container py-20 sm:py-28">
-        <SectionHeading eyebrow={h.why.eyebrow} title={h.why.title} lead={h.why.lead} align="center" />
-        <div className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {h.why.items.map((item, i) => {
-            const Icon = whyIcons[i];
-            return (
-              <div key={item.title} className="border-t border-navy-900/10 pt-7">
-                <Icon className="h-8 w-8 text-brass-500" strokeWidth={1.4} aria-hidden="true" />
-                <h3 className="mt-5 text-2xl font-semibold">{item.title}</h3>
-                <p className="mt-2.5 leading-relaxed text-ink-soft">{item.text}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Staff */}
       <section className="bg-white py-20 sm:py-28">
-        <div className="container grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-sm lg:max-w-none">
-              <div className="absolute -inset-3 -z-0 rounded-[2.4rem] bg-ivory-200 sm:-inset-4" aria-hidden="true" />
+        <div className="container grid items-center gap-10 sm:grid-cols-12 lg:gap-16">
+          <div className="sm:col-span-5 lg:col-span-4">
+            {/* Offset warm shape behind the photo gives depth without a heavy frame. */}
+            <div className="relative mx-auto max-w-[18rem] sm:max-w-none">
+              <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-ivory-200" aria-hidden="true" />
               <Image
                 src={imam}
                 alt={h.staff.imageAlt}
                 placeholder="blur"
-                sizes="(min-width: 1024px) 420px, 90vw"
-                className="relative aspect-[4/5] w-full rounded-[2rem] object-cover object-top"
+                sizes="(min-width: 1024px) 320px, (min-width: 640px) 40vw, 18rem"
+                className="relative aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-soft"
               />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="text-center sm:col-span-7 sm:text-left lg:col-span-8 lg:max-w-2xl">
             <SectionHeading eyebrow={h.staff.eyebrow} title={h.staff.title} />
-            <p className="lead mt-6">{h.staff.text}</p>
-            <ul className="mt-8 space-y-4">
-              {h.staff.points.map((p) => (
-                <li key={p} className="flex items-start gap-3.5">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brass-400/20 text-brass-700">
-                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-                  </span>
-                  <span className="text-[1.05rem] text-ink">{p}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="lead mt-6 whitespace-pre-line">{h.staff.text}</p>
             <Link
               href={{ pathname: "/services", hash: t.services.items.find((s) => s.id === "ceremonies")!.anchor }}
-              className="link-arrow mt-9"
+              className="link-arrow mt-8"
             >
               {t.common.readMore}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -226,42 +239,38 @@ export default async function HomePage({ params }: LocaleParams) {
         </div>
       </section>
 
-      {/* Pricing */}
+      {/* Personal fixed-price offer (no price list on the site) */}
       <section className="container py-20 sm:py-28">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHeading eyebrow={h.pricing.eyebrow} title={h.pricing.title} lead={h.pricing.lead} />
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/prices" className="btn-primary">
-                {t.common.seePrices}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/coffins" className="btn-outline">
-                {t.common.seeCoffins}
-              </Link>
-            </div>
+        <div className="grid gap-10 rounded-[2rem] bg-ivory-100 p-8 sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-7">
+            <SectionHeading title={h.pricing.title} lead={h.pricing.lead} />
           </div>
-          <div className="card p-3 sm:p-4 lg:col-span-7">
-            <ul className="divide-y divide-navy-900/[0.07]">
-              {(Object.keys(servicePrices) as (keyof typeof servicePrices)[]).map((id) => (
-                <li key={id} className="flex items-baseline justify-between gap-6 px-4 py-5">
-                  <span>
-                    <span className="block font-semibold text-navy-900">{t.prices.items[id].title}</span>
-                    <span className="mt-1 block text-sm text-ink-muted">{t.prices.items[id].text}</span>
-                  </span>
-                  <span className="shrink-0 whitespace-nowrap font-sans text-2xl font-semibold text-navy-900">
-                    {formatSek(servicePrices[id])}
-                  </span>
-                </li>
-              ))}
-              <li className="flex items-baseline justify-between gap-6 rounded-2xl bg-ivory-100 px-4 py-5">
-                <span className="font-semibold text-navy-900">{h.pricing.coffinsFrom}</span>
-                <span className="shrink-0 whitespace-nowrap font-sans text-2xl font-semibold text-navy-900">
-                  {formatSek(lowestCoffinPrice)}
-                </span>
-              </li>
-            </ul>
-            <p className="px-4 pb-2 pt-3 text-sm text-ink-muted">{t.prices.note}</p>
+          {/* Contact card: equal-width buttons, then the coffin catalogue as its own row. */}
+          <div className="rounded-3xl bg-white p-5 shadow-soft ring-1 ring-navy-900/[0.05] sm:p-6 lg:col-span-5">
+            <a href={site.phone.href} className="btn-primary w-full">
+              <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
+              <span className="sr-only">{t.common.callNow}:</span>
+              <span className="whitespace-nowrap">{site.phone.display}</span>
+            </a>
+            <a
+              href={whatsappHref(t.common.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-whatsapp mt-3 w-full"
+            >
+              <WhatsAppIcon className="h-[1.1rem] w-[1.1rem]" />
+              {t.common.whatsapp}
+            </a>
+            <Link
+              href="/coffins"
+              className="group mt-5 flex items-center gap-4 border-t border-navy-900/[0.07] px-1 pt-5 text-navy-900"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-brass-600">
+                <BookOpen className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
+              </span>
+              <span className="flex-1 font-semibold">{t.common.seeCoffins}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -280,12 +289,12 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* FAQ */}
-      <section className="container py-20 sm:py-28">
+      <section className="container pb-4 pt-20 sm:pb-8 sm:pt-28">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading eyebrow={h.faq.eyebrow} title={h.faq.title} />
+          <div className="text-center sm:text-left lg:col-span-4">
+            <SectionHeading title={h.faq.title} />
             <Link href="/faq" className="link-arrow mt-8">
-              {t.nav.faq}
+              {h.faq.allLink}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -302,11 +311,11 @@ export default async function HomePage({ params }: LocaleParams) {
 
 function CountryCard({ label, countries, highlight = false }: { label: string; countries: string[]; highlight?: boolean }) {
   return (
-    <div className={`rounded-3xl p-7 ${highlight ? "bg-white text-navy-900" : "border border-white/15 bg-white/[0.04]"}`}>
+    <div className={`rounded-3xl p-7 text-center sm:text-left ${highlight ? "bg-white text-navy-900" : "border border-white/15 bg-white/[0.04]"}`}>
       <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${highlight ? "text-brass-600" : "text-brass-300"}`}>
         {label}
       </p>
-      <ul className="mt-5 space-y-2.5">
+      <ul className="mx-auto mt-5 w-max max-w-full space-y-2.5 text-left sm:mx-0 sm:w-auto">
         {countries.map((c) => (
           <li key={c} className="flex items-center gap-2.5 text-[1.05rem] font-medium">
             <MapPin className={`h-4 w-4 shrink-0 ${highlight ? "text-navy-400" : "text-white/40"}`} aria-hidden="true" />

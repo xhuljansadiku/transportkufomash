@@ -9,7 +9,6 @@ export function Header({ locale }: { locale: Locale }) {
   const t = getContent(locale);
   const items: NavItem[] = [
     { href: "/services", label: t.nav.services },
-    { href: "/prices", label: t.nav.prices },
     { href: "/coffins", label: t.nav.coffins },
     { href: "/about", label: t.nav.about },
     { href: "/faq", label: t.nav.faq },
@@ -27,7 +26,7 @@ export function Header({ locale }: { locale: Locale }) {
       </a>
       <header className="sticky top-0 z-40 border-b border-navy-900/[0.07] bg-ivory-50/90 shadow-[0_10px_32px_-28px_rgba(20,19,50,.34)] backdrop-blur-xl supports-[backdrop-filter]:bg-ivory-50/85">
         <div className="container flex h-[4.5rem] items-center justify-between gap-3 sm:h-20 xl:gap-5">
-          <Logo tagline={t.meta.tagline} />
+          <Logo />
           <DesktopNav items={items} />
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <div className="hidden sm:block">

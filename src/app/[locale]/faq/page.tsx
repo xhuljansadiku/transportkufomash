@@ -38,7 +38,7 @@ export default async function FaqPage({ params }: LocaleParams) {
         <div className="space-y-16 lg:col-span-8">
           {f.groups.map((group, gi) => (
             <section key={group.title} aria-labelledby={`faq-${gi}`}>
-              <h2 id={`faq-${gi}`} className="mb-4 text-[2rem] font-semibold">
+              <h2 id={`faq-${gi}`} className="mb-4 text-center text-[2rem] font-semibold sm:text-left">
                 {group.title}
               </h2>
               <FaqList items={group.items} defaultOpen={gi === 0 ? 0 : -1} />
@@ -46,7 +46,7 @@ export default async function FaqPage({ params }: LocaleParams) {
           ))}
         </div>
         <aside className="lg:col-span-4">
-          <div className="rounded-[2rem] bg-navy-900 p-8 text-white lg:sticky lg:top-28">
+          <div className="rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:text-left lg:sticky lg:top-28">
             <h2 className="text-[1.9rem] font-semibold !text-white">{f.stillQuestions.title}</h2>
             <p className="mt-3 leading-relaxed text-white/75">{f.stillQuestions.text}</p>
             <CallButtons

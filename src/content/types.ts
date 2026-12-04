@@ -1,4 +1,4 @@
-import type { CountryCode, ServicePriceId } from "@/config/site";
+import type { CountryCode } from "@/config/site";
 import type { WoodQuality } from "@/data/coffins";
 
 export type ServiceId = "burial" | "transport" | "preparation" | "ceremonies" | "documents" | "advice" | "nordic";
@@ -15,7 +15,6 @@ export type SiteContent = {
     home: string;
     services: string;
     about: string;
-    prices: string;
     coffins: string;
     faq: string;
     contact: string;
@@ -29,15 +28,14 @@ export type SiteContent = {
     call: string;
     callNow: string;
     whatsapp: string;
+    whatsappMessage: string;
+    backToTop: string;
     email: string;
     writeUs: string;
     readMore: string;
     allServices: string;
-    seePrices: string;
     seeCoffins: string;
     vatIncluded: string;
-    onRequest: string;
-    fromPrice: string;
     phone: string;
     address: string;
     breadcrumbHome: string;
@@ -45,15 +43,22 @@ export type SiteContent = {
   countries: Record<CountryCode, string>;
   home: {
     meta: Meta;
-    hero: { eyebrow: string; title: string; lead: string; points: string[]; badgeTitle: string; badgeText: string };
-    steps: Header & { items: Item[] };
+    hero: {
+      title: string;
+      lead: string;
+      badgeTitle: string;
+      badgeText: string;
+      imageAlt: string;
+      note: string;
+      writeLink: string;
+    };
+    steps: Omit<Header, "lead"> & { items: Item[] };
     services: Header;
     routes: Header & { fromLabel: string; toLabel: string; note: string };
-    why: Header & { items: Item[] };
-    staff: Header & { text: string; points: string[]; imageAlt: string };
-    pricing: Header & { coffinsFrom: string };
+    staff: Header & { text: string; imageAlt: string };
+    pricing: Omit<Header, "eyebrow">;
     partner: { eyebrow: string; text: string };
-    faq: Header;
+    faq: { title: string; allLink: string };
     cta: { title: string; text: string };
   };
   services: {
@@ -74,17 +79,6 @@ export type SiteContent = {
     values: Header & { items: Item[] };
     fixedPrice: Item;
     imageAlt: string;
-  };
-  prices: {
-    meta: Meta;
-    header: Header;
-    intro: string;
-    servicesTitle: string;
-    items: Record<ServicePriceId, Item>;
-    transport: Item;
-    zinc: Item;
-    coffins: Item & { cta: string };
-    note: string;
   };
   coffins: {
     meta: Meta;

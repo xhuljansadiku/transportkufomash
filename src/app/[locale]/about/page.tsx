@@ -28,7 +28,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           {a.highlights.map((h) => (
             <li
               key={h}
-              className="flex items-start gap-2.5 rounded-2xl bg-white/70 p-4 text-[0.95rem] font-medium text-navy-900 ring-1 ring-navy-900/[0.06]"
+              className="flex items-start justify-center gap-2.5 rounded-2xl bg-white/70 p-4 sm:justify-start text-[0.95rem] font-medium text-navy-900 ring-1 ring-navy-900/[0.06]"
             >
               <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-brass-500" aria-hidden="true" />
               {h}
@@ -38,7 +38,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       </PageHeader>
 
       <section className="container grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
+        <div className="text-center sm:text-left lg:col-span-7">
           <h2 className="h-section">{a.whoTitle}</h2>
           <div className="prose-body mt-8 text-[1.06rem] leading-relaxed text-ink-soft">
             {a.paragraphs.map((p) => (
@@ -57,11 +57,11 @@ export default async function AboutPage({ params }: LocaleParams) {
               className="object-cover"
             />
           </div>
-          <figure className="rounded-[2rem] bg-navy-900 p-8 text-white">
-            <Quote className="h-8 w-8 text-brass-300" aria-hidden="true" />
+          <figure className="rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:text-left">
+            <Quote className="mx-auto h-8 w-8 text-brass-300 sm:mx-0" aria-hidden="true" />
             <blockquote className="mt-4 font-sans text-[1.7rem] font-medium leading-snug">{a.quote}</blockquote>
           </figure>
-          <div className="card p-8">
+          <div className="card p-8 text-center sm:text-left">
             <h3 className="text-2xl font-semibold">{a.fixedPrice.title}</h3>
             <p className="mt-3 leading-relaxed text-ink-soft">{a.fixedPrice.text}</p>
           </div>
@@ -75,8 +75,8 @@ export default async function AboutPage({ params }: LocaleParams) {
             {a.values.items.map((v, i) => {
               const Icon = valueIcons[i];
               return (
-                <div key={v.title} className="rounded-3xl bg-ivory-100 p-7">
-                  <Icon className="h-7 w-7 text-brass-500" strokeWidth={1.5} aria-hidden="true" />
+                <div key={v.title} className="rounded-3xl bg-ivory-100 p-7 text-center sm:text-left">
+                  <Icon className="mx-auto h-7 w-7 text-brass-500 sm:mx-0" strokeWidth={1.5} aria-hidden="true" />
                   <h3 className="mt-5 text-2xl font-semibold">{v.title}</h3>
                   <p className="mt-2 leading-relaxed text-ink-soft">{v.text}</p>
                 </div>

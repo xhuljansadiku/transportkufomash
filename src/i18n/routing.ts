@@ -11,7 +11,6 @@ export const routing = defineRouting({
     "/": "/",
     "/services": { sq: "/sherbimet", sv: "/tjanster" },
     "/about": { sq: "/rreth-nesh", sv: "/om-oss" },
-    "/prices": { sq: "/cmimet", sv: "/priser" },
     "/coffins": { sq: "/arkivolet", sv: "/kistor" },
     "/faq": { sq: "/pyetje", sv: "/fragor-och-svar" },
     "/contact": { sq: "/kontakt", sv: "/kontakt" },

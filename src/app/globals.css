@@ -68,6 +68,19 @@
   .eyebrow-light::before {
     @apply bg-brass-300/70;
   }
+  /* Centred eyebrow: a line on both sides keeps it balanced. */
+  .eyebrow-center::after {
+    content: "";
+    @apply h-px w-8 bg-brass-400;
+  }
+  .eyebrow-light.eyebrow-center::after {
+    @apply bg-brass-300/70;
+  }
+  @media (min-width: 640px) {
+    .eyebrow-center-mobile::after {
+      display: none;
+    }
+  }
 
   .h-display {
     @apply font-sans text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-[4rem];

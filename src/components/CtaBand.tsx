@@ -13,13 +13,13 @@ export function CtaBand({ title, text, callLabel, whatsappLabel }: Props) {
           alt=""
           fill
           sizes="(min-width: 1200px) 1150px, 100vw"
-          className="-z-10 object-cover object-[80%_40%] opacity-[0.16] mix-blend-luminosity"
+          className="-z-10 object-cover object-center opacity-[0.16] mix-blend-luminosity"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900 via-navy-900/90 to-navy-900/40" />
-        <div className="max-w-2xl">
+        <div className="absolute inset-0 -z-10 bg-navy-900/70" />
+        <div className="mx-auto max-w-2xl text-center">
           <h2 className="h-section !text-white">{title}</h2>
           <p className="mt-5 text-lg leading-relaxed text-white/75">{text}</p>
-          <CallButtons callLabel={callLabel} whatsappLabel={whatsappLabel} variant="dark" className="mt-9" />
+          <CallButtons callLabel={callLabel} whatsappLabel={whatsappLabel} variant="dark" className="mt-9 sm:justify-center" />
         </div>
       </div>
     </section>

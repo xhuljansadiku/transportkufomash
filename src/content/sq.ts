@@ -12,7 +12,6 @@ export const sq: SiteContent = {
     home: "Ballina",
     services: "Shërbimet",
     about: "Rreth nesh",
-    prices: "Çmimet",
     coffins: "Arkivolet",
     faq: "Pyetje të shpeshta",
     contact: "Kontakti",
@@ -26,15 +25,14 @@ export const sq: SiteContent = {
     call: "Telefononi",
     callNow: "Na telefononi",
     whatsapp: "WhatsApp",
+    whatsappMessage: "Përshëndetje, kam nevojë për ndihmë me transportin e një të ndjeri.",
+    backToTop: "Kthehu në krye",
     email: "Emaili",
     writeUs: "Na shkruani",
     readMore: "Lexoni më shumë",
     allServices: "Të gjitha shërbimet",
-    seePrices: "Shihni çmimet",
     seeCoffins: "Shihni katalogun e arkivoleve",
     vatIncluded: "me TVSH",
-    onRequest: "Sipas kërkesës",
-    fromPrice: "nga",
     phone: "Telefoni",
     address: "Adresa",
     breadcrumbHome: "Ballina",
@@ -60,40 +58,40 @@ export const sq: SiteContent = {
         "Transport i shpejtë dhe i sigurt i të ndjerëve nga Skandinavia drejt vendlindjes. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet – me çmim fiks. Na telefononi: +46 72 900 40 77.",
     },
     hero: {
-      eyebrow: "Begravningsbyrå Kosova · Landskrona",
-      title: "Transporti i të ndjerëve nga Skandinavia drejt vendlindjes",
-      lead: "Kur humbni një njeri të dashur, ne kujdesemi për gjithçka: nga dokumentet dhe larja rituale e të ndjerit deri te transporti në Kosovë, Shqipëri dhe vendet e tjera të rajonit. Gjithçka kryhet me dinjitet, sipas traditës dhe me çmim fiks.",
-      points: ["Çmim fiks, pa kosto të papritura", "Flasim shqip dhe suedisht", "Respektojmë rregullat fetare dhe traditën"],
+      title: "Transport kufomash nga Skandinavia drejt vendlindjes",
+      lead: "Kujdesemi për gjithçka nga dokumentet dhe larja rituale deri te transporti në Kosovë, Shqipëri dhe vendet e tjera të rajonit.\nMe dinjitet, sipas traditës dhe me çmim fiks.",
       badgeTitle: "Nisja brenda së njëjtës ditë",
-      badgeText: "Kur na besoni organizimin paradite, gjatë ditëve të punës",
+      badgeText: "Nëse na kontaktoni paradite, në ditë pune",
+      imageAlt: "Pëllumb i bardhë që fluturon në qiell të çelët",
+      note: "Flasim shqip dhe suedisht · Këshillim falas",
+      writeLink: "ose na shkruani",
     },
     steps: {
-      eyebrow: "Çfarë ndodh tani",
-      title: "Ju bëni një telefonatë – për të tjerat kujdesemi ne",
-      lead: "E dimë sa e vështirë është kjo periudhë. Prandaj ju caktojmë një person kontakti që merret me çdo hollësi praktike, ndërsa ju përqendroheni te familja.",
+      eyebrow: "Si ju ndihmojmë",
+      title: "Ju telefononi, ne kujdesemi për të tjerat",
       items: [
         {
           title: "Na telefononi",
-          text: "Na tregoni ku ndodhet i ndjeri dhe ku do të bëhet varrimi. Ju shërbejmë në shqip ose suedisht dhe ju japim një çmim fiks.",
+          text: "Na tregoni ku ndodhet i ndjeri dhe ku do të bëhet varrimi.",
         },
         {
           title: "Ne përgatisim dokumentet",
-          text: "Sapo mjeku lëshon certifikatën e vdekjes, përgatisim dokumentet e udhëtimit dhe gjithë dokumentacionin tjetër të nevojshëm.",
+          text: "Pas certifikatës së vdekjes, kujdesemi për të gjitha dokumentet e udhëtimit.",
         },
         {
           title: "Larja dhe përgatitja",
-          text: "Hoxhët tanë kryejnë larjen, qefinosjen, namazin e xhenazes dhe lutjet, sipas rregullave fetare dhe traditës.",
+          text: "Larja, qefinosja dhe namazi i xhenazes, sipas rregullave fetare. Larjen e grave e kryen një grua.",
         },
         {
           title: "Transporti drejt vendlindjes",
-          text: "Transporti bëhet me makinë deri në Gjermani dhe më pas me avion drejt Prishtinës. Partnerët tanë e dërgojnë të ndjerin deri në vendin e varrimit.",
+          text: "Me makinë e avion, bashkë me partnerët tanë, deri në vendin e varrimit.",
         },
       ],
     },
     services: {
       eyebrow: "Shërbimet",
-      title: "Shërbime funerale të plota dhe profesionale",
-      lead: "Ofrojmë shërbime funerale në Skandinavi dhe transport të të ndjerit drejt vendlindjes – gjithçka në një vend.",
+      title: "Gjithçka në një vend",
+      lead: "Shërbime funerale në Skandinavi dhe transport i të ndjerit drejt vendlindjes.",
     },
     routes: {
       eyebrow: "Ku veprojmë",
@@ -103,67 +101,28 @@ export const sq: SiteContent = {
       toLabel: "Destinacionet tona",
       note: "Për destinacione të tjera, na telefononi për më shumë informacion.",
     },
-    why: {
-      eyebrow: "Pse ne",
-      title: "Çfarë na dallon",
-      lead: "Njohim kulturën dhe traditat e Ballkanit, si edhe ligjet dhe rregullat suedeze. Kjo e bën procesin më të lehtë për familjen.",
-      items: [
-        {
-          title: "Nisje e shpejtë",
-          text: "Nëse na besoni organizimin gjatë paradites, në një ditë pune, zakonisht e nisim udhëtimin po atë ditë.",
-        },
-        {
-          title: "Gjithçka në një vend",
-          text: "Dokumentet, larja, ceremonia dhe transporti: ju bëni një telefonatë, për të tjerat kujdesemi ne.",
-        },
-        {
-          title: "E kuptojmë traditën",
-          text: "Nuk keni nevojë të shpjegoni zakonet apo ritet tuaja. Ne i njohim traditat dhe rregullat fetare.",
-        },
-        {
-          title: "Çmime fikse",
-          text: "Ofrojmë çmime konkurruese dhe gjithmonë fikse, pa kosto të papritura.",
-        },
-        {
-          title: "Flasim gjuhën tuaj",
-          text: "Komunikojmë me familjen në gjuhën e saj amtare, gjë që është veçanërisht e rëndësishme për të moshuarit.",
-        },
-        {
-          title: "Staf profesional",
-          text: "Staf i kualifikuar me përvojë në çështje fetare, administrative dhe juridike.",
-        },
-      ],
-    },
     staff: {
       eyebrow: "Stafi ynë",
-      title: "Me respekt për të ndjerin dhe familjen",
+      title: "Njerëzit që kujdesen për të ndjerin tuaj",
       lead: "",
-      text: "Stafi ynë ka formimin dhe përvojën e nevojshme në çështje fetare, administrative, juridike dhe tradicionale. Çdo shërbim kryhet me kujdesin më të madh.",
-      points: [
-        "Larja dhe qefinosja sipas rregullave fetare",
-        "Larjen e të ndjerave e kryen një grua",
-        "Namazi i xhenazes, ligjërata fetare dhe lutjet",
-      ],
+      text: "Hoxhë dhe staf me përvojë në çështjet fetare, administrative dhe ligjore, në Suedi dhe në Ballkan.\nÇdo familje ka një person kontakti nga fillimi deri në fund.",
       imageAlt: "Hoxhë shqiptar në Suedi nga stafi i Begravningsbyrå Kosova",
     },
     pricing: {
-      eyebrow: "Çmimet",
-      title: "Çmime të qarta dhe të paracaktuara",
-      lead: "Çdo rast është unik, por çmimin e dini që në fillim dhe ai mbetet fiks. Të gjitha çmimet përfshijnë TVSH-në.",
-      coffinsFrom: "Arkivole nga",
+      title: "Çmim fiks,\npa kosto të fshehura",
+      lead: "Çdo rast është unik.\nNa telefononi dhe ju japim një ofertë me çmim fiks,\nsipas shërbimeve që dëshironi dhe distancës.\nKëshillimi është pa pagesë.",
     },
     partner: {
       eyebrow: "Bashkëpunëtor",
       text: "Së bashku me partnerët tanë në Ballkan, e marrim të ndjerin në aeroport dhe e dërgojmë deri në vendin ku do të bëhet varrimi.",
     },
     faq: {
-      eyebrow: "Pyetje të shpeshta",
-      title: "Pyetjet më të shpeshta",
-      lead: "",
+      title: "Pyetje të shpeshta",
+      allLink: "Shihni të gjitha pyetjet",
     },
     cta: {
-      title: "Ne jemi pranë jush – në çdo hap",
-      text: "Na telefononi. Ne kujdesemi për hollësitë praktike, që t'i jepni lamtumirën njeriut tuaj të dashur me dinjitet.",
+      title: "Jemi pranë jush në çdo hap",
+      text: "Që t'i jepni lamtumirën njeriut tuaj të dashur me dinjitet.",
     },
   },
 
@@ -176,14 +135,14 @@ export const sq: SiteContent = {
     header: {
       eyebrow: "Shërbimet",
       title: "Ofrojmë shërbime funerale të plota",
-      lead: "I përshtatim shërbimet sipas nevojave tuaja. Ne i trajtojmë të ndjerët me respektin dhe kujdesin më të madh.",
+      lead: "I përshtatim shërbimet sipas nevojave tuaja.\nNe i trajtojmë të ndjerët me respektin dhe kujdesin më të madh.",
     },
     items: [
       {
         id: "burial",
         anchor: "varrimi",
         title: "Varrimi në Suedi",
-        short: "E gjithë procedura – nga dokumentet dhe rezervimet deri te varrimi.",
+        short: "Nga dokumentet dhe rezervimet deri te vetë varrimi.",
         paragraphs: [
           "Për varrimet në Suedi, Begravningsbyrå Kosova ju ndihmon gjatë gjithë procesit: me dokumentet e të ndjerit, organizimin e transportit, rezervimet, caktimin e orareve dhe koordinimin me varrezat.",
           "Kur na besoni organizimin e varrimit, ju ofrojmë pa pagesë këshilla ligjore, praktike dhe ceremoniale. Stafi ynë me përvojë ju ndihmon të gjeni zgjidhjen më të përshtatshme.",
@@ -192,8 +151,8 @@ export const sq: SiteContent = {
       {
         id: "transport",
         anchor: "transporti",
-        title: "Transporti i të ndjerit drejt vendlindjes",
-        short: "Transport i shpejtë dhe i sigurt drejt Kosovës, Shqipërisë dhe vendeve të tjera të rajonit.",
+        title: "Transporti drejt vendlindjes",
+        short: "Transport i shpejtë dhe i sigurt drejt Kosovës, Shqipërisë dhe rajonit.",
         paragraphs: [
           "Nëse na besoni organizimin paradite, gjatë një dite pune, zakonisht mund ta nisim udhëtimin po atë ditë. Kjo varet nga lëshimi i certifikatës së vdekjes nga mjeku dhe mbërritja e saj në Skatteverket. Përndryshe, dokumentet përgatiten për ditën e parë të punës pasuese.",
           "Për ta përshpejtuar transportin, e dërgojmë të ndjerin me makinë deri në Gjermani dhe më pas me avion drejt Prishtinës. Linjat ajrore nga Suedia zakonisht kërkojnë rezervim deri në dy javë përpara. Nga Gjermania, fluturimi zakonisht organizohet po atë ditë që i ndjeri mbërrin në aeroport.",
@@ -203,18 +162,18 @@ export const sq: SiteContent = {
       {
         id: "preparation",
         anchor: "larja",
-        title: "Larja dhe përgatitja e të ndjerit",
-        short: "Larja dhe qefinosja sipas rregullave fetare dhe traditës.",
+        title: "Larja dhe qefinosja",
+        short: "Sipas rregullave fetare.\nLarjen e grave e kryen një grua.",
         paragraphs: [
           "Pavarësisht nëse varrimi bëhet në Suedi apo i ndjeri transportohet në vendlindje, mund të na besoni larjen, qefinosjen dhe përgatitjen e tij, në përputhje me rregullat fetare dhe traditën.",
-          "Hoxhët tanë kujdesen që i afërmi juaj të përgatitet sipas rregullave fetare dhe traditave tona, pavarësisht nëse është grua apo burrë.",
+          "Stafi ynë kujdeset që i afërmi juaj të përgatitet sipas rregullave fetare dhe traditave tona, pavarësisht nëse është grua apo burrë.",
         ],
       },
       {
         id: "ceremonies",
         anchor: "ceremonite",
-        title: "Ceremonitë",
-        short: "Namazi i xhenazes, ligjërata fetare dhe lutje – me hoxhë profesionistë.",
+        title: "Ceremonia fetare",
+        short: "Namazi i xhenazes, ligjërata fetare dhe lutjet, me hoxhë me përvojë.",
         paragraphs: [
           "Për varrimet në Skandinavi, Begravningsbyrå Kosova ofron shërbimet e hoxhëve profesionistë, të cilët i kryejnë ritet sipas traditës dhe në përputhje me legjislacionin suedez.",
           "Kur e ndjera është grua, dërgojmë dy persona: një grua që kryen larjen dhe përgatitjen, si dhe një hoxhë që kujdeset për namazin e xhenazes dhe ritet e tjera.",
@@ -225,7 +184,7 @@ export const sq: SiteContent = {
         id: "documents",
         anchor: "dokumentet",
         title: "Dokumentet e udhëtimit",
-        short: "Ne përgatisim dokumentet e udhëtimit dhe dokumentet e tjera të nevojshme.",
+        short: "Përgatisim dokumentet e udhëtimit dhe çdo dokument tjetër të nevojshëm.",
         paragraphs: [
           "Sapo mjeku lëshon certifikatën e vdekjes, nisim përgatitjen e dokumenteve të udhëtimit dhe të dokumenteve të tjera të nevojshme për transportin.",
           "Nuk keni nevojë të kontaktoni institucionet; për dokumentet kujdesemi ne.",
@@ -234,8 +193,8 @@ export const sq: SiteContent = {
       {
         id: "advice",
         anchor: "keshillimi",
-        title: "Këshillim",
-        short: "Këshilla ligjore, fetare dhe praktike – pa pagesë kur na besoni organizimin.",
+        title: "Këshillimi",
+        short: "Këshilla ligjore, fetare dhe praktike, falas kur na besoni organizimin.",
         paragraphs: [
           "Kur na besoni organizimin, ju japim këshillat e nevojshme ligjore, fetare dhe praktike. Ju mbështesim në çdo hap të procesit.",
         ],
@@ -243,7 +202,7 @@ export const sq: SiteContent = {
       {
         id: "nordic",
         anchor: "vendet-nordike",
-        title: "Transporti nga vendet e tjera nordike",
+        title: "Transporti nga vendet nordike",
         short: "Organizojmë transport edhe nga Norvegjia, Danimarka dhe Finlanda.",
         paragraphs: [
           "Organizojmë transport të të ndjerëve nga të gjitha vendet nordike: Suedia, Norvegjia, Danimarka dhe Finlanda. Procedura është kryesisht e njëjtë me atë të transportit nga Suedia.",
@@ -263,23 +222,23 @@ export const sq: SiteContent = {
 
   about: {
     meta: {
-      title: "Rreth nesh – agjenci funerale familjare në Landskrona",
+      title: "Rreth nesh – agjenci funerale në Landskrona",
       description:
-        "Begravningsbyrå Kosova është kompani familjare në Landskrona që ofron shërbime funerale dhe transport të të ndjerëve për familjet me prejardhje nga Ballkani që jetojnë në Suedi, Norvegji, Danimarkë dhe Finlandë.",
+        "Begravningsbyrå Kosova është agjenci funerale në Landskrona që ofron shërbime funerale dhe transport të të ndjerëve për familjet me prejardhje nga Ballkani që jetojnë në Suedi, Norvegji, Danimarkë dhe Finlandë.",
     },
     header: {
       eyebrow: "Rreth nesh",
       title: "Respektojmë dinjitetin e çdo njeriu, edhe pas ndarjes nga jeta",
-      lead: "Jemi një agjenci funerale familjare me përvojë shumëvjeçare, e specializuar për t'u shërbyer familjeve me prejardhje nga Ballkani që jetojnë në Skandinavi.",
+      lead: "Agjenci funerale me përvojë shumëvjeçare, për familjet me prejardhje nga Ballkani që jetojnë në Skandinavi.",
     },
     highlights: [
-      "Transport i shpejtë i të ndjerëve në gjithë Skandinavinë",
-      "Gamë e gjerë shërbimesh funerale",
-      "Çmime të arsyeshme për transport në gjithë Skandinavinë",
+      "Transport i shpejtë drejt vendlindjes",
+      "Shërbime funerale të plota",
+      "Çmim fiks, pa kosto të fshehura",
     ],
     whoTitle: "Kush jemi ne?",
     paragraphs: [
-      "Begravningsbyrå Kosova është një kompani familjare që ofron shërbime funerale në Suedi, Norvegji, Danimarkë dhe Finlandë. Jemi të vendosur në Landskrona dhe u shërbejmë familjeve në të gjithë rajonin nordik.",
+      "Begravningsbyrå Kosova ofron shërbime funerale në Suedi, Norvegji, Danimarkë dhe Finlandë. Jemi të vendosur në Landskrona dhe u shërbejmë familjeve në të gjithë rajonin nordik.",
       "Falë përvojës shumëvjeçare dhe stafit profesional, jemi ndër agjencitë kryesore funerale në Skandinavi, veçanërisht për familjet me prejardhje nga Ballkani. E njohim mirë kulturën dhe traditat e rajonit dhe e dimë sa e rëndësishme është që çdo hollësi të trajtohet me kujdes e respekt.",
       "Ndër shërbimet tona më të kërkuara janë larja dhe përgatitja e të ndjerit, qefinosja sipas traditës, namazi i xhenazes dhe organizimi i riteve të tjera. Hoxhët dhe stafi ynë i kryejnë këto shërbime me dinjitet dhe respekt, pavarësisht nëse i ndjeri është burrë apo grua.",
       "Dikur, familjet duhej të prisnin me javë për të organizuar transportin. Sot, në shumë raste, i ndjeri mbërrin në vendlindje brenda pak ditësh.",
@@ -304,54 +263,6 @@ export const sq: SiteContent = {
     imageAlt: "Dy pëllumba të bardhë në fluturim",
   },
 
-  prices: {
-    meta: {
-      title: "Çmimet – shërbime funerale dhe transport i të ndjerëve",
-      description:
-        "Çmime fikse dhe transparente për varrim, larje dhe përgatitje të të ndjerit, ceremoni dhe transport nga Suedia. Të gjitha çmimet përfshijnë TVSH-në.",
-    },
-    header: {
-      eyebrow: "Çmimet",
-      title: "Informacion i qartë dhe i besueshëm për çmimet",
-      lead: "Ju japim informacion të qartë dhe transparent, që të merrni vendime me qetësi e siguri.",
-    },
-    intro:
-      "Kur ndërron jetë një i afërm, lindin shumë pyetje, përfshirë edhe ato për kostot. Më poshtë gjeni çmimet dhe shërbimet tona. Çdo rast është unik, ndaj shërbimet i përshtatim sipas dëshirave dhe nevojave tuaja. Na kontaktoni për një konsultë personale ose për një përllogaritje të detajuar.",
-    servicesTitle: "Shërbimet",
-    items: {
-      ceremony: {
-        title: "Varrimi dhe ceremonitë",
-        text: "Përfshihen rezervimet dhe koordinimi.",
-      },
-      preparation: {
-        title: "Përgatitja e të ndjerit",
-        text: "Larja dhe qefinosja. Përfshihen artikujt e nevojshëm të higjienës: peshqirët, shampoja dhe mjetet e tjera për larje.",
-      },
-      coordination: {
-        title: "Koordinimi i ceremonisë fetare",
-        text: "Përfshihen namazi i xhenazes, ligjërata fetare dhe lutjet sipas traditës.",
-      },
-      graveSign: {
-        title: "Tabela e varrit",
-        text: "Tabelë me të dhënat e të ndjerit.",
-      },
-    },
-    transport: {
-      title: "Transporti",
-      text: "Ofrojmë gjithmonë çmime fikse për transportet brenda Suedisë dhe ato ndërkombëtare. Meqë çmimi varet nga distanca dhe rrethanat, na kontaktoni për një ofertë të personalizuar.",
-    },
-    zinc: {
-      title: "Arkivol zinku për transport ajror",
-      text: "Arkivol i brendshëm prej llamarine të zinkuar dhe me xham pleksiglasi, i nevojshëm për transport jashtë vendit. Përshtatet me të gjitha modelet tona, përveç modelit Leonardo.",
-    },
-    coffins: {
-      title: "Arkivolet",
-      text: "Kemi një përzgjedhje të gjerë modelesh: arkivole të thjeshta prej pishe, arkivole luksoze prej lisi, modele për fëmijë dhe modele me përmasa XL.",
-      cta: "Shihni katalogun e plotë",
-    },
-    note: "Të gjitha çmimet janë në kurora suedeze (SEK), me TVSH 25% të përfshirë.",
-  },
-
   coffins: {
     meta: {
       title: "Arkivolet – katalogu dhe çmimet",
@@ -359,13 +270,13 @@ export const sq: SiteContent = {
         "Katalogu i arkivoleve të Begravningsbyrå Kosova, me çmime për modele të thjeshta, klasike dhe luksoze, modele për fëmijë, përmasa XL dhe arkivol zinku për transport ajror.",
     },
     header: {
-      eyebrow: "Katalogu",
+      eyebrow: "Arkivolet",
       title: "Arkivolet dhe çmimet",
       lead: "Një përmbledhje e modeleve të arkivoleve që ofron Begravningsbyrå Kosova, së bashku me çmimet përkatëse.",
     },
     notes: [
       "Të gjitha çmimet përfshijnë TVSH-në (25%).",
-      "Kur na zgjidhni për një shërbim të plotë funeral, transporti i arkivolit përfshihet në çmim. Nëse porositni vetëm arkivolin, transporti paguhet veçmas.",
+      "Nëse na besoni organizimin e plotë të funeralit, transporti i arkivolit përfshihet në çmim.\nNëse porositni vetëm arkivolin, transporti paguhet veçmas.",
     ],
     jumpTo: "Shko te",
     models: "modele",
@@ -383,7 +294,7 @@ export const sq: SiteContent = {
       details: "Të dhënat teknike",
     },
     handles: { none: "Pa doreza", wood: "Dru", metal: "Metal" },
-    wood: { basic: "Bazë", standard: "Standard", premium: "Premium", oak: "Lis" },
+    wood: { basic: "Bazë", standard: "Standarde", premium: "E lartë", oak: "Lis" },
     features: {
       mattress: "Me dyshek",
       lined: "Fund i veshur",
@@ -394,7 +305,7 @@ export const sq: SiteContent = {
     pieces: "copë",
     zinc: {
       title: "Arkivol zinku për transport ajror",
-      text: "Për transport ajror jashtë vendit nevojitet një arkivol i brendshëm prej llamarine të zinkuar dhe me xham pleksiglasi. Ai përshtatet me të gjitha modelet, përveç modelit Leonardo.",
+      text: "Për transport ajror jashtë vendit nevojitet një arkivol i brendshëm prej llamarine të zinkuar, me dritare prej pleksiglasi. Përshtatet me të gjitha modelet, përveç modelit Leonardo.",
     },
     ask: {
       title: "Keni pyetje për arkivolet?",
@@ -409,7 +320,7 @@ export const sq: SiteContent = {
         "Përgjigje për pyetjet më të shpeshta rreth çmimit fiks, dokumenteve, afateve dhe vendeve nga të cilat nisim transportin apo ku e dërgojmë të ndjerin.",
     },
     header: {
-      eyebrow: "Pyetje dhe përgjigje",
+      eyebrow: "Pyetje të shpeshta",
       title: "Pyetjet më të shpeshta",
       lead: "Nëse nuk e gjeni përgjigjen që kërkoni, na telefononi ose na shkruani. Zakonisht ju përgjigjemi po atë ditë.",
     },
@@ -473,7 +384,7 @@ export const sq: SiteContent = {
           },
           {
             q: "A nevojitet arkivol zinku për transport me avion?",
-            a: "Po. Për transport ajror jashtë vendit nevojitet një arkivol i brendshëm prej llamarine të zinkuar, me xham pleksiglasi. Ne e sigurojmë atë; çmimi është 3 495 kr.",
+            a: "Po. Për transport ajror jashtë vendit nevojitet një arkivol i brendshëm prej llamarine të zinkuar, me xham pleksiglasi. Ne e sigurojmë atë.",
           },
         ],
       },
@@ -590,8 +501,7 @@ export const sq: SiteContent = {
   },
 
   footer: {
-    about:
-      "Agjenci funerale familjare në Landskrona. Organizojmë transport të të ndjerëve nga Skandinavia drejt Kosovës, Shqipërisë dhe vendeve të tjera të Ballkanit.",
+    about: "Transport i të ndjerëve nga Skandinavia drejt Kosovës, Shqipërisë dhe Ballkanit, me dinjitet dhe sipas traditës.",
     navTitle: "Faqet",
     contactTitle: "Kontakti",
     rights: "Të gjitha të drejtat e rezervuara.",

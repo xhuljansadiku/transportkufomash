@@ -14,7 +14,7 @@ export function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props)
     <section className="hero-surface relative overflow-hidden border-b border-navy-900/[0.06]">
       <Arch />
       <div className="container relative py-14 sm:py-20">
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-1.5 text-sm text-ink-muted">
+        <nav aria-label="Breadcrumb" className="mb-8 flex items-center justify-center gap-1.5 text-sm text-ink-muted sm:justify-start">
           <Link href="/" className="hover:text-navy-900">
             {homeLabel}
           </Link>
@@ -23,10 +23,10 @@ export function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props)
             {eyebrow}
           </span>
         </nav>
-        <div className="max-w-3xl animate-fade-up">
-          <p className="eyebrow">{eyebrow}</p>
-          <h1 className="h-display mt-5">{title}</h1>
-          <p className="lead mt-6 max-w-2xl">{lead}</p>
+        <div className="mx-auto max-w-3xl animate-fade-up text-center sm:mx-0 sm:text-left">
+          {/* The page name is already in the breadcrumb above, so no eyebrow label is repeated here. */}
+          <h1 className="h-display">{title}</h1>
+          <p className="lead mx-auto mt-6 max-w-2xl whitespace-pre-line sm:mx-0">{lead}</p>
           {children}
         </div>
       </div>
