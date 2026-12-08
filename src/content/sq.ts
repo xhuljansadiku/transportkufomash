@@ -155,7 +155,8 @@ export const sq: SiteContent = {
         short: "Transport i shpejtë dhe i sigurt drejt Kosovës, Shqipërisë dhe rajonit.",
         paragraphs: [
           "Nëse na besoni organizimin paradite, gjatë një dite pune, zakonisht mund ta nisim udhëtimin po atë ditë. Kjo varet nga lëshimi i certifikatës së vdekjes nga mjeku dhe mbërritja e saj në Skatteverket. Përndryshe, dokumentet përgatiten për ditën e parë të punës pasuese.",
-          "Për ta përshpejtuar transportin, e dërgojmë të ndjerin me makinë deri në Gjermani dhe më pas me avion drejt Prishtinës. Linjat ajrore nga Suedia zakonisht kërkojnë rezervim deri në dy javë përpara. Nga Gjermania, fluturimi zakonisht organizohet po atë ditë që i ndjeri mbërrin në aeroport.",
+          "Transportin me avion drejt Prishtinës e organizojmë në dy mënyra. Mënyra e parë është fluturimi direkt nga Malmö në Prishtinë, që operon çdo të enjte dhe të diel.",
+          "Kur varrimi nuk mund të presë deri në fluturimin e radhës, e dërgojmë të ndjerin me makinë deri në Gjermani, prej nga ka fluturime të përditshme drejt Prishtinës.",
           "Në bashkëpunim me partnerët tanë në Ballkan, e marrim të ndjerin në aeroport dhe e dërgojmë me makinë deri në vendin ku do të bëhet varrimi, në Kosovë ose në një vend tjetër të rajonit.",
         ],
       },
@@ -363,7 +364,7 @@ export const sq: SiteContent = {
           },
           {
             q: "Si bëhet transporti deri në Kosovë?",
-            a: "E transportojmë me makinë deri në Gjermani dhe prej andej me avion drejt Prishtinës. Linjat ajrore nga Suedia shpesh kërkojnë rezervim deri në dy javë përpara, ndërsa fluturimi nga Gjermania zakonisht organizohet po atë ditë. Nga aeroporti, partnerët tanë e dërgojnë të ndjerin deri në vendin e varrimit.",
+            a: "Ka dy mënyra. E para është fluturimi direkt nga Malmö në Prishtinë, çdo të enjte dhe të diel. Si alternativë, e transportojmë të ndjerin me makinë deri në Gjermani, prej nga ka fluturime të përditshme drejt Prishtinës. Nga aeroporti, partnerët tanë e dërgojnë të ndjerin deri në vendin e varrimit.",
           },
           {
             q: "Kush i përgatit dokumentet e udhëtimit për të ndjerin?",

@@ -155,7 +155,8 @@ export const sv: SiteContent = {
         short: "Trygg transport till Kosovo, Albanien och övriga Balkan.",
         paragraphs: [
           "Om du anlitar oss en vardag på förmiddagen kan transporten oftast påbörjas samma dag, förutsatt att läkaren har utfärdat dödsbeviset och att dödsfallet har registrerats hos Skatteverket. Annars är handlingarna klara nästkommande arbetsdag.",
-          "För att påskynda transporten kör vi den avlidne med bil till Tyskland och ordnar flyg vidare till Pristina. Flyg från Sverige behöver ofta bokas upp till två veckor i förväg. Från Tyskland kan flyget vanligtvis ordnas samma dag som den avlidne anländer till flygplatsen.",
+          "Flygtransporten till Pristina kan ordnas på två sätt. Det första är direktflyg från Malmö till Pristina, som går varje torsdag och söndag.",
+          "Om begravningen inte kan vänta till nästa avgång kör vi den avlidne med bil till Tyskland, där det finns dagliga flyg till Pristina.",
           "Tillsammans med våra partner på Balkan ordnar vi hämtning på flygplatsen och transport vidare till begravningsplatsen i Kosovo eller ett annat land i regionen.",
         ],
       },
@@ -363,7 +364,7 @@ export const sv: SiteContent = {
           },
           {
             q: "Hur går transporten till Kosovo till?",
-            a: "Vi kör den avlidne till Tyskland och ordnar flyg vidare till Pristina. Flyg från Sverige behöver ofta bokas upp till två veckor i förväg. Från Tyskland kan flyget vanligtvis ordnas samma dag. Våra partner ordnar sedan transporten från flygplatsen till begravningsplatsen.",
+            a: "Det finns två alternativ. Det första är direktflyg från Malmö till Pristina, varje torsdag och söndag. Som alternativ kör vi den avlidne till Tyskland, där det finns dagliga flyg till Pristina. Våra partner ordnar sedan transporten från flygplatsen till begravningsplatsen.",
           },
           {
             q: "Vem ordnar resehandlingarna för den avlidne?",
