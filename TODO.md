@@ -16,15 +16,15 @@ Kjo listë përmbledh çështjet që duhen mbyllur ose konfirmuar përpara publi
 - [ ] Rishiko njoftimin e privatësisë me personin përgjegjës dhe përcakto afatin real të ruajtjes së të dhënave.
 - [ ] Përshkruaj qartë kush i merr të dhënat, cilët ofrues përdoren (për shembull, hostimi dhe shërbimi i emailit), si përpunohen dhe si mund të ushtrohen të drejtat e personave.
 - [ ] Konfiguro në mjedisin e prodhimit `RESEND_API_KEY`, `CONTACT_TO_EMAIL` dhe `CONTACT_FROM_EMAIL`; verifiko që adresa dërguese është e autorizuar.
-- [ ] Shto kufizim të kërkesave dhe kontroll të madhësisë së kërkesës në API-n e kontaktit për të ulur spam-in dhe abuzimin.
+- [x] Shto kufizim të kërkesave dhe kontroll të madhësisë së kërkesës në API-n e kontaktit për të ulur spam-in dhe abuzimin.
 - [ ] Provo dërgimin real të formularit, mesazhet e suksesit dhe gabimit, si dhe marrjen e emailit nga kompania.
-- [ ] Sigurohu që formulari e bën të qartë se duhet dhënë numri i telefonit ose emaili dhe që kërkesat e pavlefshme shpjegohen qartë.
+- [x] Sigurohu që formulari e bën të qartë se duhet dhënë numri i telefonit ose emaili dhe që kërkesat e pavlefshme shpjegohen qartë.
 
 ## UX, qasshmëria dhe kontrolli vizual
 
 - [ ] Kontrollo faqen në telefon, tablet dhe desktop në pajisje ose shfletues realë.
-- [ ] Kontrollo navigimin me tastierë, fokusin, hapjen dhe mbylljen e menusë mobile dhe kthimin e fokusit te butoni i menusë.
-- [ ] Përkthe etiketat e elementeve të navigimit që kanë mbetur në anglisht, përfshirë emërtimet “Main” dhe “Mobile”.
+- [x] Kontrollo navigimin me tastierë, fokusin, hapjen dhe mbylljen e menusë mobile dhe kthimin e fokusit te butoni i menusë.
+- [x] Përkthe etiketat e elementeve të navigimit që kanë mbetur në anglisht, përfshirë emërtimet “Main” dhe “Mobile”.
 - [ ] Kontrollo që shiriti fiks në fund të ekranit në celular të mos mbulojë butona, fusha ose përmbajtje.
 - [ ] Kontrollo emërtimet e dukshme të gjuhëve dhe sigurohu që flamujt të mos jenë mënyra e vetme për të kuptuar zgjedhjen.
 
@@ -35,7 +35,7 @@ Kjo listë përmbledh çështjet që duhen mbyllur ose konfirmuar përpara publi
 - [ ] Lidhe domenin me faqen e re; kontrollo HTTPS, ridrejtimet mes adresave me dhe pa `www`, si dhe URL-të e vjetra që duhen ruajtur ose ridrejtuar.
 - [ ] Përgatit mënyrën e kthimit te versioni i mëparshëm nëse publikimi ka problem.
 - [ ] Verifiko pronësinë e domenit në Google Search Console dhe dërgo sitemap-in pas publikimit.
-- [ ] Kryej kontrollin e dobësive të varësive në CI ose në një mjedis me qasje në regjistrin npm; kontrolli lokal nuk u përfundua sepse regjistri nuk u arrit.
+- [x] Kryej kontrollin e dobësive të varësive në CI ose në një mjedis me qasje në regjistrin npm; më 2026-12-11 Next.js u përditësua në 15.5.29 dhe `npm audit` nuk gjen asnjë dobësi; përsërite para publikimit.
 
 ## Gjendja e verifikuar gjatë auditimit
 

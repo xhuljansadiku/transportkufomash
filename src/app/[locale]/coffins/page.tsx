@@ -152,8 +152,8 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
         <Image
           src={`/images/kistor/${coffin.slug}.webp`}
           alt={`${coffin.name}, ${coffin.finish[locale]}`}
-          width={480}
-          height={270}
+          width={960}
+          height={540}
           sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
           className="w-full transition duration-500 group-hover:scale-[1.03]"
         />

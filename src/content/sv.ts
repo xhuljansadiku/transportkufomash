@@ -20,6 +20,8 @@ export const sv: SiteContent = {
     close: "Stäng menyn",
     skip: "Hoppa till innehållet",
     language: "Språk",
+    mainNav: "Huvudmeny",
+    breadcrumb: "Du är här",
   },
   common: {
     call: "Ring",
@@ -53,7 +55,7 @@ export const sv: SiteContent = {
 
   home: {
     meta: {
-      title: "Begravningsbyrå i Landskrona med transport av avlidna till Balkan",
+      title: "Transport av avlidna till Balkan",
       description:
         "Trygga transporter av avlidna från Norden till Kosovo, Albanien och övriga Balkan. Rituell tvagning, svepning, muslimsk begravningsbön och nödvändiga handlingar till fast pris. Ring oss: +46 72 900 40 77.",
     },
@@ -114,6 +116,7 @@ export const sv: SiteContent = {
     },
     partner: {
       eyebrow: "Vi samarbetar med",
+      logoAlt: "ATDHEU, vår partner för transport av avlidna på Balkan",
       text: "Tillsammans med våra partner på Balkan ordnar vi hämtning på flygplatsen och transport vidare till begravningsplatsen.",
     },
     faq: {
@@ -431,6 +434,7 @@ export const sv: SiteContent = {
       messagePlaceholder: "Hur kan vi hjälpa dig?",
       required: "obligatoriskt",
       optional: "valfritt",
+      contactHint: "Ange minst telefonnummer eller e-post så att vi kan nå dig.",
       submit: "Skicka meddelande",
       sending: "Skickar…",
       success: "Tack! Ditt meddelande har skickats.",

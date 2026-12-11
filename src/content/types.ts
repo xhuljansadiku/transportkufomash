@@ -23,6 +23,8 @@ export type SiteContent = {
     close: string;
     skip: string;
     language: string;
+    mainNav: string;
+    breadcrumb: string;
   };
   common: {
     call: string;
@@ -57,7 +59,7 @@ export type SiteContent = {
     routes: Header & { fromLabel: string; toLabel: string; note: string };
     staff: Header & { text: string; imageAlt: string };
     pricing: Omit<Header, "eyebrow">;
-    partner: { eyebrow: string; text: string };
+    partner: { eyebrow: string; text: string; logoAlt: string };
     faq: { title: string; allLink: string };
     cta: { title: string; text: string };
   };
@@ -131,6 +133,7 @@ export type SiteContent = {
       messagePlaceholder: string;
       required: string;
       optional: string;
+      contactHint: string;
       submit: string;
       sending: string;
       success: string;

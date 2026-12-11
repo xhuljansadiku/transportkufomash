@@ -53,8 +53,38 @@ const items = [
 ];
 
 const X0 = 335;
-const W = 480,
-  H = 270;
+// Output at 2× the 480×270 card slot so phones and retina screens get enough pixels.
+// The catalogue crops are only ~440 px wide, so we upscale with Lanczos, sharpen
+// lightly and flatten the off-white JPEG noise around the coffin to pure white.
+const SCALE = 2;
+const W = 480 * SCALE,
+  H = 270 * SCALE;
+
+/**
+ * Turns the near-white background pure white so the photo melts into the white card.
+ * Flood-fills from the image border only, so white coffins keep their own highlights.
+ */
+async function cleanWhite(buf) {
+  const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const light = (p) => Math.min(data[p * 3], data[p * 3 + 1], data[p * 3 + 2]) >= 244;
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+  while (stack.length) {
+    const p = stack.pop();
+    if (seen[p] || !light(p)) continue;
+    seen[p] = 1;
+    data[p * 3] = data[p * 3 + 1] = data[p * 3 + 2] = 255;
+    const x = p % w;
+    if (x > 0) stack.push(p - 1);
+    if (x < w - 1) stack.push(p + 1);
+    if (p >= w) stack.push(p - w);
+    if (p < w * (h - 1)) stack.push(p + w);
+  }
+  return sharp(data, { raw: info }).png().toBuffer();
+}
 
 for (const [page, top, bottom, slug] of items) {
   const region = { left: X0, top: top + 4, width: 774 - X0, height: bottom - top - 7 };
@@ -69,15 +99,15 @@ for (const [page, top, bottom, slug] of items) {
     .png()
     .toBuffer();
   const trimmed = await sharp(cut).trim({ background: "#ffffff", threshold: 18 }).toBuffer();
-  await sharp(trimmed)
-    .resize(slug.startsWith("ellinge") && slug !== "ellinge-160" ? 300 : W - 32, H - 24, { fit: "inside" })
-    .extend({ top: 0, bottom: 0, left: 0, right: 0, background: "#ffffff" })
-    .toBuffer()
-    .then((b) =>
-      sharp({ create: { width: W, height: H, channels: 3, background: "#ffffff" } })
-        .composite([{ input: b, gravity: "center" }])
-        .webp({ quality: 86 })
-        .toFile(`public/images/kistor/${slug}.webp`),
-    );
+  const small = slug.startsWith("ellinge") && slug !== "ellinge-160";
+  const scaled = await sharp(trimmed)
+    .resize(small ? 300 * SCALE : W - 32 * SCALE, H - 24 * SCALE, { fit: "inside", kernel: "lanczos3" })
+    .sharpen({ sigma: 0.8, m1: 0.6, m2: 1.4 })
+    .png()
+    .toBuffer();
+  await sharp({ create: { width: W, height: H, channels: 3, background: "#ffffff" } })
+    .composite([{ input: await cleanWhite(scaled), gravity: "center" }])
+    .webp({ quality: 88, smartSubsample: true })
+    .toFile(`public/images/kistor/${slug}.webp`);
 }
 console.log(`cropped ${items.length} coffins`);

@@ -9,20 +9,30 @@ type Labels = SiteContent["contact"]["form"];
 type Status = "idle" | "sending" | "success" | "error" | "notConfigured" | "invalid";
 
 const field =
-  "mt-2 block w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-[1rem] text-ink shadow-sm transition placeholder:text-ink-muted/70 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/20";
+  "mt-2 block w-full rounded-xl border border-navy-900/15 bg-white px-4 py-3 text-[1rem] text-ink shadow-sm transition placeholder:text-ink-muted/70 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/20 aria-[invalid=true]:border-red-400 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-200";
 const label = "text-sm font-semibold text-navy-900";
+const req = "ml-1.5 text-xs font-normal text-ink-muted";
 
 export function ContactForm({ labels, locale }: { labels: Labels; locale: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const startedAt = useRef(Date.now());
+  const [missing, setMissing] = useState<Set<string>>(new Set());
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
-    if (!data.name?.trim() || !data.message?.trim() || (!data.phone?.trim() && !data.email?.trim())) {
+    const empty = new Set<string>();
+    if (!data.name?.trim()) empty.add("name");
+    if (!data.phone?.trim() && !data.email?.trim()) empty.add("phone").add("email");
+    if (!data.message?.trim()) empty.add("message");
+    setMissing(empty);
+    if (empty.size) {
       setStatus("invalid");
+      // Take the visitor straight to the first field that needs filling in.
+      const first = ["name", "phone", "message"].find((k) => empty.has(k));
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
@@ -80,24 +90,55 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
       <div>
         <label htmlFor="cf-name" className={label}>
           {labels.name}
+          <span className={req}>({labels.required})</span>
         </label>
-        <input id="cf-name" name="name" type="text" autoComplete="name" required maxLength={120} className={field} />
+        <input
+          id="cf-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          aria-invalid={missing.has("name") || undefined}
+          maxLength={120}
+          className={field}
+        />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="cf-phone" className={label}>
-            {labels.phone}
-          </label>
-          <input id="cf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" maxLength={40} className={field} />
+      {/* Phone or e-mail: either one is enough, so the pair is grouped with the rule as its legend. */}
+      <fieldset>
+        <legend className="text-sm text-ink-soft">{labels.contactHint}</legend>
+        <div className="mt-3 grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="cf-phone" className={label}>
+              {labels.phone}
+            </label>
+            <input
+              id="cf-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              aria-invalid={missing.has("phone") || undefined}
+              maxLength={40}
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="cf-email" className={label}>
+              {labels.email}
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              aria-invalid={missing.has("email") || undefined}
+              maxLength={160}
+              className={field}
+            />
+          </div>
         </div>
-        <div>
-          <label htmlFor="cf-email" className={label}>
-            {labels.email}
-          </label>
-          <input id="cf-email" name="email" type="email" autoComplete="email" maxLength={160} className={field} />
-        </div>
-      </div>
+      </fieldset>
 
       <div>
         <label htmlFor="cf-topic" className={label}>
@@ -113,11 +154,13 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
       <div>
         <label htmlFor="cf-message" className={label}>
           {labels.message}
+          <span className={req}>({labels.required})</span>
         </label>
         <textarea
           id="cf-message"
           name="message"
           required
+          aria-invalid={missing.has("message") || undefined}
           rows={5}
           maxLength={4000}
           placeholder={labels.messagePlaceholder}

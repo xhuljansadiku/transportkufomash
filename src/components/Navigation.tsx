@@ -2,7 +2,7 @@
 
 import { Menu, Phone, X } from "lucide-react";
 import { useLocale } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { site } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -11,10 +11,10 @@ import { WhatsAppIcon } from "./BrandIcons";
 
 export type NavItem = { href: AppPathname; label: string };
 
-export function DesktopNav({ items }: { items: NavItem[] }) {
+export function DesktopNav({ items, label }: { items: NavItem[]; label: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="hidden xl:block">
+    <nav aria-label={label} className="hidden xl:block">
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const active = pathname === item.href;
@@ -87,7 +87,7 @@ export function LanguageSwitcher({ labels, light = false }: { labels: Record<Loc
 
 type MobileNavProps = {
   items: NavItem[];
-  labels: { menu: string; close: string; call: string; whatsapp: string };
+  labels: { menu: string; close: string; nav: string; call: string; whatsapp: string; whatsappHref: string };
   languages: Record<Locale, string>;
 };
 
@@ -95,14 +95,44 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => setMounted(true), []);
   useEffect(() => setOpen(false), [pathname]);
 
+  // Move focus into the menu when it opens and back to the menu button when it closes.
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      closeButton.current?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      openButton.current?.focus();
+    }
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      // Keep Tab inside the dialog while it is open.
+      if (e.key !== "Tab" || !dialog.current) return;
+      const focusable = dialog.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     document.documentElement.style.overflow = "hidden";
@@ -115,6 +145,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
   return (
     <div className="xl:hidden">
       <button
+        ref={openButton}
         type="button"
         onClick={() => setOpen(true)}
         aria-expanded={open}
@@ -129,10 +160,12 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
       {mounted &&
         createPortal(
           <div
+            ref={dialog}
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
             aria-label={labels.menu}
+            inert={!open}
             className={`fixed inset-0 z-50 flex flex-col bg-navy-950 text-white transition-opacity duration-200 ${
               open ? "opacity-100" : "pointer-events-none invisible opacity-0"
             }`}
@@ -140,6 +173,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
             <div className="container flex h-[4.5rem] items-center justify-between">
               <LanguageSwitcher labels={languages} light />
               <button
+                ref={closeButton}
                 type="button"
                 onClick={() => setOpen(false)}
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15"
@@ -148,7 +182,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
                 <span className="sr-only">{labels.close}</span>
               </button>
             </div>
-            <nav aria-label="Mobile" className="container flex-1 overflow-y-auto pb-6 pt-4">
+            <nav aria-label={labels.nav} className="container flex-1 overflow-y-auto pb-6 pt-4">
               <ul className="divide-y divide-white/10 border-y border-white/10">
                 {items.map((item) => (
                   <li key={item.href}>
@@ -171,7 +205,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {labels.call}: {site.phone.display}
               </a>
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+              <a href={labels.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                 <WhatsAppIcon className="h-4 w-4" />
                 {labels.whatsapp}
               </a>

@@ -1,5 +1,8 @@
 import { ChevronRight } from "lucide-react";
+import { getLocale } from "next-intl/server";
+import { getContent } from "@/content";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 
 type Props = {
   eyebrow: string;
@@ -9,12 +12,13 @@ type Props = {
   children?: React.ReactNode;
 };
 
-export function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props) {
+export async function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props) {
+  const t = getContent((await getLocale()) as Locale);
   return (
     <section className="hero-surface relative overflow-hidden border-b border-navy-900/[0.06]">
       <Arch />
       <div className="container relative py-14 sm:py-20">
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center justify-center gap-1.5 text-sm text-ink-muted sm:justify-start">
+        <nav aria-label={t.nav.breadcrumb} className="mb-8 flex items-center justify-center gap-1.5 text-sm text-ink-muted sm:justify-start">
           <Link href="/" className="hover:text-navy-900">
             {homeLabel}
           </Link>

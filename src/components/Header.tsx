@@ -1,5 +1,5 @@
 import { Phone } from "lucide-react";
-import { site } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { getContent } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { Logo } from "./Logo";
@@ -27,7 +27,7 @@ export function Header({ locale }: { locale: Locale }) {
       <header className="sticky top-0 z-40 border-b border-navy-900/[0.07] bg-ivory-50/90 shadow-[0_10px_32px_-28px_rgba(20,19,50,.34)] backdrop-blur-xl supports-[backdrop-filter]:bg-ivory-50/85">
         <div className="container flex h-[4.5rem] items-center justify-between gap-3 sm:h-20 xl:gap-5">
           <Logo />
-          <DesktopNav items={items} />
+          <DesktopNav items={items} label={t.nav.mainNav} />
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <div className="hidden sm:block">
               <LanguageSwitcher labels={languages} />
@@ -49,7 +49,14 @@ export function Header({ locale }: { locale: Locale }) {
             <MobileNav
               items={[{ href: "/", label: t.nav.home }, ...items]}
               languages={languages}
-              labels={{ menu: t.nav.menu, close: t.nav.close, call: t.common.call, whatsapp: t.common.whatsapp }}
+              labels={{
+                menu: t.nav.menu,
+                close: t.nav.close,
+                nav: t.nav.mainNav,
+                call: t.common.call,
+                whatsapp: t.common.whatsapp,
+                whatsappHref: whatsappHref(t.common.whatsappMessage),
+              }}
             />
           </div>
         </div>

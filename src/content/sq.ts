@@ -20,6 +20,8 @@ export const sq: SiteContent = {
     close: "Mbyllni menunë",
     skip: "Kaloni te përmbajtja",
     language: "Gjuha",
+    mainNav: "Navigimi kryesor",
+    breadcrumb: "Ku ndodheni",
   },
   common: {
     call: "Telefononi",
@@ -53,7 +55,7 @@ export const sq: SiteContent = {
 
   home: {
     meta: {
-      title: "Transporti i të ndjerëve nga Suedia drejt Kosovës dhe rajonit",
+      title: "Transport kufomash nga Suedia në Kosovë",
       description:
         "Transport i shpejtë dhe i sigurt i të ndjerëve nga Skandinavia drejt vendlindjes. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet, me çmim fiks. Na telefononi: +46 72 900 40 77.",
     },
@@ -114,6 +116,7 @@ export const sq: SiteContent = {
     },
     partner: {
       eyebrow: "Bashkëpunëtor",
+      logoAlt: "ATDHEU, partner për transport kufomash në Ballkan",
       text: "Së bashku me partnerët tanë në Ballkan, e marrim të ndjerin në aeroport dhe e dërgojmë deri në vendin ku do të bëhet varrimi.",
     },
     faq: {
@@ -425,6 +428,7 @@ export const sq: SiteContent = {
       messagePlaceholder: "Si mund t'ju ndihmojmë?",
       required: "i detyrueshëm",
       optional: "opsional",
+      contactHint: "Shkruani të paktën telefonin ose emailin, që t'ju kontaktojmë.",
       submit: "Dërgoni mesazhin",
       sending: "Duke u dërguar…",
       success: "Faleminderit, mesazhi u dërgua.",

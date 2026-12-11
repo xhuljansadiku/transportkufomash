@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { useLocale } from "next-intl";
+import { getLocale } from "next-intl/server";
+import { site } from "@/config/site";
 import { getContent } from "@/content";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+
+// Without this the 404 page would inherit the home page title from the layout.
+export async function generateMetadata(): Promise<Metadata> {
+  const t = getContent((await getLocale()) as Locale);
+  return { title: { absolute: `${t.notFound.title} | ${site.name}` } };
+}
 
 export default function NotFound() {
   const t = getContent(useLocale() as Locale);
