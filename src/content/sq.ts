@@ -64,7 +64,7 @@ export const sq: SiteContent = {
       lead: "Kujdesemi për gjithçka nga dokumentet dhe larja rituale deri te transporti në Kosovë, Shqipëri dhe vendet e tjera të rajonit.\nMe dinjitet, sipas traditës dhe me çmim fiks.",
       badgeTitle: "Nisja brenda së njëjtës ditë",
       badgeText: "Nëse na kontaktoni paradite, në ditë pune",
-      imageAlt: "Pëllumb i bardhë që fluturon në qiell të çelët",
+      imageAlt: "Dy pëllumba të bardhë që fluturojnë në një qiell të ngrohtë",
       note: "Flasim shqip dhe suedisht · Këshillim falas",
       writeLink: "ose na shkruani",
     },

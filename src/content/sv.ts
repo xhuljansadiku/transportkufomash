@@ -64,7 +64,7 @@ export const sv: SiteContent = {
       lead: "Vi tar hand om allt från handlingar och tvagning till transporten till Kosovo, Albanien och övriga Balkan.\nMed värdighet, respekt för traditionen och fast pris.",
       badgeTitle: "Avresa samma dag",
       badgeText: "Om du kontaktar oss på förmiddagen, vardagar",
-      imageAlt: "Vit duva som flyger mot en ljus himmel",
+      imageAlt: "Två vita duvor som flyger mot en varm himmel",
       note: "Vi talar svenska och albanska · Kostnadsfri rådgivning",
       writeLink: "eller skriv till oss",
     },

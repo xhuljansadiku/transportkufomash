@@ -11,8 +11,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import imam from "@/assets/imam.jpg";
 import partnerLogo from "@/assets/partner-atdheu.png";
-// Photo: jebin ephrimraj on Unsplash (Unsplash License).
-import heroPhoto from "@/assets/white-dove-sky.jpg";
+import heroPhoto from "@/assets/doves.jpg";
+// doves.jpg with softly extended sky above and below, so both birds fit the tall desktop crop.
+import heroPhotoTall from "@/assets/doves-hero.jpg";
 import { WhatsAppIcon } from "@/components/BrandIcons";
 import { CallButtons } from "@/components/CallButtons";
 import { CtaBand } from "@/components/CtaBand";
@@ -43,48 +44,67 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-surface relative overflow-hidden">
-        <div className="container grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
-          <div className="animate-fade-up text-center lg:col-span-7 lg:text-left">
-            <h1 className="h-display">{h.hero.title}</h1>
-            {/* whitespace-pre-line: a "\n" in the content starts a new line. */}
-            <p className="lead mx-auto mt-6 max-w-xl whitespace-pre-line lg:mx-0">{h.hero.lead}</p>
-            <CallButtons callLabel={t.common.callNow} whatsappLabel={t.common.whatsapp} className="mt-8 sm:justify-center lg:justify-start" />
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink-muted lg:justify-start">
-              <Check className="h-4 w-4 shrink-0 text-whatsapp" strokeWidth={2.5} aria-hidden="true" />
-              <span>{h.hero.note}</span>
-              {/* For families who would rather write than call: the form on the contact page. */}
-              <span aria-hidden="true" className="hidden sm:inline">·</span>
-              <Link
-                href="/contact"
-                className="group inline-flex basis-full items-center justify-center gap-1 font-semibold text-navy-800 underline-offset-4 hover:underline sm:basis-auto"
-              >
-                {h.hero.writeLink}
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
+      {/* Hero: doves photo on the right (both birds visible), fading into ivory behind the text. */}
+      <section className="relative isolate overflow-hidden bg-ivory-50">
+        {/* Desktop photo: fills the right ~62%; the left edge fades into the page so the text stays clean. */}
+        <div aria-hidden="true" className="absolute inset-y-0 left-[38%] right-0 -z-10 hidden xl:block">
+          <Image
+            src={heroPhotoTall}
+            alt=""
+            fill
+            loading="eager"
+            placeholder="blur"
+            sizes="62vw"
+            className="object-cover object-[60%_50%]"
+          />
+          <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-ivory-50 via-ivory-50/60 to-transparent" />
+        </div>
+
+        <div className="container grid items-center gap-10 pb-16 pt-10 sm:pt-14 xl:min-h-[40rem] xl:grid-cols-12 xl:pb-20 xl:pt-16">
+          <div className="animate-fade-up text-center xl:col-span-6 xl:text-left">
+            <p className="eyebrow eyebrow-center xl:after:hidden">
+              <span>
+                {site.name}
+                <span className="hidden sm:inline"> · {site.address.city}</span>
+              </span>
             </p>
+            <h1 className="h-display mt-5">{h.hero.title}</h1>
+            {/* whitespace-pre-line: a "\n" in the content starts a new line. */}
+            <p className="lead mx-auto mt-6 max-w-xl whitespace-pre-line xl:mx-0">{h.hero.lead}</p>
+            <CallButtons callLabel={t.common.callNow} whatsappLabel={t.common.whatsapp} className="mt-8 sm:justify-center xl:justify-start" />
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-navy-900 xl:justify-start">
+              {h.hero.note.split(" · ").map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-brass-600" strokeWidth={2.5} aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+              {/* For families who would rather write than call: the form on the contact page. */}
+              <li className="basis-full sm:basis-auto">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-1 font-semibold text-navy-800 underline underline-offset-4 decoration-navy-800/25 hover:decoration-navy-800"
+                >
+                  {h.hero.writeLink}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          <div className="relative lg:col-span-5">
-            {/* Arch: the top radius equals half the max width, so CSS doesn't scale the bottom corners away. */}
-            <div className="relative mx-auto aspect-[3/2] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-black/5 lg:aspect-[4/5] lg:max-w-md lg:rounded-t-[14rem]">
+          {/* Below xl the photo sits under the text as a panel; from xl only the badge shows, over the background photo. */}
+          <div className="relative xl:col-span-5 xl:col-start-8 xl:self-end">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-black/5 sm:aspect-[2/1] xl:hidden">
               <Image
                 src={heroPhoto}
                 alt={h.hero.imageAlt}
                 fill
-                priority
                 placeholder="blur"
-                sizes="(min-width: 1024px) 448px, 100vw"
-                className="origin-[72%_80%] object-cover object-[50%_93%] lg:scale-[1.55] lg:object-[50%_72%]"
-              />
-              {/* Warm wash so the pale sky sits in the ivory palette instead of reading as an empty grey arch. */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f6ead8]/70 via-[#f3e4cf]/35 to-[#e9d3b4]/40 mix-blend-multiply"
+                sizes="(min-width: 1200px) 1136px, 100vw"
+                className="object-cover object-[50%_45%]"
               />
             </div>
-            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-4 text-left shadow-lift ring-1 ring-black/5 lg:-left-6 lg:translate-x-0">
+            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-4 text-left shadow-lift ring-1 ring-black/5 xl:static xl:w-max xl:translate-x-0 xl:ml-auto">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass-400 text-navy-950">
                 <Timer className="h-4 w-4" aria-hidden="true" />
               </span>
