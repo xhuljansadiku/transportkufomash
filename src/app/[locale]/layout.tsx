@@ -53,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
     "@type": "LocalBusiness",
     "@id": `${site.url}/#business`,
     name: site.name,
+    legalName: site.legalName,
     alternateName: "Transport Kufomash",
     description: t.meta.defaultDescription,
     url: absoluteUrl(locale, "/"),

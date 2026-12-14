@@ -462,7 +462,7 @@ export const sq: SiteContent = {
       {
         title: "Kush është përgjegjës për të dhënat tuaja?",
         body: [
-          "Begravningsbyrå Kosova, me adresë në Borgmästaregatan 6, 261 32 Landskrona, Suedi, është përgjegjëse për përpunimin e të dhënave personale në këtë faqe. Për pyetje rreth privatësisë, na shkruani në info@bgkosova.se.",
+          "Begravningsbyrå Kosova AB (nr. org. 559584-1007), me adresë në Borgmästaregatan 6, 261 32 Landskrona, Suedi, është përgjegjëse për përpunimin e të dhënave personale në këtë faqe. Për pyetje rreth privatësisë, na shkruani në info@bgkosova.se.",
         ],
       },
       {
@@ -511,6 +511,8 @@ export const sq: SiteContent = {
     contactTitle: "Kontakti",
     rights: "Të gjitha të drejtat e rezervuara.",
     orgNr: "Nr. org.",
+    seat: "Selia",
+    vatNr: "Nr. TVSH",
   },
 
   notFound: {

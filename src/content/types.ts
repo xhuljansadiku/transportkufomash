@@ -152,6 +152,6 @@ export type SiteContent = {
     updated: string;
     sections: { title: string; body: string[] }[];
   };
-  footer: { about: string; navTitle: string; contactTitle: string; rights: string; orgNr: string };
+  footer: { about: string; navTitle: string; contactTitle: string; rights: string; orgNr: string; seat: string; vatNr: string };
   notFound: { title: string; text: string; back: string };
 };

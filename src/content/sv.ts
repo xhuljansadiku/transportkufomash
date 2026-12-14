@@ -468,7 +468,7 @@ export const sv: SiteContent = {
       {
         title: "Personuppgiftsansvarig",
         body: [
-          "Begravningsbyrå Kosova, med adress Borgmästaregatan 6, 261 32 Landskrona, är personuppgiftsansvarig för behandlingen av personuppgifter på webbplatsen. Om du har frågor om hur dina uppgifter behandlas kan du kontakta oss på info@bgkosova.se.",
+          "Begravningsbyrå Kosova AB (org.nr 559584-1007), med adress Borgmästaregatan 6, 261 32 Landskrona, är personuppgiftsansvarig för behandlingen av personuppgifter på webbplatsen. Om du har frågor om hur dina uppgifter behandlas kan du kontakta oss på info@bgkosova.se.",
         ],
       },
       {
@@ -517,6 +517,8 @@ export const sv: SiteContent = {
     contactTitle: "Kontakt",
     rights: "Alla rättigheter förbehållna.",
     orgNr: "Org.nr",
+    seat: "Säte",
+    vatNr: "Momsreg.nr",
   },
 
   notFound: {

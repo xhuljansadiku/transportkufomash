@@ -17,8 +17,13 @@ export const site = {
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Borgm%C3%A4staregatan+6%2C+261+32+Landskrona",
   mapsEmbed: "https://www.google.com/maps?q=Borgm%C3%A4staregatan+6,+261+32+Landskrona&output=embed",
   facebook: "https://www.facebook.com/profile.php?id=61588189567756",
-  // Swedish organisation number – shown in the footer once filled in.
-  orgNumber: "",
+  // Company details required on the website (lag om elektronisk handel; aktiebolagslagen for an AB).
+  legalName: "Begravningsbyrå Kosova AB",
+  orgNumber: "559584-1007",
+  // Registered seat (säte) of the AB.
+  seat: "Landskrona",
+  // Swedish VAT number (SE + org.nr + 01) – shown in the footer once confirmed.
+  vatNumber: "",
 } as const;
 
 /** WhatsApp chat link, optionally with a pre-filled first message. */
