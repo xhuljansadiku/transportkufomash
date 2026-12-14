@@ -24,7 +24,7 @@ export function DesktopNav({ items, label }: { items: NavItem[]; label: string }
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-[0.9rem] font-medium transition-colors ${
-                  active ? "bg-navy-900/[0.045] text-navy-900" : "text-ink-soft hover:bg-navy-900/[0.035] hover:text-navy-900"
+                  active ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
                 {item.label}
@@ -150,7 +150,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="flex h-11 w-11 items-center justify-center rounded-full border border-navy-900/10 bg-white text-navy-900"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/10"
       >
         <Menu className="h-5 w-5" aria-hidden="true" />
         <span className="sr-only">{labels.menu}</span>

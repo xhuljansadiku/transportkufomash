@@ -24,27 +24,28 @@ export function Header({ locale }: { locale: Locale }) {
       >
         {t.nav.skip}
       </a>
-      <header className="sticky top-0 z-40 border-b border-navy-900/[0.07] bg-ivory-50/90 shadow-[0_10px_32px_-28px_rgba(20,19,50,.34)] backdrop-blur-xl supports-[backdrop-filter]:bg-ivory-50/85">
+      {/* Navy like the footer, so the gold-and-silver logo reads clearly. */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-navy-950 shadow-[0_10px_32px_-24px_rgba(20,19,50,.6)] supports-[backdrop-filter]:bg-navy-950/95 supports-[backdrop-filter]:backdrop-blur-xl">
         <div className="container flex h-[4.5rem] items-center justify-between gap-3 sm:h-20 xl:gap-5">
-          <Logo />
+          <Logo light />
           <DesktopNav items={items} label={t.nav.mainNav} />
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             <div className="hidden sm:block">
-              <LanguageSwitcher labels={languages} />
+              <LanguageSwitcher labels={languages} light />
             </div>
             <a
               href={site.phone.href}
-              className="hidden h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white transition-colors hover:bg-navy-900 sm:inline-flex xl:hidden"
+              className="hidden h-11 w-11 items-center justify-center rounded-full bg-brass-400 text-navy-950 transition-colors hover:bg-brass-300 sm:inline-flex xl:hidden"
               aria-label={`${t.common.call} ${site.phone.display}`}
             >
               <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
             </a>
-            <a href={site.phone.href} className="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 xl:inline-flex">
+            <a href={site.phone.href} className="btn-brass hidden whitespace-nowrap !px-4 !py-2.5 xl:inline-flex">
               <Phone className="h-4 w-4" aria-hidden="true" />
               {site.phone.display}
             </a>
             <div className="sm:hidden">
-              <LanguageSwitcher labels={languages} />
+              <LanguageSwitcher labels={languages} light />
             </div>
             <MobileNav
               items={[{ href: "/", label: t.nav.home }, ...items]}
