@@ -4,7 +4,7 @@ import { getContent } from "@/content";
 import { resolveLocale, type LocaleParams } from "@/lib/params";
 import { pageMetadata } from "@/lib/seo";
 
-const UPDATED = "2026-09-28";
+const UPDATED = "2026-12-14";
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);

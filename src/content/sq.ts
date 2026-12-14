@@ -487,13 +487,24 @@ export const sq: SiteContent = {
       {
         title: "Kush tjetër ka qasje në të dhënat tuaja?",
         body: [
-          "Nuk i shesim të dhënat dhe nuk i ndajmë për qëllime marketingu. I ndajmë vetëm kur kjo është e nevojshme për shërbimin, për shembull me autoritetet, linjat ajrore dhe partnerët tanë të transportit. Të dhënat mund t'u jepen edhe ofruesve teknikë që na ndihmojnë të dërgojmë emaile dhe të mirëmbajmë faqen.",
+          "Nuk i shesim të dhënat dhe nuk i përdorim për marketing. I ndajmë vetëm kur kjo është e nevojshme për shërbimin, për shembull me autoritetet, linjat ajrore dhe partnerët tanë të transportit.",
+          "Përdorim edhe këta ofrues teknikë:",
+          "Vercel Inc. (SHBA) mban faqen online. Kur e vizitoni faqen, Vercel përpunon të dhëna teknike si adresën IP dhe llojin e shfletuesit në regjistrat e serverit, për ta shfaqur dhe mbrojtur faqen.",
+          "Resend, Inc. (SHBA) dërgon mesazhet e formularit të kontaktit në emailin tonë.",
+          "Google shfaq hartën në faqen e kontaktit dhe e merr adresën tuaj IP vetëm kur zgjidhni ta shfaqni hartën.",
+          "Meta (WhatsApp) përpunon mesazhet që na dërgoni përmes WhatsApp-it, sipas politikës së vet të privatësisë.",
+        ],
+      },
+      {
+        title: "Transferimi jashtë BE-së dhe ZEE-së",
+        body: [
+          "Vercel dhe Resend janë kompani amerikane, prandaj të dhënat tuaja mund të transferohen në SHBA. Transferimi bëhet në bazë të vendimit të Komisionit Evropian për nivel të mjaftueshëm mbrojtjeje (EU–U.S. Data Privacy Framework) ose të klauzolave standarde kontraktuale të Komisionit Evropian.",
         ],
       },
       {
         title: "Skedarët cookie",
         body: [
-          "Kjo faqe nuk përdor skedarë cookie për reklama ose gjurmim. Harta e Google ngarkohet vetëm kur klikoni për ta shfaqur.",
+          "Kjo faqe nuk përdor asnjë skedar cookie. Harta e Google në faqen e kontaktit ngarkohet vetëm kur klikoni për ta shfaqur, dhe atëherë Google mund të vendosë skedarët e vet cookie.",
         ],
       },
       {

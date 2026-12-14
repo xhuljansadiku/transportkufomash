@@ -493,13 +493,24 @@ export const sv: SiteContent = {
       {
         title: "Vem som får ta del av uppgifterna",
         body: [
-          "Vi säljer inte dina uppgifter och använder dem inte för marknadsföring. Vi delar dem bara när det behövs för uppdraget, till exempel med myndigheter, flygbolag och transportpartner. Vi kan också dela uppgifter med tekniska leverantörer som hjälper oss att skicka e-post och driva webbplatsen.",
+          "Vi säljer inte dina uppgifter och använder dem inte för marknadsföring. Vi delar dem bara när det behövs för uppdraget, till exempel med myndigheter, flygbolag och transportpartner.",
+          "Vi anlitar också följande tekniska leverantörer:",
+          "Vercel Inc. (USA) driftar webbplatsen. När du besöker sidan behandlar Vercel tekniska uppgifter som IP-adress och webbläsartyp i serverloggar för att leverera och skydda webbplatsen.",
+          "Resend, Inc. (USA) skickar meddelanden från kontaktformuläret till vår e-post.",
+          "Google visar kartan på kontaktsidan och får din IP-adress först när du väljer att visa kartan.",
+          "Meta (WhatsApp) behandlar meddelanden som du skickar till oss via WhatsApp, enligt WhatsApps egen integritetspolicy.",
+        ],
+      },
+      {
+        title: "Överföring till länder utanför EU/EES",
+        body: [
+          "Vercel och Resend är amerikanska företag, så dina uppgifter kan överföras till USA. Överföringen sker med stöd av EU-kommissionens beslut om adekvat skyddsnivå (EU–U.S. Data Privacy Framework) eller EU-kommissionens standardavtalsklausuler.",
         ],
       },
       {
         title: "Cookies",
         body: [
-          "Webbplatsen använder inte cookies för reklam eller spårning. Google Maps-kartan laddas först när du väljer att visa den.",
+          "Webbplatsen använder inga cookies. Google Maps-kartan på kontaktsidan laddas först när du väljer att visa den, och då kan Google sätta egna cookies.",
         ],
       },
       {
