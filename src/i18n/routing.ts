@@ -7,6 +7,8 @@ export const routing = defineRouting({
   // Many Albanian families in Sweden browse with a Swedish browser language,
   // so never auto-redirect: Albanian is always at "/", Swedish at "/sv".
   localeDetection: false,
+  // The locale comes from the URL only, so the NEXT_LOCALE cookie would be unused: keep the site cookie-free.
+  localeCookie: false,
   pathnames: {
     "/": "/",
     "/services": { sq: "/sherbimet", sv: "/tjanster" },
