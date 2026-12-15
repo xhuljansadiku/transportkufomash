@@ -33,7 +33,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...s.header} homeLabel={t.common.breadcrumbHome}>
+      <PageHeader {...s.header} homeLabel={t.common.breadcrumbHome} href="/services">
         {/* Phones: one swipeable row edge to edge. Larger screens: wrapped chips. */}
         <nav
           aria-label={s.header.eyebrow}

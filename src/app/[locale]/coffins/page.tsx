@@ -25,7 +25,7 @@ export default async function CoffinsPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...k.header} homeLabel={t.common.breadcrumbHome}>
+      <PageHeader {...k.header} homeLabel={t.common.breadcrumbHome} href="/coffins">
         <ul className="mt-8 space-y-2.5">
           {k.notes.map((n) => (
             <li key={n} className="flex flex-col items-center gap-2 text-center text-[0.95rem] leading-relaxed text-ink-soft sm:flex-row sm:items-start sm:gap-2.5 sm:text-left">

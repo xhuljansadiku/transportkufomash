@@ -57,7 +57,7 @@ export const sq: SiteContent = {
     meta: {
       title: "Transport kufomash nga Suedia në Kosovë",
       description:
-        "Transport i shpejtë dhe i sigurt i të ndjerëve nga Skandinavia drejt vendlindjes. Larja dhe qefinosja e të ndjerit, namazi i xhenazes dhe dokumentet, me çmim fiks. Na telefononi: +46 72 900 40 77.",
+        "Transport i të ndjerëve nga Suedia dhe Skandinavia në Kosovë, Shqipëri dhe Ballkan. Larja, qefinosja, xhenazja dhe dokumentet, me çmim fiks.",
     },
     hero: {
       title: "Transport kufomash nga Skandinavia drejt vendlindjes",
@@ -131,9 +131,9 @@ export const sq: SiteContent = {
 
   services: {
     meta: {
-      title: "Shërbime funerale në Suedi dhe transport drejt vendlindjes",
+      title: "Varrim në Suedi dhe transport kufomash",
       description:
-        "Ofrojmë varrime në Suedi, transport të të ndjerëve drejt Kosovës, Shqipërisë dhe vendeve të tjera të Ballkanit, larje e përgatitje sipas traditës, përgatitje dokumentesh, organizim ceremonish dhe këshillim pa pagesë.",
+        "Varrim në Suedi, transport i të ndjerit në Kosovë, Shqipëri dhe Ballkan, larje e qefinosje sipas traditës, dokumente dhe këshillim pa pagesë.",
     },
     header: {
       eyebrow: "Shërbimet",
@@ -226,9 +226,9 @@ export const sq: SiteContent = {
 
   about: {
     meta: {
-      title: "Rreth nesh: agjenci funerale në Landskrona",
+      title: "Agjenci funerale në Landskrona",
       description:
-        "Begravningsbyrå Kosova është agjenci funerale në Landskrona që ofron shërbime funerale dhe transport të të ndjerëve për familjet me prejardhje nga Ballkani që jetojnë në Suedi, Norvegji, Danimarkë dhe Finlandë.",
+        "Agjenci funerale në Landskrona për familjet me prejardhje nga Ballkani në Suedi, Norvegji, Danimarkë dhe Finlandë. Me dinjitet dhe çmim fiks.",
     },
     header: {
       eyebrow: "Rreth nesh",
@@ -271,7 +271,7 @@ export const sq: SiteContent = {
     meta: {
       title: "Arkivolet: katalogu dhe çmimet",
       description:
-        "Katalogu i arkivoleve të Begravningsbyrå Kosova, me çmime për modele të thjeshta, klasike dhe luksoze, modele për fëmijë, përmasa XL dhe arkivol zinku për transport ajror.",
+        "Katalogu i arkivoleve me çmime: modele të thjeshta, klasike dhe luksoze, për fëmijë, përmasa XL dhe arkivol zinku për transport ajror.",
     },
     header: {
       eyebrow: "Arkivolet",
@@ -319,7 +319,7 @@ export const sq: SiteContent = {
 
   faq: {
     meta: {
-      title: "Pyetje dhe përgjigje për transportin e të ndjerit",
+      title: "Pyetje për transportin e të ndjerit",
       description:
         "Përgjigje për pyetjet më të shpeshta rreth çmimit fiks, dokumenteve, afateve dhe vendeve nga të cilat nisim transportin apo ku e dërgojmë të ndjerin.",
     },
@@ -401,9 +401,9 @@ export const sq: SiteContent = {
 
   contact: {
     meta: {
-      title: "Na kontaktoni me telefon, WhatsApp ose email",
+      title: "Kontakti: telefon dhe WhatsApp",
       description:
-        "Kontaktoni Begravningsbyrå Kosova në Landskrona me telefon ose WhatsApp në numrin +46 72 900 40 77, ose na shkruani në info@bgkosova.se. Borgmästaregatan 6, 261 32 Landskrona.",
+        "Na telefononi ose na shkruani në WhatsApp: +46 72 900 40 77. Email: info@bgkosova.se. Zyra: Borgmästaregatan 6, Landskrona.",
     },
     header: {
       eyebrow: "Kontakti",

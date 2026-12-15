@@ -35,7 +35,7 @@ export default async function ContactPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...c.header} homeLabel={t.common.breadcrumbHome} />
+      <PageHeader {...c.header} homeLabel={t.common.breadcrumbHome} href="/contact" />
 
       <div className="container grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-6 lg:col-span-5">

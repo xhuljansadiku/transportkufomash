@@ -55,9 +55,9 @@ export const sv: SiteContent = {
 
   home: {
     meta: {
-      title: "Transport av avlidna till Balkan",
+      title: "Hemtransport av avlidna till Balkan",
       description:
-        "Trygga transporter av avlidna från Norden till Kosovo, Albanien och övriga Balkan. Rituell tvagning, svepning, muslimsk begravningsbön och nödvändiga handlingar till fast pris. Ring oss: +46 72 900 40 77.",
+        "Hemtransport av avlidna från Sverige och Norden till Kosovo, Albanien och Balkan. Tvagning, svepning, begravningsbön och handlingar till fast pris.",
     },
     hero: {
       title: "Transport av avlidna från Skandinavien till hemlandet",
@@ -131,7 +131,7 @@ export const sv: SiteContent = {
 
   services: {
     meta: {
-      title: "Begravning i Sverige och transport till hemlandet",
+      title: "Begravning och hemtransport av avlidna",
       description:
         "Begravning i Sverige, transport av avlidna till Kosovo, Albanien och Balkan, tvagning och förberedelse, handlingar, ceremonier och kostnadsfri rådgivning.",
     },
@@ -319,7 +319,7 @@ export const sv: SiteContent = {
 
   faq: {
     meta: {
-      title: "Frågor och svar om transport av avlidna",
+      title: "Frågor om transport av avlidna",
       description:
         "Svar på vanliga frågor: fast pris, handlingar, hur snabbt transporten kan påbörjas samt vilka länder vi transporterar avlidna från och till.",
     },
@@ -401,9 +401,9 @@ export const sv: SiteContent = {
 
   contact: {
     meta: {
-      title: "Kontakta oss via telefon, WhatsApp eller e-post",
+      title: "Kontakt: telefon och WhatsApp",
       description:
-        "Kontakta Begravningsbyrå Kosova i Landskrona på telefon eller WhatsApp: +46 72 900 40 77. Du kan också mejla info@bgkosova.se eller besöka oss på Borgmästaregatan 6, 261 32 Landskrona.",
+        "Ring eller skriv på WhatsApp: +46 72 900 40 77. E-post: info@bgkosova.se. Besök oss på Borgmästaregatan 6 i Landskrona.",
     },
     header: {
       eyebrow: "Kontakt",

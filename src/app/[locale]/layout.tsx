@@ -69,9 +69,21 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
       addressLocality: site.address.city,
       addressCountry: site.address.country,
     },
+    hasMap: site.mapsUrl,
     areaServed: fromCountries.map((c) => ({ "@type": "Country", name: t.countries[c] })),
     knowsLanguage: ["sq", "sv"],
     sameAs: [site.facebook],
+  };
+
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.name,
+    alternateName: "Transport Kufomash",
+    url: absoluteUrl(locale, "/"),
+    inLanguage: locale,
+    publisher: { "@id": `${site.url}/#business` },
   };
 
   return (
@@ -88,6 +100,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           <RevealObserver />
         </NextIntlClientProvider>
         <JsonLd data={business} />
+        <JsonLd data={website} />
       </body>
     </html>
   );

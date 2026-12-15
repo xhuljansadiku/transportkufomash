@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...a.header} homeLabel={t.common.breadcrumbHome}>
+      <PageHeader {...a.header} homeLabel={t.common.breadcrumbHome} href="/about">
         <ul className="mt-9 grid gap-3 sm:grid-cols-3">
           {a.highlights.map((h) => (
             <li

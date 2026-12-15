@@ -33,7 +33,7 @@ export default async function FaqPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...f.header} homeLabel={t.common.breadcrumbHome} />
+      <PageHeader {...f.header} homeLabel={t.common.breadcrumbHome} href="/faq" />
 
       <div className="container grid gap-14 py-16 sm:py-24 lg:grid-cols-12">
         <div className="space-y-16 lg:col-span-8">

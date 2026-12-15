@@ -18,7 +18,7 @@ export default async function PrivacyPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHeader {...p.header} homeLabel={t.common.breadcrumbHome} />
+      <PageHeader {...p.header} homeLabel={t.common.breadcrumbHome} href="/privacy" />
       <div className="container py-16 sm:py-24">
         <div className="max-w-3xl space-y-12">
           {p.sections.map((s) => (

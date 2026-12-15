@@ -2,21 +2,35 @@ import { ChevronRight } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { getContent } from "@/content";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
+import type { AppPathname, Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl } from "@/lib/seo";
 
 type Props = {
   eyebrow: string;
   title: string;
   lead: string;
   homeLabel: string;
+  /** The page's route, for the BreadcrumbList structured data. */
+  href: AppPathname;
   children?: React.ReactNode;
 };
 
-export async function PageHeader({ eyebrow, title, lead, homeLabel, children }: Props) {
-  const t = getContent((await getLocale()) as Locale);
+export async function PageHeader({ eyebrow, title, lead, homeLabel, href, children }: Props) {
+  const locale = (await getLocale()) as Locale;
+  const t = getContent(locale);
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: homeLabel, item: absoluteUrl(locale, "/") },
+      { "@type": "ListItem", position: 2, name: eyebrow, item: absoluteUrl(locale, href) },
+    ],
+  };
   return (
     <section className="hero-surface relative overflow-hidden border-b border-navy-900/[0.06]">
       <Arch />
+      <JsonLd data={breadcrumbs} />
       <div className="container relative py-14 sm:py-20">
         <nav aria-label={t.nav.breadcrumb} className="mb-8 flex animate-fade-up items-center justify-center gap-1.5 text-sm text-ink-muted sm:justify-start">
           <Link href="/" className="hover:text-navy-900">
