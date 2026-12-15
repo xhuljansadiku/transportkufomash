@@ -22,6 +22,7 @@ export const sv: SiteContent = {
     language: "Språk",
     mainNav: "Huvudmeny",
     breadcrumb: "Du är här",
+    needHelp: "Behöver ni hjälp nu?",
   },
   common: {
     call: "Ring",

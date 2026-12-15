@@ -93,25 +93,33 @@ export function Footer({ locale }: { locale: Locale }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container flex flex-col items-center gap-3 py-6 text-center text-sm text-white/50 sm:flex-row sm:justify-between sm:text-left">
-          <div className="min-w-0 space-y-1">
+        <div className="container flex flex-col items-center gap-5 py-8 text-center text-sm text-white/50 sm:flex-row sm:justify-between sm:gap-3 sm:py-6 sm:text-left lg:pr-24">
+          <div className="min-w-0 space-y-4 sm:space-y-1">
             <p>
-              © {year} {site.legalName}. {t.footer.rights}
+              {/* Phones: company name on its own line, the rights line below it. */}
+              <span className="block font-medium text-white/70 sm:inline sm:font-normal sm:text-white/50">
+                © {year} {site.legalName}.
+              </span>{" "}
+              <span className="mt-0.5 block sm:mt-0 sm:inline">{t.footer.rights}</span>
             </p>
-            {/* Legal company details (each shown once filled in src/config/site.ts). Each item stays whole and wraps as a unit on phones. */}
-            <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-start">
-              {[
-                site.orgNumber && `${t.footer.orgNr} ${site.orgNumber}`,
-                site.seat && `${t.footer.seat}: ${site.seat}`,
-                site.vatNumber && `${t.footer.vatNr} ${site.vatNumber}`,
-              ]
-                .filter(Boolean)
-                .map((item) => (
-                  <span key={item as string} className="whitespace-nowrap">
-                    {item}
-                  </span>
+            {/* Legal company details (each shown once filled in src/config/site.ts).
+                Phones: a small label/value table; wider screens: one line. */}
+            <dl className="mx-auto w-full max-w-[17rem] space-y-1.5 border-y border-white/10 py-3 sm:mx-0 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-4 sm:gap-y-1 sm:space-y-0 sm:border-0 sm:py-0">
+              {(
+                [
+                  { label: t.footer.orgNr, value: site.orgNumber },
+                  { label: t.footer.seat, value: site.seat, colon: true },
+                  { label: t.footer.vatNr, value: site.vatNumber },
+                ] as { label: string; value: string; colon?: boolean }[]
+              )
+                .filter((item) => item.value)
+                .map(({ label, value, colon }) => (
+                  <div key={label} className="flex justify-between gap-6 whitespace-nowrap sm:block">
+                    <dt className={`inline ${colon ? "sm:after:content-[':']" : ""}`}>{label}</dt>{" "}
+                    <dd className="inline tabular-nums text-white/70 sm:text-white/50">{value}</dd>
+                  </div>
                 ))}
-            </p>
+            </dl>
           </div>
           <Link href="/privacy" className="inline-block py-1.5 transition hover:text-white">
             {t.nav.privacy}

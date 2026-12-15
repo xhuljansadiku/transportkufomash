@@ -22,6 +22,7 @@ export const sq: SiteContent = {
     language: "Gjuha",
     mainNav: "Navigimi kryesor",
     breadcrumb: "Ku ndodheni",
+    needHelp: "Keni nevojë për ndihmë tani?",
   },
   common: {
     call: "Telefononi",

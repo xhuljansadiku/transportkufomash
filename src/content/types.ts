@@ -25,6 +25,8 @@ export type SiteContent = {
     language: string;
     mainNav: string;
     breadcrumb: string;
+    /** Heading of the contact card in the phone menu. */
+    needHelp: string;
   };
   common: {
     call: string;

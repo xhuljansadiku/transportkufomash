@@ -290,3 +290,19 @@
 html:not(.callbar-ready):has([data-call-cta="first"]) .callbar {
   transform: translateY(calc(100% + 16px));
 }
+
+/* Back-to-top on phones and portrait tablets: floats just above the call pill, drops down when the
+   pill slides away, and steps aside while the visitor types (the keyboard is up). */
+@media (max-width: 1023.98px) {
+  .to-top {
+    bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.75rem);
+    transition-property: bottom, opacity, transform, background-color, color;
+  }
+  html:has(.callbar[data-hidden="true"]) .to-top {
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  html:has(.callbar[data-typing="true"]) .to-top {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

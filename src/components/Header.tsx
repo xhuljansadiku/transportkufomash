@@ -57,6 +57,7 @@ export function Header({ locale }: { locale: Locale }) {
                 call: t.common.call,
                 whatsapp: t.common.whatsapp,
                 whatsappHref: whatsappHref(t.common.whatsappMessage),
+                needHelp: t.nav.needHelp,
               }}
             />
           </div>

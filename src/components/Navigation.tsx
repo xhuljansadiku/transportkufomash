@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, MapPin, Menu, Phone, X } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -8,6 +8,7 @@ import { site } from "@/config/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import type { AppPathname, Locale } from "@/i18n/routing";
 import { WhatsAppIcon } from "./BrandIcons";
+import { Logo } from "./Logo";
 
 export type NavItem = { href: AppPathname; label: string };
 
@@ -87,7 +88,7 @@ export function LanguageSwitcher({ labels, light = false }: { labels: Record<Loc
 
 type MobileNavProps = {
   items: NavItem[];
-  labels: { menu: string; close: string; nav: string; call: string; whatsapp: string; whatsappHref: string };
+  labels: { menu: string; close: string; nav: string; call: string; whatsapp: string; whatsappHref: string; needHelp: string };
   languages: Record<Locale, string>;
 };
 
@@ -166,53 +167,132 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
             aria-modal="true"
             aria-label={labels.menu}
             inert={!open}
-            className={`fixed inset-0 z-50 flex flex-col bg-navy-950 text-white transition-opacity duration-200 ${
-              open ? "opacity-100" : "pointer-events-none invisible opacity-0"
+            className={`fixed inset-0 z-50 flex flex-col overflow-hidden bg-navy-950 bg-[radial-gradient(120%_60%_at_100%_0%,rgba(202,168,112,.16),transparent_60%)] text-white ${
+              // Visible at once on open (so focus can move in); on close it fades out first, then turns invisible.
+              open
+                ? "visible opacity-100 [transition:opacity_.3s]"
+                : "pointer-events-none invisible opacity-0 [transition:opacity_.3s,visibility_0s_.3s]"
             }`}
           >
-            <div className="container flex h-[4.5rem] items-center justify-between">
-              <LanguageSwitcher labels={languages} light />
-              <button
-                ref={closeButton}
-                type="button"
-                onClick={() => setOpen(false)}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-                <span className="sr-only">{labels.close}</span>
-              </button>
+            <MenuArch />
+            {/* Same height and logo position as the site header, so opening the menu feels like the header unfolding. */}
+            <div className="container relative flex h-[4.5rem] shrink-0 items-center justify-between gap-3">
+              <div onClick={() => setOpen(false)}>
+                <Logo light />
+              </div>
+              <div className="flex items-center gap-2">
+                <LanguageSwitcher labels={languages} light />
+                <button
+                  ref={closeButton}
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white/10"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                  <span className="sr-only">{labels.close}</span>
+                </button>
+              </div>
             </div>
-            <nav aria-label={labels.nav} className="container flex-1 overflow-y-auto pb-6 pt-4">
-              <ul className="divide-y divide-white/10 border-y border-white/10">
-                {items.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={pathname === item.href ? "page" : undefined}
-                      className={`flex items-center justify-between py-4 font-sans text-[1.7rem] ${
-                        pathname === item.href ? "text-brass-300" : "text-white"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="container grid gap-3 pb-8">
-              <a href={site.phone.href} className="btn-brass">
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {labels.call}: {site.phone.display}
-              </a>
-              <a href={labels.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                <WhatsAppIcon className="h-4 w-4" />
-                {labels.whatsapp}
-              </a>
+
+            <div className="container relative flex min-h-0 flex-1 flex-col overflow-y-auto pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6">
+              <nav aria-label={labels.nav}>
+                <p aria-hidden="true" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brass-300">
+                  {labels.menu}
+                </p>
+                <ul className="mt-3">
+                  {items.map((item, i) => {
+                    const active = pathname === item.href;
+                    return (
+                      <li
+                        key={item.href}
+                        className={`border-b border-white/[0.07] ${open ? "animate-fade-up" : ""}`}
+                        style={{ animationDelay: `${80 + i * 45}ms` }}
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className="group flex items-center gap-4 py-3.5"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`w-6 text-xs font-semibold tabular-nums ${active ? "text-brass-300" : "text-white/35"}`}
+                          >
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span
+                            className={`flex-1 text-[1.6rem] font-light tracking-tight transition-colors ${
+                              active ? "text-brass-300" : "text-white group-hover:text-brass-300"
+                            }`}
+                          >
+                            {item.label}
+                          </span>
+                          {active ? (
+                            <span aria-hidden="true" className="mr-1.5 h-[7px] w-[7px] rounded-full bg-brass-400" />
+                          ) : (
+                            <ArrowUpRight
+                              className="h-[18px] w-[18px] text-white/35 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brass-300"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              {/* Pushes the contact card to the bottom of the screen when there is room. */}
+              <div aria-hidden="true" className="flex-1" />
+              {/* Contact card: the number in full, both ways to reach us, and where to find us. */}
+              <div
+                className={`mt-8 w-full rounded-3xl bg-white/[0.05] p-5 sm:max-w-md ring-1 ring-inset ring-white/[0.09] ${open ? "animate-fade-up" : ""}`}
+                style={{ animationDelay: `${80 + items.length * 45}ms` }}
+              >
+                <p className="text-xs text-white/60">{labels.needHelp}</p>
+                <p className="mt-0.5 text-[1.45rem] font-semibold tabular-nums">{site.phone.display}</p>
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <a href={site.phone.href} className="btn-brass !px-3 !py-3">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {labels.call}
+                  </a>
+                  <a href={labels.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp !px-3 !py-3">
+                    <WhatsAppIcon className="h-4 w-4" />
+                    {labels.whatsapp}
+                  </a>
+                </div>
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3.5 flex items-center gap-1.5 text-xs text-white/55 transition-colors hover:text-white"
+                >
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-brass-300" aria-hidden="true" />
+                  {site.address.street}, {site.address.city}
+                </a>
+              </div>
             </div>
           </div>,
           document.body,
         )}
     </div>
+  );
+}
+
+/** Faint arch outline behind the menu – the same motif as the page headers. */
+function MenuArch() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 400 500"
+      className="pointer-events-none absolute -right-32 top-24 w-[26rem] text-white/[0.04]"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M40 500V200a160 160 0 0 1 320 0v300" />
+      <path d="M80 500V205a120 120 0 0 1 240 0v295" />
+      <path d="M120 500V210a80 80 0 0 1 160 0v290" />
+    </svg>
   );
 }

@@ -3,8 +3,7 @@
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
 
-// Appears after the first screen, from lg up (where there is no call bar). On phones it would sit over the text and the call bar,
-// and the browser already offers a way back up (tapping the status bar on iPhone).
+// Appears after the first screen. On phones it floats above the call pill (position set in globals.css, .to-top).
 export function BackToTop({ label }: { label: string }) {
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +27,7 @@ export function BackToTop({ label }: { label: string }) {
       title={label}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`fixed bottom-8 right-8 z-40 hidden h-12 w-12 items-center justify-center rounded-full bg-white text-navy-900 shadow-lift ring-1 ring-navy-900/10 transition duration-300 hover:bg-navy-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 lg:flex ${
+      className={`to-top fixed right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-900 shadow-lift ring-1 ring-navy-900/10 transition duration-300 hover:bg-navy-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-800 lg:bottom-8 lg:right-8 lg:h-12 lg:w-12 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >

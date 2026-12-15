@@ -23,6 +23,7 @@ export function CallBarShell({ children }: { children: React.ReactNode }) {
     const update = () => {
       const hidden = inView.size > 0 || typing;
       el.dataset.hidden = String(hidden);
+      el.dataset.typing = String(typing); // the back-to-top button steps aside too (globals.css)
       el.inert = hidden;
       document.documentElement.classList.add("callbar-ready");
     };
@@ -59,7 +60,8 @@ export function CallBarShell({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={bar}
-      className="callbar fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/10 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(20,19,50,.25)] backdrop-blur lg:hidden"
+      // The bar itself lets taps through: only the floating pill inside it is clickable.
+      className="callbar pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden"
     >
       {children}
     </div>
