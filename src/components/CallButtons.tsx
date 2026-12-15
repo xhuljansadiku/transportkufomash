@@ -26,7 +26,7 @@ export async function CallButtons({ callLabel, whatsappLabel, variant = "default
         <span className="whitespace-nowrap">{site.phone.display}</span>
       </a>
       {/* Pre-filled first message: a grieving family shouldn't have to think how to start. */}
-      <a href={whatsappHref(t.common.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+      <a href={whatsappHref(t.common.whatsappMessage)} target="_blank" aria-describedby="new-tab-note" rel="noopener noreferrer" className="btn-whatsapp">
         <WhatsAppIcon className="h-[1.1rem] w-[1.1rem]" />
         {whatsappLabel}
       </a>

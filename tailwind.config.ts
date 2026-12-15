@@ -44,9 +44,11 @@ const config: Config = {
         ink: {
           DEFAULT: "#23222f",
           soft: "#4d4b5c",
-          muted: "#6e6c7c",
+          // Darkened from #6e6c7c: 4.8:1 or better on every ivory background (WCAG AA).
+          muted: "#64626f",
         },
-        whatsapp: "#1f9e57",
+        // WhatsApp green, darkened from #1f9e57 so white button text reaches 4.7:1 (WCAG AA).
+        whatsapp: "#188449",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -80,7 +82,7 @@ const config: Config = {
       },
       animation: {
         "fade-up": "fade-up .7s cubic-bezier(.2,.7,.2,1) both",
-        nudge: "nudge 2.4s ease-in-out infinite",
+        nudge: "nudge 2.4s ease-in-out 1.5s 4",
         settle: "settle 2.6s cubic-bezier(.2,.7,.2,1) both",
         ring: "ring .9s ease-in-out",
       },

@@ -186,7 +186,7 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
           </ul>
         )}
         <details className="group/details mt-auto pt-5">
-          <summary className="cursor-pointer list-none text-sm font-semibold text-navy-800 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+          <summary className="cursor-pointer list-none py-1 text-sm font-semibold text-navy-800 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
             <span className="group-open/details:hidden">+ </span>
             <span className="hidden group-open/details:inline">– </span>
             {k.specs.details}

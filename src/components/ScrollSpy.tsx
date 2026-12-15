@@ -23,13 +23,17 @@ export function ScrollSpy({ navId }: { navId: string }) {
       for (const [key, a] of byId) {
         if (key === id) {
           a.setAttribute("data-active", "");
+          a.setAttribute("aria-current", "location");
           // Bring the chip into view inside the row only; never scroll the page.
           const row = a.parentElement;
           if (row && row.scrollWidth > row.clientWidth) {
             const offset = a.getBoundingClientRect().left - row.getBoundingClientRect().left;
             row.scrollTo({ left: row.scrollLeft + offset - row.clientWidth / 2 + a.offsetWidth / 2, behavior: "smooth" });
           }
-        } else a.removeAttribute("data-active");
+        } else {
+          a.removeAttribute("data-active");
+          a.removeAttribute("aria-current");
+        }
       }
     };
 

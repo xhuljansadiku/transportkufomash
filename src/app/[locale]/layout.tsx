@@ -99,6 +99,10 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           <MobileCallBar callLabel={t.common.call} whatsappLabel={t.common.whatsapp} />
           <BackToTop label={t.common.backToTop} />
           <RevealObserver />
+          {/* Description for every link that opens a new tab (aria-describedby="new-tab-note"). */}
+          <span id="new-tab-note" hidden>
+            {t.common.newTab}
+          </span>
         </NextIntlClientProvider>
         <JsonLd data={business} />
         <JsonLd data={website} />

@@ -33,6 +33,8 @@ export type SiteContent = {
     callNow: string;
     whatsapp: string;
     whatsappMessage: string;
+    /** Read by screen readers on links that open in a new tab or app. */
+    newTab: string;
     backToTop: string;
     email: string;
     writeUs: string;

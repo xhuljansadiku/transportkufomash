@@ -94,7 +94,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                 </div>
                 {item.id === "transport" && (
                   <div className="mt-8 rounded-2xl bg-ivory-100 p-6">
-                    <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-600">{s.countriesTitle}</p>
+                    <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-700">{s.countriesTitle}</p>
                     <ul className="mx-auto mt-4 grid w-max max-w-full grid-cols-1 gap-x-6 gap-y-2 text-left sm:mx-0 sm:w-auto sm:grid-cols-2">
                       {toCountries.map((c) => (
                         <li key={c} className="flex items-center gap-2 font-medium text-navy-900">

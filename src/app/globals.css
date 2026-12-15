@@ -38,7 +38,7 @@
     @apply bg-navy-800 text-white;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-brass-500 ring-offset-2 ring-offset-ivory-50;
+    @apply outline-none ring-2 ring-brass-700 ring-offset-2 ring-offset-ivory-50;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -127,7 +127,7 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-brass-600;
+    @apply inline-flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-brass-700;
   }
   .eyebrow::before {
     content: "";
@@ -173,7 +173,7 @@
     @apply btn bg-brass-400 text-navy-950 hover:-translate-y-px hover:bg-brass-300 hover:shadow-lift;
   }
   .btn-whatsapp {
-    @apply btn bg-whatsapp text-white hover:-translate-y-px hover:shadow-lift hover:brightness-110;
+    @apply btn bg-whatsapp text-white hover:-translate-y-px hover:shadow-lift hover:brightness-95;
   }
   .btn-outline {
     @apply btn border border-navy-800/20 bg-white/60 text-navy-900 hover:border-navy-800/40 hover:bg-white;

@@ -34,7 +34,7 @@ export function MapEmbed({ labels }: { labels: Labels }) {
             <button type="button" onClick={() => setShow(true)} className="btn-primary !py-2.5">
               {labels.show}
             </button>
-            <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline !py-2.5">
+            <a href={site.mapsUrl} target="_blank" aria-describedby="new-tab-note" rel="noopener noreferrer" className="btn-outline !py-2.5">
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               {labels.open}
             </a>

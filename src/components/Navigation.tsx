@@ -256,14 +256,14 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     {labels.call}
                   </a>
-                  <a href={labels.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-whatsapp !px-3 !py-3">
+                  <a href={labels.whatsappHref} target="_blank" aria-describedby="new-tab-note" rel="noopener noreferrer" className="btn-whatsapp !px-3 !py-3">
                     <WhatsAppIcon className="h-4 w-4" />
                     {labels.whatsapp}
                   </a>
                 </div>
                 <a
                   href={site.mapsUrl}
-                  target="_blank"
+                  target="_blank" aria-describedby="new-tab-note"
                   rel="noopener noreferrer"
                   className="mt-3.5 flex items-center gap-1.5 text-xs text-white/55 transition-colors hover:text-white"
                 >

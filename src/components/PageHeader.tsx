@@ -33,7 +33,7 @@ export async function PageHeader({ eyebrow, title, lead, homeLabel, href, childr
       <JsonLd data={breadcrumbs} />
       <div className="container relative py-14 sm:py-20">
         <nav aria-label={t.nav.breadcrumb} className="mb-8 flex animate-fade-up items-center justify-center gap-1.5 text-sm text-ink-muted sm:justify-start">
-          <Link href="/" className="hover:text-navy-900">
+          <Link href="/" className="py-1 hover:text-navy-900">
             {homeLabel}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

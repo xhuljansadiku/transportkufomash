@@ -27,7 +27,7 @@ export async function MobileCallBar({ callLabel, whatsappLabel }: { callLabel: s
         </a>
         <a
           href={whatsappHref(t.common.whatsappMessage)}
-          target="_blank"
+          target="_blank" aria-describedby="new-tab-note"
           rel="noopener noreferrer"
           aria-label={whatsappLabel}
           title={whatsappLabel}

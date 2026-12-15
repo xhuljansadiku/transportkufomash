@@ -61,7 +61,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                 <li key={ch.label}>
                   <a
                     href={ch.href}
-                    {...(ch.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(ch.external ? { target: "_blank", rel: "noopener noreferrer", "aria-describedby": "new-tab-note" } : {})}
                     className="group flex items-center gap-4 rounded-2xl px-5 py-4 transition hover:bg-ivory-100"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-navy-800 transition-colors duration-300 group-hover:bg-navy-800 group-hover:text-white">
@@ -77,7 +77,7 @@ export default async function ContactPage({ params }: LocaleParams) {
               <li>
                 <a
                   href={site.facebook}
-                  target="_blank"
+                  target="_blank" aria-describedby="new-tab-note"
                   rel="noopener noreferrer"
                   className="group flex items-center gap-4 rounded-2xl px-5 py-4 transition hover:bg-ivory-100"
                 >

@@ -28,6 +28,7 @@ export const sv: SiteContent = {
     call: "Ring",
     callNow: "Ring oss",
     whatsapp: "WhatsApp",
+    newTab: "Öppnas i ett nytt fönster",
     whatsappMessage: "Hej, jag behöver hjälp med transport av en avliden.",
     backToTop: "Till toppen",
     email: "E-post",

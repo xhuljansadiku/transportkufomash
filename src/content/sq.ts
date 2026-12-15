@@ -28,6 +28,7 @@ export const sq: SiteContent = {
     call: "Telefononi",
     callNow: "Na telefononi",
     whatsapp: "WhatsApp",
+    newTab: "Hapet në një dritare të re",
     whatsappMessage: "Përshëndetje, kam nevojë për ndihmë me transportin e një të ndjeri.",
     backToTop: "Kthehuni në krye",
     email: "Emaili",

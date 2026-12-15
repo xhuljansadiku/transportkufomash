@@ -26,7 +26,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div className="mt-6 flex gap-3">
             <a
               href={site.facebook}
-              target="_blank"
+              target="_blank" aria-describedby="new-tab-note"
               rel="noopener noreferrer"
               aria-label="Facebook"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-white/40 hover:text-white"
@@ -35,7 +35,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </a>
             <a
               href={whatsappHref(t.common.whatsappMessage)}
-              target="_blank"
+              target="_blank" aria-describedby="new-tab-note"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition hover:border-white/40 hover:text-white"
@@ -76,7 +76,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <li>
               <a
                 href={site.mapsUrl}
-                target="_blank"
+                target="_blank" aria-describedby="new-tab-note"
                 rel="noopener noreferrer"
                 className="flex items-start justify-center gap-3 transition hover:text-white md:justify-start"
               >

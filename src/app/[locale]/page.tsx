@@ -94,7 +94,7 @@ export default async function HomePage({ params }: LocaleParams) {
               <li className="basis-full sm:basis-auto">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-1 font-semibold text-navy-800 underline underline-offset-4 decoration-navy-800/25 hover:decoration-navy-800"
+                  className="group inline-flex items-center gap-1 py-1 font-semibold text-navy-800 underline underline-offset-4 decoration-navy-800/25 hover:decoration-navy-800"
                 >
                   {h.hero.writeLink}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -337,7 +337,7 @@ export default async function HomePage({ params }: LocaleParams) {
               </a>
               <a
                 href={whatsappHref(t.common.whatsappMessage)}
-                target="_blank"
+                target="_blank" aria-describedby="new-tab-note"
                 rel="noopener noreferrer"
                 className="btn-whatsapp mt-3 w-full"
               >
@@ -396,7 +396,7 @@ function CountryCard({
       data-reveal
       style={{ "--d": delay } as CSSProperties}
       className={`rounded-3xl p-7 text-center sm:text-left ${highlight ? "bg-white text-navy-900" : "border border-white/15 bg-white/[0.04]"}`}>
-      <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${highlight ? "text-brass-600" : "text-brass-300"}`}>
+      <p className={`text-xs font-semibold uppercase tracking-[0.16em] ${highlight ? "text-brass-700" : "text-brass-300"}`}>
         {label}
       </p>
       <ul className="mx-auto mt-5 w-max max-w-full space-y-2.5 text-left sm:mx-0 sm:w-auto">
