@@ -58,7 +58,8 @@ export default async function HomePage({ params }: LocaleParams) {
             fill
             loading="eager"
             placeholder="blur"
-            sizes="62vw"
+            // React preloads eager images on every screen: below lg (where this photo is hidden) the 1px size picks the tiniest file.
+            sizes="(min-width: 1024px) 62vw, 1px"
             className="object-cover object-[60%_50%]"
           />
           <div className="absolute inset-y-0 -left-px w-1/3 bg-gradient-to-r from-ivory-50 via-ivory-50/60 to-transparent" />
@@ -109,8 +110,11 @@ export default async function HomePage({ params }: LocaleParams) {
                 src={heroPhoto}
                 alt={h.hero.imageAlt}
                 fill
+                // Often the largest thing on a phone's first screen (LCP): load it straight away, not lazily.
+                loading="eager"
                 placeholder="blur"
-                sizes="(min-width: 1200px) 1136px, 100vw"
+                // Hidden from lg up, so there the 1px size picks the tiniest file.
+                sizes="(min-width: 1024px) 1px, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2.5rem)"
                 className="object-cover object-[50%_45%]"
               />
             </div>

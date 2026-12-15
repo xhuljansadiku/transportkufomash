@@ -15,7 +15,8 @@ import { absoluteUrl } from "@/lib/seo";
 import "../globals.css";
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
+  // Albanian (ë, ç) and Swedish (å, ä, ö) are all in the "latin" subset; "latin-ext" was an extra 83 KB preload on every page.
+  subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
