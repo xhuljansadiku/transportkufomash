@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
@@ -52,6 +53,23 @@ const config: Config = {
         lift: "0 2px 4px rgba(20,19,50,.05), 0 18px 40px -18px rgba(20,19,50,.28)",
       },
       keyframes: {
+        // A phone that rings once: a short, damped wobble.
+        ring: {
+          "0%, 100%": { rotate: "0deg" },
+          "15%": { rotate: "-14deg" },
+          "30%": { rotate: "11deg" },
+          "45%": { rotate: "-8deg" },
+          "60%": { rotate: "5deg" },
+          "75%": { rotate: "-2deg" },
+        },
+        settle: {
+          from: { scale: "1.06" },
+          to: { scale: "1" },
+        },
+        nudge: {
+          "0%, 100%": { transform: "translateY(-2px)" },
+          "50%": { transform: "translateY(3px)" },
+        },
         "fade-up": {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "none" },
@@ -59,10 +77,19 @@ const config: Config = {
       },
       animation: {
         "fade-up": "fade-up .7s cubic-bezier(.2,.7,.2,1) both",
+        nudge: "nudge 2.4s ease-in-out infinite",
+        settle: "settle 2.6s cubic-bezier(.2,.7,.2,1) both",
+        ring: "ring .9s ease-in-out",
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // short: desktop windows with little height (laptops at 720-800px), where full-screen sections need tighter spacing.
+    // A variant rather than a screen, so min-[…]/max-[…] variants keep working.
+    plugin(({ addVariant }) => {
+      addVariant("short", "@media (min-width: 1024px) and (max-height: 820px)");
+    }),
+  ],
 };
 
 export default config;

@@ -60,7 +60,7 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
 
   if (status === "success") {
     return (
-      <div role="status" className="flex flex-col items-center rounded-2xl bg-ivory-100 px-6 py-12 text-center">
+      <div role="status" className="flex animate-fade-up flex-col items-center rounded-2xl bg-ivory-100 px-6 py-12 text-center">
         <CircleCheck className="h-12 w-12 text-whatsapp" strokeWidth={1.5} aria-hidden="true" />
         <p className="mt-4 font-sans text-2xl font-semibold text-navy-900">{labels.success}</p>
         <p className="mt-2 max-w-sm text-ink-soft">{labels.successText}</p>

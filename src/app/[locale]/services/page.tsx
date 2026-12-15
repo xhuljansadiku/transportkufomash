@@ -43,7 +43,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
             <a
               key={item.id}
               href={`#${item.anchor}`}
-              className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-2 text-sm font-medium text-navy-900 transition hover:border-navy-900/30"
+              className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-2 text-sm font-medium text-navy-900 transition hover:-translate-y-px hover:border-navy-900/30 hover:shadow-soft"
             >
               {item.title}
             </a>
@@ -60,7 +60,8 @@ export default async function ServicesPage({ params }: LocaleParams) {
               key={item.id}
               id={item.anchor}
               aria-labelledby={`${item.anchor}-title`}
-              className="card grid scroll-mt-28 overflow-hidden lg:grid-cols-2"
+              data-reveal
+              className="card group grid scroll-mt-28 overflow-hidden lg:grid-cols-2"
             >
               <div className={`relative min-h-[15rem] sm:min-h-[20rem] ${reversed ? "lg:order-2" : ""}`}>
                 {image ? (
@@ -70,7 +71,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                     fill
                     placeholder="blur"
                     sizes="(min-width: 1024px) 580px, 100vw"
-                    className={`object-cover ${image.position ?? ""}`}
+                    className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] ${image.position ?? ""}`}
                   />
                 ) : (
                   <IconPanel id={item.id} />
@@ -79,7 +80,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
               <div className="flex flex-col justify-center p-7 text-center sm:p-10 sm:text-left lg:p-14">
                 {/* Without a photo the icon panel already shows the icon, so it is not repeated here. */}
                 {image && (
-                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 sm:mx-0">
+                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 transition-colors duration-300 group-hover:bg-navy-800 group-hover:text-white sm:mx-0">
                     <ServiceIcon id={item.id} className="h-5 w-5" />
                   </span>
                 )}

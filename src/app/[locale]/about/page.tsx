@@ -1,5 +1,6 @@
 import { BadgeCheck, Eye, Heart, Quote, Timer, Users, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import doves from "@/assets/doves.jpg";
 import { CtaBand } from "@/components/CtaBand";
@@ -38,7 +39,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       </PageHeader>
 
       <section className="container grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-        <div className="text-center sm:text-left lg:col-span-7">
+        <div data-reveal className="text-center sm:text-left lg:col-span-7">
           <h2 className="h-section">{a.whoTitle}</h2>
           <div className="prose-body mt-8 text-[1.06rem] leading-relaxed text-ink-soft">
             {a.paragraphs.map((p) => (
@@ -47,7 +48,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           </div>
         </div>
         <aside className="space-y-6 lg:col-span-5">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-soft">
+          <div data-reveal className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-soft">
             <Image
               src={doves}
               alt={a.imageAlt}
@@ -57,11 +58,11 @@ export default async function AboutPage({ params }: LocaleParams) {
               className="object-cover"
             />
           </div>
-          <figure className="rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:text-left">
+          <figure data-reveal style={{ "--d": 1 } as CSSProperties} className="rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:text-left">
             <Quote className="mx-auto h-8 w-8 text-brass-300 sm:mx-0" aria-hidden="true" />
             <blockquote className="mt-4 font-sans text-[1.7rem] font-medium leading-snug">{a.quote}</blockquote>
           </figure>
-          <div className="card p-8 text-center sm:text-left">
+          <div data-reveal style={{ "--d": 2 } as CSSProperties} className="card p-8 text-center sm:text-left">
             <h3 className="text-2xl font-semibold">{a.fixedPrice.title}</h3>
             <p className="mt-3 leading-relaxed text-ink-soft">{a.fixedPrice.text}</p>
           </div>
@@ -75,8 +76,13 @@ export default async function AboutPage({ params }: LocaleParams) {
             {a.values.items.map((v, i) => {
               const Icon = valueIcons[i];
               return (
-                <div key={v.title} className="rounded-3xl bg-ivory-100 p-7 text-center sm:text-left">
-                  <Icon className="mx-auto h-7 w-7 text-brass-500 sm:mx-0" strokeWidth={1.5} aria-hidden="true" />
+                <div
+                  key={v.title}
+                  data-reveal
+                  style={{ "--d": i + 1 } as CSSProperties}
+                  className="group rounded-3xl bg-ivory-100 p-7 text-center transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lift sm:text-left"
+                >
+                  <Icon className="mx-auto h-7 w-7 text-brass-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 sm:mx-0" strokeWidth={1.5} aria-hidden="true" />
                   <h3 className="mt-5 text-2xl font-semibold">{v.title}</h3>
                   <p className="mt-2 leading-relaxed text-ink-soft">{v.text}</p>
                 </div>

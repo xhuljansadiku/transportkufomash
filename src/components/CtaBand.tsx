@@ -7,7 +7,7 @@ type Props = { title: string; text: string; callLabel: string; whatsappLabel: st
 export function CtaBand({ title, text, callLabel, whatsappLabel }: Props) {
   return (
     <section className="container py-16 sm:py-24">
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy-900 px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
+      <div data-reveal className="relative isolate overflow-hidden rounded-[2rem] bg-navy-900 px-6 py-14 sm:px-12 sm:py-16 lg:px-16">
         <Image
           src={doves}
           alt=""

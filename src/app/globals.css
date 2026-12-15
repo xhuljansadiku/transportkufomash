@@ -8,6 +8,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
+  /* Desktop: an anchored full-screen section lands exactly under the header. */
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: calc(5rem + 1px);
+    }
+  }
   body {
     @apply bg-ivory-50 font-sans text-ink antialiased;
     text-rendering: optimizeLegibility;
@@ -44,11 +50,75 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      animation-delay: 0s !important;
     }
   }
 }
 
 @layer components {
+  /* Desktop: a section fills the screen below the sticky header (5rem + 1px border), content centred. */
+  @media (min-width: 1024px) {
+    .screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100vh - 5rem - 1px);
+      min-height: calc(100svh - 5rem - 1px);
+    }
+  }
+
+  /* Home "steps" timeline, desktop with a mouse: hovering a step fills every step up to it in gold,
+     one after another, and the line between them draws from left to right. Later steps fade back. */
+  @media (hover: hover) and (min-width: 1024px) {
+    .steps .step-dot,
+    .steps .step-body {
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+        opacity 0.35s ease;
+    }
+    .steps .step-fill {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .steps li {
+      cursor: default;
+    }
+
+    /* The hovered step and every step before it. */
+    .steps li:is(:hover, :focus-within) .step-dot,
+    .steps li:has(~ li:is(:hover, :focus-within)) .step-dot {
+      background-color: theme("colors.brass.400");
+      color: theme("colors.navy.950");
+      box-shadow: 0 0 0 0 transparent;
+      transition-delay: calc(var(--i) * 110ms);
+    }
+    /* Lines between filled steps draw in, timed to arrive with the next dot. */
+    .steps li:has(~ li:is(:hover, :focus-within)) .step-fill {
+      transform: scaleX(1);
+      transition-delay: calc(var(--i) * 110ms + 40ms);
+    }
+    /* The hovered step itself lifts a little. */
+    .steps li:is(:hover, :focus-within) .step-dot {
+      transform: scale(1.1);
+      box-shadow:
+        0 0 0 6px rgb(202 168 112 / 0.18),
+        0 12px 28px -12px rgb(20 19 50 / 0.35);
+    }
+    .steps li:is(:hover, :focus-within) .step-body {
+      transform: translateY(-3px);
+    }
+    /* Steps after the hovered one step back. */
+    .steps li:is(:hover, :focus-within) ~ li .step-dot,
+    .steps li:is(:hover, :focus-within) ~ li .step-body {
+      opacity: 0.45;
+    }
+  }
+
   .hero-surface {
     background:
       radial-gradient(ellipse at 78% 16%, rgb(202 168 112 / 0.16), transparent 36%),
@@ -86,23 +156,23 @@
     @apply font-sans text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.025em] sm:text-5xl lg:text-[4rem];
   }
   .h-section {
-    @apply font-sans text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem];
+    @apply font-sans text-[2.1rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.6rem] xl:text-[2.9rem];
   }
   .lead {
     @apply text-lg leading-relaxed text-ink-soft;
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition duration-200 ease-out;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.95rem] font-semibold transition duration-200 ease-out active:scale-[0.98];
   }
   .btn-primary {
-    @apply btn bg-navy-800 text-white shadow-soft hover:bg-navy-900 hover:shadow-lift;
+    @apply btn bg-navy-800 text-white shadow-soft hover:-translate-y-px hover:bg-navy-900 hover:shadow-lift;
   }
   .btn-brass {
-    @apply btn bg-brass-400 text-navy-950 hover:bg-brass-300;
+    @apply btn bg-brass-400 text-navy-950 hover:-translate-y-px hover:bg-brass-300 hover:shadow-lift;
   }
   .btn-whatsapp {
-    @apply btn bg-whatsapp text-white hover:brightness-110;
+    @apply btn bg-whatsapp text-white hover:-translate-y-px hover:shadow-lift hover:brightness-110;
   }
   .btn-outline {
     @apply btn border border-navy-800/20 bg-white/60 text-navy-900 hover:border-navy-800/40 hover:bg-white;
@@ -114,6 +184,13 @@
   .link-arrow {
     @apply inline-flex items-center gap-1.5 font-semibold text-navy-800 underline-offset-4 hover:underline;
   }
+  /* The arrow leans the way the link goes. */
+  .link-arrow svg {
+    @apply transition-transform duration-300;
+  }
+  .link-arrow:hover svg {
+    @apply translate-x-1;
+  }
 
   .card {
     @apply rounded-3xl border border-navy-900/[0.07] bg-white shadow-soft;
@@ -121,5 +198,85 @@
 
   .prose-body p + p {
     @apply mt-4;
+  }
+}
+
+/* ---------- Motion (plain CSS, outside the layers: the classes are added from JS) ---------- */
+
+/* Scroll entrance (RevealObserver). Uses the separate translate/scale properties and an animation,
+   so an element's own hover transform and transition keep working. */
+.reveal-on [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+.reveal-on [data-reveal].animate-in {
+  animation: reveal-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0) * 90ms);
+}
+.reveal-on [data-reveal="zoom"].animate-in {
+  animation-name: reveal-zoom;
+  animation-duration: 1.6s;
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 1.08;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Accordions (FAQ, coffin specs) open and close smoothly where the browser can animate to auto height. */
+@supports selector(::details-content) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.3s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on [data-reveal]:not(.is-visible) {
+    opacity: 1;
+  }
+}
+
+/* Page headers: the arch outline draws itself in, outer line first. */
+.arch-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: arch-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.15s forwards;
+}
+.arch-draw path:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.arch-draw path:nth-child(3) {
+  animation-delay: 0.65s;
+}
+@keyframes arch-draw {
+  to {
+    stroke-dashoffset: 0;
   }
 }

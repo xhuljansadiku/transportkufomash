@@ -12,7 +12,7 @@ type Props = {
 export function SectionHeading({ eyebrow, title, lead, align = "left", light = false, as: Tag = "h2", className = "" }: Props) {
   const centered = align === "center";
   return (
-    <div className={`mx-auto max-w-2xl text-center ${centered ? "" : "sm:mx-0 sm:text-left"} ${className}`}>
+    <div data-reveal className={`mx-auto max-w-2xl text-center ${centered ? "" : "sm:mx-0 sm:text-left"} ${className}`}>
       {eyebrow && (
         <p className={`eyebrow eyebrow-center justify-center ${light ? "eyebrow-light" : ""} ${centered ? "" : "eyebrow-center-mobile sm:justify-start"}`}>{eyebrow}</p>
       )}

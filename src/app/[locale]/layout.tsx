@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { MobileCallBar } from "@/components/MobileCallBar";
+import { RevealObserver } from "@/components/Reveal";
 import { fromCountries, site } from "@/config/site";
 import { getContent } from "@/content";
 import { routing } from "@/i18n/routing";
@@ -74,7 +75,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
   };
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={inter.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider>
           <Header locale={locale} />
@@ -84,6 +85,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
           <Footer locale={locale} />
           <MobileCallBar callLabel={t.common.call} whatsappLabel={t.common.whatsapp} />
           <BackToTop label={t.common.backToTop} />
+          <RevealObserver />
         </NextIntlClientProvider>
         <JsonLd data={business} />
       </body>

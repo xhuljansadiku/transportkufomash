@@ -1,7 +1,9 @@
 import { Info, Phone, Plane } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/PageHeader";
+import { ScrollSpy } from "@/components/ScrollSpy";
 import { site } from "@/config/site";
 import { getContent } from "@/content";
 import type { SiteContent } from "@/content/types";
@@ -34,7 +36,9 @@ export default async function CoffinsPage({ params }: LocaleParams) {
         </ul>
       </PageHeader>
 
+      {/* The chip of the category in view is highlighted while scrolling (ScrollSpy). */}
       <nav
+        id="coffin-nav"
         aria-label={k.jumpTo}
         className="sticky top-[4.5rem] z-30 border-b border-navy-900/[0.06] bg-ivory-50/90 backdrop-blur-md sm:top-20"
       >
@@ -43,24 +47,25 @@ export default async function CoffinsPage({ params }: LocaleParams) {
             <a
               key={f.id}
               href={`#${f.id}`}
-              className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-1.5 text-sm font-medium text-navy-900 transition hover:border-navy-900/30"
+              className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-1.5 text-sm font-medium text-navy-900 transition hover:-translate-y-px hover:border-navy-900/30 data-[active]:border-navy-800 data-[active]:bg-navy-800 data-[active]:text-white"
             >
               {f.name[locale]}
             </a>
           ))}
           <a
             href="#zink"
-            className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-1.5 text-sm font-medium text-navy-900 transition hover:border-navy-900/30"
+            className="shrink-0 rounded-full border border-navy-900/10 bg-white px-4 py-1.5 text-sm font-medium text-navy-900 transition hover:-translate-y-px hover:border-navy-900/30 data-[active]:border-navy-800 data-[active]:bg-navy-800 data-[active]:text-white"
           >
             {k.zinc.title}
           </a>
         </div>
       </nav>
+      <ScrollSpy navId="coffin-nav" />
 
       <div className="container space-y-20 py-16 sm:space-y-24 sm:py-20">
         {coffinFamilies.map((family) => (
           <section key={family.id} id={family.id} aria-labelledby={`${family.id}-title`} className="scroll-mt-40">
-            <div className="flex flex-col gap-4 border-b border-navy-900/10 pb-6 text-center sm:text-left lg:flex-row lg:items-end lg:justify-between">
+            <div data-reveal className="flex flex-col gap-4 border-b border-navy-900/10 pb-6 text-center sm:text-left lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <h2 id={`${family.id}-title`} className="h-section">
                   {family.name[locale]}
@@ -79,8 +84,8 @@ export default async function CoffinsPage({ params }: LocaleParams) {
               </p>
             </div>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {family.coffins.map((coffin) => (
-                <li key={coffin.slug}>
+              {family.coffins.map((coffin, i) => (
+                <li key={coffin.slug} data-reveal style={{ "--d": (i % 3) + 1 } as CSSProperties}>
                   <CoffinCard coffin={coffin} locale={locale} t={t} />
                 </li>
               ))}
@@ -89,7 +94,7 @@ export default async function CoffinsPage({ params }: LocaleParams) {
         ))}
 
         <section id="zink" aria-labelledby="zink-title" className="scroll-mt-40">
-          <div className="grid items-center gap-8 rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:p-12 sm:text-left lg:grid-cols-12">
+          <div data-reveal className="grid items-center gap-8 rounded-[2rem] bg-navy-900 p-8 text-center text-white sm:p-12 sm:text-left lg:grid-cols-12">
             <div className="lg:col-span-8">
               <Plane className="mx-auto h-9 w-9 text-brass-300 sm:mx-0" strokeWidth={1.5} aria-hidden="true" />
               <h2 id="zink-title" className="h-section mt-5 !text-white">
@@ -106,7 +111,7 @@ export default async function CoffinsPage({ params }: LocaleParams) {
           </div>
         </section>
 
-        <section className="card flex flex-col items-center justify-between gap-6 p-8 text-center sm:items-start sm:p-10 sm:text-left md:flex-row md:items-center">
+        <section data-reveal className="card flex flex-col items-center justify-between gap-6 p-8 text-center sm:items-start sm:p-10 sm:text-left md:flex-row md:items-center">
           <div>
             <h2 className="text-[2rem] font-semibold">{k.ask.title}</h2>
             <p className="mt-2 text-ink-soft">{k.ask.text}</p>
@@ -147,7 +152,7 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
   ];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-900/[0.08] bg-white transition duration-300 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-900/[0.08] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="border-b border-navy-900/[0.05] bg-white">
         <Image
           src={`/images/kistor/${coffin.slug}.webp`}
