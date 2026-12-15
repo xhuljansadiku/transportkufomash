@@ -77,7 +77,11 @@ export default async function HomePage({ params }: LocaleParams) {
             <h1 className="h-display mt-5 animate-fade-up [animation-delay:90ms] xl:text-[4.5rem] short:xl:!text-[3.75rem]">{h.hero.title}</h1>
             {/* whitespace-pre-line: a "\n" in the content starts a new line. */}
             <p className="lead mx-auto mt-6 max-w-xl animate-fade-up whitespace-pre-line [animation-delay:180ms] xl:mx-0">{h.hero.lead}</p>
-            <CallButtons callLabel={t.common.callNow} whatsappLabel={t.common.whatsapp} className="mt-8 animate-fade-up [animation-delay:270ms] sm:justify-center xl:justify-start" />
+            <CallButtons
+              first
+              callLabel={t.common.callNow}
+              whatsappLabel={t.common.whatsapp}
+              className="mt-8 animate-fade-up [animation-delay:270ms] sm:justify-center xl:justify-start" />
             <ul className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-navy-900 [animation-delay:360ms] xl:justify-start">
               {h.hero.note.split(" · ").map((item) => (
                 <li key={item} className="flex items-center gap-2">
@@ -133,7 +137,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* What happens now */}
-      <section id="steps" className="screen container py-20 sm:py-28 lg:py-16">
+      <section id="steps" className="screen container py-16 sm:py-28 lg:py-16">
         <SectionHeading eyebrow={h.steps.eyebrow} title={h.steps.title} />
         {/* Timeline: vertical on small screens, horizontal from lg. Each step draws the line to the next one. */}
         {/* Phones: centred steps joined by a short line. sm: vertical timeline on the left. lg: horizontal. */}
@@ -300,7 +304,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* Personal fixed-price offer (no price list on the site) */}
-      <section className="screen container py-20 sm:py-28 lg:py-10 short:!py-6">
+      <section className="screen container py-14 sm:py-28 lg:py-10 short:!py-6">
         <div className="grid overflow-hidden rounded-[2rem] bg-ivory-100 lg:flex-1 lg:grid-cols-12">
           {/* Desktop: a quiet photo fills the left of the full-screen panel. */}
           <div data-reveal="zoom" className="relative hidden lg:col-span-5 lg:block">
@@ -318,6 +322,7 @@ export default async function HomePage({ params }: LocaleParams) {
             {/* Contact card: equal-width buttons, then the coffin catalogue as its own row. */}
             <div
               data-reveal
+              data-call-cta=""
               style={{ "--d": 2 } as CSSProperties}
               className="rounded-3xl bg-white p-5 shadow-soft ring-1 ring-navy-900/[0.05] sm:p-6 lg:w-full lg:max-w-md"
             >
@@ -351,7 +356,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* FAQ */}
-      <section className="screen container pb-4 pt-20 sm:pb-8 sm:pt-28 lg:py-16">
+      <section className="screen container pb-4 pt-6 sm:pb-8 sm:pt-28 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="text-center sm:text-left lg:col-span-4">
             <SectionHeading title={h.faq.title} />

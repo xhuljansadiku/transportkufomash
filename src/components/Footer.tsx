@@ -47,10 +47,10 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <nav aria-label={t.footer.navTitle} className="md:col-span-3">
           <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.16em] !text-white">{t.footer.navTitle}</h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-4 space-y-1">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition hover:text-white">
+                <Link href={l.href} className="inline-block py-1.5 transition hover:text-white">
                   {l.label}
                 </Link>
               </li>
@@ -113,7 +113,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 ))}
             </p>
           </div>
-          <Link href="/privacy" className="transition hover:text-white">
+          <Link href="/privacy" className="inline-block py-1.5 transition hover:text-white">
             {t.nav.privacy}
           </Link>
         </div>

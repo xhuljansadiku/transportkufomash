@@ -10,12 +10,15 @@ type Props = {
   whatsappLabel: string;
   variant?: "default" | "dark";
   className?: string;
+  /** On screen when the page opens (the hero): the phone call bar starts hidden. */
+  first?: boolean;
 };
 
-export async function CallButtons({ callLabel, whatsappLabel, variant = "default", className = "" }: Props) {
+export async function CallButtons({ callLabel, whatsappLabel, variant = "default", className = "", first = false }: Props) {
   const t = getContent((await getLocale()) as Locale);
   return (
-    <div className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
+    // data-call-cta: while these are on screen the phone call bar steps aside (CallBarShell).
+    <div data-call-cta={first ? "first" : ""} className={`flex flex-col gap-3 sm:flex-row sm:flex-wrap ${className}`}>
       <a href={site.phone.href} className={variant === "dark" ? "btn-brass" : "btn-primary"}>
         <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />
         {/* The icon says "call"; the label stays for screen readers only. */}

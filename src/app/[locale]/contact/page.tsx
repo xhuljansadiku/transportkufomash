@@ -41,6 +41,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         <div className="space-y-6 lg:col-span-5">
           <a
             href={site.phone.href}
+            data-call-cta="first"
             className="group block rounded-[2rem] bg-navy-900 p-7 text-center text-white transition duration-300 hover:-translate-y-0.5 hover:bg-navy-950 hover:shadow-lift sm:p-8 sm:text-left"
           >
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-300">{c.urgent.title}</p>
@@ -51,7 +52,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             <p className="mt-4 text-white/70">{c.urgent.text}</p>
           </a>
 
-          <div className="card p-3">
+          <div data-call-cta="" className="card p-3">
             <h2 className="px-5 pb-1 pt-4 text-center font-sans text-sm sm:text-left font-semibold uppercase tracking-[0.14em] !text-ink-muted">
               {c.detailsTitle}
             </h2>
