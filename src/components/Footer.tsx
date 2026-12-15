@@ -94,22 +94,25 @@ export function Footer({ locale }: { locale: Locale }) {
 
       <div className="border-t border-white/10">
         <div className="container flex flex-col items-center gap-3 py-6 text-center text-sm text-white/50 sm:flex-row sm:justify-between sm:text-left">
-          <p>
-            © {year} {site.legalName}. {t.footer.rights}
-            {/* Legal company details, each shown once it is filled in src/config/site.ts. */}
-            {[
-              site.orgNumber && `${t.footer.orgNr} ${site.orgNumber}`,
-              site.seat && `${t.footer.seat}: ${site.seat}`,
-              site.vatNumber && `${t.footer.vatNr} ${site.vatNumber}`,
-            ]
-              .filter(Boolean)
-              .map((item) => (
-                <span key={item as string} className="whitespace-nowrap">
-                  {" "}
-                  · {item}
-                </span>
-              ))}
-          </p>
+          <div className="min-w-0 space-y-1">
+            <p>
+              © {year} {site.legalName}. {t.footer.rights}
+            </p>
+            {/* Legal company details (each shown once filled in src/config/site.ts). Each item stays whole and wraps as a unit on phones. */}
+            <p className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-start">
+              {[
+                site.orgNumber && `${t.footer.orgNr} ${site.orgNumber}`,
+                site.seat && `${t.footer.seat}: ${site.seat}`,
+                site.vatNumber && `${t.footer.vatNr} ${site.vatNumber}`,
+              ]
+                .filter(Boolean)
+                .map((item) => (
+                  <span key={item as string} className="whitespace-nowrap">
+                    {item}
+                  </span>
+                ))}
+            </p>
+          </div>
           <Link href="/privacy" className="transition hover:text-white">
             {t.nav.privacy}
           </Link>

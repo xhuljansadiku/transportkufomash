@@ -22,8 +22,8 @@ export const site = {
   orgNumber: "559584-1007",
   // Registered seat (säte) of the AB.
   seat: "Landskrona",
-  // Swedish VAT number (SE + org.nr + 01) – shown in the footer once confirmed.
-  vatNumber: "",
+  // Swedish VAT number (SE + org.nr + 01), verified in the EU VIES register on 2026-12-15.
+  vatNumber: "SE559584100701",
 } as const;
 
 /** WhatsApp chat link, optionally with a pre-filled first message. */
