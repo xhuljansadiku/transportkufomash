@@ -14,7 +14,7 @@ export type NavItem = { href: AppPathname; label: string };
 export function DesktopNav({ items, label }: { items: NavItem[]; label: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label={label} className="hidden xl:block">
+    <nav aria-label={label} className="hidden lg:block">
       <ul className="flex items-center gap-0.5">
         {items.map((item) => {
           const active = pathname === item.href;
@@ -143,7 +143,7 @@ export function MobileNav({ items, labels, languages }: MobileNavProps) {
   }, [open]);
 
   return (
-    <div className="xl:hidden">
+    <div className="lg:hidden">
       <button
         ref={openButton}
         type="button"

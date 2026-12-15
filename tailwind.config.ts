@@ -3,6 +3,9 @@ import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
+  // hover: styles only on devices with a real hover (mouse, trackpad): on phones and tablets a tap
+  // otherwise leaves cards lifted until the next tap elsewhere.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     container: {
       center: true,

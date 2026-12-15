@@ -59,7 +59,7 @@ export function CallBarShell({ children }: { children: React.ReactNode }) {
   return (
     <div
       ref={bar}
-      className="callbar fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/10 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(20,19,50,.25)] backdrop-blur md:hidden"
+      className="callbar fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/10 bg-white/95 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-8px_24px_-12px_rgba(20,19,50,.25)] backdrop-blur lg:hidden"
     >
       {children}
     </div>

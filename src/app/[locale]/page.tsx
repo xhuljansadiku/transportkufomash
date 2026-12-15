@@ -51,7 +51,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <section className="screen relative isolate overflow-hidden bg-ivory-50">
         {/* Desktop photo: fills the right ~62%; the left and bottom edges fade into the page so the text stays clean
             and the next section follows on without a hard line. */}
-        <div aria-hidden="true" className="absolute inset-y-0 left-[38%] right-0 -z-10 hidden animate-settle xl:block">
+        <div aria-hidden="true" className="absolute inset-y-0 left-[38%] right-0 -z-10 hidden animate-settle lg:block">
           <Image
             src={heroPhotoTall}
             alt=""
@@ -65,24 +65,24 @@ export default async function HomePage({ params }: LocaleParams) {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ivory-50 to-transparent" />
         </div>
 
-        <div className="container grid items-center gap-10 pb-16 pt-10 sm:pt-14 xl:flex-1 xl:grid-cols-12 xl:pb-24 xl:pt-16 short:xl:!pb-16 short:xl:!pt-8">
+        <div className="container grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:flex-1 lg:grid-cols-12 lg:pb-24 lg:pt-16 short:lg:!pb-16 short:lg:!pt-8">
           {/* Entrance in reading order: eyebrow, title, lead, buttons, notes. */}
-          <div className="text-center xl:col-span-6 xl:text-left">
-            <p className="eyebrow eyebrow-center animate-fade-up xl:after:hidden">
+          <div className="text-center lg:col-span-6 lg:text-left">
+            <p className="eyebrow eyebrow-center animate-fade-up lg:after:hidden">
               <span>
                 {site.name}
                 <span className="hidden sm:inline"> · {site.address.city}</span>
               </span>
             </p>
-            <h1 className="h-display mt-5 animate-fade-up [animation-delay:90ms] xl:text-[4.5rem] short:xl:!text-[3.75rem]">{h.hero.title}</h1>
+            <h1 className="h-display mt-5 animate-fade-up [animation-delay:90ms] xl:text-[4.5rem] short:!text-[3.5rem]">{h.hero.title}</h1>
             {/* whitespace-pre-line: a "\n" in the content starts a new line. */}
-            <p className="lead mx-auto mt-6 max-w-xl animate-fade-up whitespace-pre-line [animation-delay:180ms] xl:mx-0">{h.hero.lead}</p>
+            <p className="lead mx-auto mt-6 max-w-xl animate-fade-up whitespace-pre-line [animation-delay:180ms] lg:mx-0">{h.hero.lead}</p>
             <CallButtons
               first
               callLabel={t.common.callNow}
               whatsappLabel={t.common.whatsapp}
-              className="mt-8 animate-fade-up [animation-delay:270ms] sm:justify-center xl:justify-start" />
-            <ul className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-navy-900 [animation-delay:360ms] xl:justify-start">
+              className="mt-8 animate-fade-up [animation-delay:270ms] sm:justify-center lg:justify-start" />
+            <ul className="mt-6 flex animate-fade-up flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-navy-900 [animation-delay:360ms] lg:justify-start">
               {h.hero.note.split(" · ").map((item) => (
                 <li key={item} className="flex items-center gap-2">
                   <Check className="h-4 w-4 shrink-0 text-brass-600" strokeWidth={2.5} aria-hidden="true" />
@@ -102,9 +102,9 @@ export default async function HomePage({ params }: LocaleParams) {
             </ul>
           </div>
 
-          {/* Below xl the photo sits under the text as a panel; from xl only the badge shows, over the background photo. */}
-          <div className="relative xl:col-span-5 xl:col-start-8 xl:self-end">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-black/5 sm:aspect-[2/1] xl:hidden">
+          {/* Below lg the photo sits under the text as a panel; from lg only the badge shows, over the background photo. */}
+          <div className="relative lg:col-span-5 lg:col-start-8 lg:self-end">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-black/5 sm:aspect-[2/1] lg:hidden">
               <Image
                 src={heroPhoto}
                 alt={h.hero.imageAlt}
@@ -114,7 +114,7 @@ export default async function HomePage({ params }: LocaleParams) {
                 className="object-cover object-[50%_45%]"
               />
             </div>
-            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-4 text-left shadow-lift ring-1 ring-black/5 xl:static xl:ml-auto xl:w-max xl:translate-x-0 xl:animate-fade-up xl:[animation-delay:650ms]">
+            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-white py-3 pl-3 pr-4 text-left shadow-lift ring-1 ring-black/5 lg:static lg:ml-auto lg:w-max lg:translate-x-0 lg:animate-fade-up lg:[animation-delay:650ms]">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass-400 text-navy-950">
                 <Timer className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -130,7 +130,7 @@ export default async function HomePage({ params }: LocaleParams) {
         <a
           href="#steps"
           aria-label={h.steps.eyebrow}
-          className="absolute bottom-7 left-[calc(50%-1.375rem)] hidden h-11 w-11 animate-fade-up items-center justify-center rounded-full border border-navy-900/15 bg-white/70 text-navy-800 backdrop-blur transition [animation-delay:1s] hover:border-navy-900/30 hover:bg-white xl:flex"
+          className="absolute bottom-7 left-[calc(50%-1.375rem)] hidden h-11 w-11 animate-fade-up items-center justify-center rounded-full border border-navy-900/15 bg-white/70 text-navy-800 backdrop-blur transition [animation-delay:1s] hover:border-navy-900/30 hover:bg-white lg:flex"
         >
           <ChevronDown className="h-5 w-5 animate-nudge" aria-hidden="true" />
         </a>

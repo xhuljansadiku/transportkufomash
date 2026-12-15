@@ -12,7 +12,7 @@ export async function MobileCallBar({ callLabel, whatsappLabel }: { callLabel: s
   const t = getContent((await getLocale()) as Locale);
   return (
     <CallBarShell>
-      <div className="grid grid-cols-[1.6fr_1fr] gap-2.5">
+      <div className="mx-auto grid max-w-lg grid-cols-[1.6fr_1fr] gap-2.5">
         <a href={site.phone.href} className="btn-primary !px-4 !py-3">
           <Phone className="h-4 w-4" aria-hidden="true" />
           {callLabel}

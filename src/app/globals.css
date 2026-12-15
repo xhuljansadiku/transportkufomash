@@ -57,8 +57,9 @@
 }
 
 @layer components {
-  /* Desktop: a section fills the screen below the sticky header (5rem + 1px border), content centred. */
-  @media (min-width: 1024px) {
+  /* Desktop and landscape tablets: a section fills the screen below the sticky header (5rem + 1px border),
+     content centred. Not on portrait tablets, where a screen is ~1300px tall and the sections would be mostly empty. */
+  @media (min-width: 1024px) and (orientation: landscape) {
     .screen {
       display: flex;
       flex-direction: column;

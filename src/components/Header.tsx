@@ -35,7 +35,7 @@ export function Header({ locale }: { locale: Locale }) {
             </div>
             <a
               href={site.phone.href}
-              className="hidden h-11 w-11 items-center justify-center rounded-full bg-brass-400 text-navy-950 transition-colors hover:bg-brass-300 sm:inline-flex xl:hidden"
+              className="hidden h-11 w-11 items-center justify-center rounded-full bg-brass-400 text-navy-950 transition-colors hover:bg-brass-300 lg:inline-flex xl:hidden"
               aria-label={`${t.common.call} ${site.phone.display}`}
             >
               <Phone className="h-[1.1rem] w-[1.1rem]" aria-hidden="true" />

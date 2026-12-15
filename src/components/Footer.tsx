@@ -18,7 +18,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy-950 pb-24 text-white/75 md:pb-0">
+    <footer className="bg-navy-950 pb-24 text-white/75 lg:pb-0">
       <div className="container grid gap-12 py-16 text-center md:grid-cols-12 md:text-left lg:py-20">
         <div className="flex flex-col items-center md:col-span-5 md:items-start">
           <Logo light />
