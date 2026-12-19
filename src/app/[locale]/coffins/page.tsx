@@ -83,7 +83,8 @@ export default async function CoffinsPage({ params }: LocaleParams) {
                 {family.coffins.length} {family.coffins.length === 1 ? k.model : k.models}
               </p>
             </div>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Two per row from the smallest phones, so the 40+ models are half as long to scroll. */}
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {family.coffins.map((coffin, i) => (
                 <li key={coffin.slug} data-reveal style={{ "--d": (i % 3) + 1 } as CSSProperties}>
                   <CoffinCard coffin={coffin} locale={locale} t={t} />
@@ -152,50 +153,52 @@ function CoffinCard({ coffin, locale, t }: { coffin: Coffin; locale: Locale; t: 
   ];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy-900/[0.08] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border sm:rounded-3xl border-navy-900/[0.08] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="border-b border-navy-900/[0.05] bg-white">
         <Image
           src={`/images/kistor/${coffin.slug}.webp`}
           alt={`${coffin.name}, ${coffin.finish[locale]}`}
           width={960}
           height={540}
-          sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 370px, 50vw"
           className="w-full transition duration-500 group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-1 flex-col p-3.5 sm:p-6">
+        {/* Phones: price under the name (half-width card). sm+: price on the right. */}
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
           <div>
-            <h3 className="font-sans text-lg font-semibold !text-navy-900">{coffin.name}</h3>
-            <p className="text-sm text-ink-muted">{coffin.finish[locale]}</p>
+            <h3 className="font-sans text-[0.95rem] font-semibold leading-snug !text-navy-900 sm:text-lg">{coffin.name}</h3>
+            <p className="text-xs text-ink-muted sm:text-sm">{coffin.finish[locale]}</p>
           </div>
-          <p className="shrink-0 text-right">
-            <span className="whitespace-nowrap font-sans text-[1.65rem] font-semibold leading-none text-navy-900">
+          <p className="shrink-0 sm:text-right">
+            <span className="whitespace-nowrap font-sans text-xl font-semibold leading-none text-navy-900 sm:text-[1.65rem]">
               {formatSek(coffin.price)}
             </span>
-            <span className="mt-1 block text-[0.7rem] uppercase tracking-wider text-ink-muted">{t.common.vatIncluded}</span>
+            <span className="mt-1 block text-[0.65rem] uppercase sm:text-[0.7rem] tracking-wider text-ink-muted">{t.common.vatIncluded}</span>
           </p>
         </div>
         {features.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-1.5">
+          <ul className="mt-3 flex flex-wrap gap-1 sm:mt-4 sm:gap-1.5">
             {features.map((f) => (
-              <li key={f} className="rounded-full bg-ivory-100 px-2.5 py-1 text-xs font-medium text-navy-800">
+              <li key={f} className="rounded-full bg-ivory-100 px-2 py-0.5 text-[0.7rem] font-medium text-navy-800 sm:px-2.5 sm:py-1 sm:text-xs">
                 {f}
               </li>
             ))}
           </ul>
         )}
-        <details className="group/details mt-auto pt-5">
-          <summary className="cursor-pointer list-none py-1 text-sm font-semibold text-navy-800 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+        <details className="group/details mt-auto pt-4 sm:pt-5">
+          <summary className="cursor-pointer list-none py-1.5 text-xs font-semibold sm:py-1 sm:text-sm text-navy-800 underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
             <span className="group-open/details:hidden">+ </span>
             <span className="hidden group-open/details:inline">– </span>
             {k.specs.details}
           </summary>
-          <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+          {/* Phones: label above value; sm+: two columns. */}
+          <dl className="mt-2 grid grid-cols-1 text-xs sm:mt-3 sm:grid-cols-[auto_1fr] sm:gap-x-4 sm:gap-y-1.5 sm:text-sm">
             {specs.map(([label, value]) => (
               <div key={label} className="contents">
                 <dt className="text-ink-muted">{label}</dt>
-                <dd className="text-ink">{value}</dd>
+                <dd className="mb-1.5 text-ink sm:mb-0">{value}</dd>
               </div>
             ))}
           </dl>

@@ -47,7 +47,8 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <nav aria-label={t.footer.navTitle} className="md:col-span-3">
           <h2 className="font-sans text-sm font-semibold uppercase tracking-[0.16em] !text-white">{t.footer.navTitle}</h2>
-          <ul className="mt-4 space-y-1">
+          {/* Phones: links flow side by side (3 rows instead of 5); md+: a column. */}
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 md:block md:space-y-1">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-block py-1.5 transition hover:text-white">

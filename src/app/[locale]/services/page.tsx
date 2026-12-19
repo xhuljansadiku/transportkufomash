@@ -77,10 +77,11 @@ export default async function ServicesPage({ params }: LocaleParams) {
                   <IconPanel id={item.id} />
                 )}
               </div>
-              <div className="flex flex-col justify-center p-7 text-center sm:p-10 sm:text-left lg:p-14">
+              {/* Left-aligned on every screen: several paragraphs read badly when centred. */}
+              <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
                 {/* Without a photo the icon panel already shows the icon, so it is not repeated here. */}
                 {image && (
-                  <span className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 transition-colors duration-300 group-hover:bg-navy-800 group-hover:text-white sm:mx-0">
+                  <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-ivory-100 text-navy-800 transition-colors duration-300 group-hover:bg-navy-800 group-hover:text-white">
                     <ServiceIcon id={item.id} className="h-5 w-5" />
                   </span>
                 )}
@@ -95,7 +96,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                 {item.id === "transport" && (
                   <div className="mt-8 rounded-2xl bg-ivory-100 p-6">
                     <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brass-700">{s.countriesTitle}</p>
-                    <ul className="mx-auto mt-4 grid w-max max-w-full grid-cols-1 gap-x-6 gap-y-2 text-left sm:mx-0 sm:w-auto sm:grid-cols-2">
+                    <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
                       {toCountries.map((c) => (
                         <li key={c} className="flex items-center gap-2 font-medium text-navy-900">
                           <MapPin className="h-4 w-4 text-navy-400" aria-hidden="true" />

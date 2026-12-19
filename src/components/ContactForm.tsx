@@ -1,7 +1,8 @@
 "use client";
 
 import { CircleAlert, CircleCheck, Send } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { site } from "@/config/site";
 import type { SiteContent } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 
@@ -17,6 +18,13 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
   const [status, setStatus] = useState<Status>("idle");
   const startedAt = useRef(Date.now());
   const [missing, setMissing] = useState<Set<string>>(new Set());
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // The thank-you box is shorter than the form it replaces: bring it into view so the
+  // visitor on a phone does not end up looking at the map below.
+  useEffect(() => {
+    if (status === "success") successRef.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -60,7 +68,7 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
 
   if (status === "success") {
     return (
-      <div role="status" className="flex animate-fade-up flex-col items-center rounded-2xl bg-ivory-100 px-6 py-12 text-center">
+      <div ref={successRef} role="status" className="flex animate-fade-up flex-col items-center rounded-2xl bg-ivory-100 px-6 py-12 text-center">
         <CircleCheck className="h-12 w-12 text-whatsapp" strokeWidth={1.5} aria-hidden="true" />
         <p className="mt-4 font-sans text-2xl font-semibold text-navy-900">{labels.success}</p>
         <p className="mt-2 max-w-sm text-ink-soft">{labels.successText}</p>
@@ -171,7 +179,18 @@ export function ContactForm({ labels, locale }: { labels: Labels; locale: string
       {message && (
         <p role="alert" className="flex items-start gap-2.5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          {message}
+          <span>
+            {message}
+            {/* When sending failed, the number to call is one tap away. */}
+            {(status === "error" || status === "notConfigured") && (
+              <>
+                {" "}
+                <a href={site.phone.href} className="whitespace-nowrap font-semibold underline underline-offset-2">
+                  {site.phone.display}
+                </a>
+              </>
+            )}
+          </span>
         </p>
       )}
 

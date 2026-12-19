@@ -39,7 +39,8 @@ export default async function AboutPage({ params }: LocaleParams) {
       </PageHeader>
 
       <section className="container grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-        <div data-reveal className="text-center sm:text-left lg:col-span-7">
+        {/* Left-aligned on phones too: four long paragraphs read badly when centred. */}
+        <div data-reveal className="lg:col-span-7">
           <h2 className="h-section">{a.whoTitle}</h2>
           <div className="prose-body mt-8 text-[1.06rem] leading-relaxed text-ink-soft">
             {a.paragraphs.map((p) => (
